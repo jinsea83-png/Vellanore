@@ -3,7 +3,7 @@
     "id": "prologue_pre", "place": "하늘언덕 마을 · 축제의 아침", "bg": "bg_village_morning", "bgm": "journey",
     "lines": [
       { "speaker": "나레이션", "text": "해가 가장 오래 머무는 계절. 하늘언덕 마을은 한 해의 수확을 기리는 축제로 아침부터 들떠 있다." },
-      { "speaker": "나레이션", "text": "마을 뒤편 훈련장. 견습 기사 {PLAYER}는 오늘의 기사 시험을 앞두고 낡은 검을 고쳐 쥐었다." },
+      { "speaker": "나레이션", "text": "마을 뒤편 훈련장. 견습 기사 {PLAYER}은/는 오늘의 기사 시험을 앞두고 낡은 검을 고쳐 쥐었다." },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "resolve", "text": "좋아. 오늘만큼은 빈틈없이 검을 휘둘러야지." },
       { "speaker": "나레이션", "text": "훈련장 난간 너머로 햇살처럼 밝은 목소리가 날아든다." },
       { "speaker": "리에나", "portrait": "riena", "emotion": "happy", "text": "아침 기도 마치고 왔어요! {PLAYER}, 벌써부터 땀범벅이에요?" },
@@ -16,10 +16,10 @@
       { "speaker": "나레이션", "text": "─ 뎅! 뎅! 뎅! ─ 축제의 노랫소리가 순식간에 멎었다.", "shake": 2 },
       { "speaker": "리에나", "portrait": "riena", "emotion": "surprised", "text": "이 종소리는…… 마을 외곽에 이변이 생겼다는 신호예요!" },
       { "speaker": "촌장", "portrait": "elder", "emotion": "resolve", "text": "{PLAYER}! 마을 외곽 밀밭에 수상한 자들이 들어왔다!" },
-      { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "surprised", "text": "할아버지! 밀밭에요? 축제 하객들이 아직 언덕에 많은데." },
+      { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "surprised", "text": "할아버지! 밀밭에요? 축제 하객들이 아직 언덕에 많이 있는데." },
       { "speaker": "촌장", "portrait": "elder", "emotion": "angry", "text": "가면을 쓴 무리다. 축제가 끝나기 전에 마을 안으로 못 들어오게 막아야 한다." },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "resolve", "text": "할아버지, 제가 갑니다! 견습 기사가 된 것도 이 순간을 위해서라고요." },
-      { "speaker": "리에나", "portrait": "riena", "emotion": "resolve", "text": "저도 함께 가요. 성직자로서 다친 사람은 제가 지킬게요." },
+      { "speaker": "리에나", "portrait": "riena", "emotion": "resolve", "text": "저도 함께 가요. 성직자로서 다친 사람은 제가 돌볼게요." },
       { "speaker": "촌장", "portrait": "elder", "emotion": "resolve", "text": "무리하지는 말거라. ……부탁한다, {PLAYER}." },
       { "speaker": "나레이션", "text": "두 사람은 마을 길을 가로질러 밀밭으로 달려갔다. 황금빛 이삭 사이로 수상한 그림자가 흔들리고 있었다." },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "resolve", "text": "가면 기사단……? 어쨌든 마을을 지나가게 둘 수는 없어. 가자!" }
@@ -37,7 +37,7 @@
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "normal", "text": "이 문장, 어디서 본 것 같은데. 해가 지는 모양 같기도 하고……." },
       { "speaker": "나레이션", "text": "뒤따라온 촌장이 가면 조각을 받아 들고 깊은 주름을 지었다." },
       { "speaker": "촌장", "portrait": "elder", "emotion": "resolve", "text": "이것은…… 황혼 교단의 문양이다." },
-      { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "surprised", "text": "황혼 교단이라고요? 그건 옛날이야기 속 이야기 아닌가요?" },
+      { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "surprised", "text": "황혼 교단이라고요? 그건 그저 옛날이야기 아닌가요?" },
       { "speaker": "촌장", "portrait": "elder", "emotion": "sad", "text": "이건 평범한 도적 떼가 아니야……. 백 년 전 봉인된 '그늘'의 힘을 노리는 자들이다." },
       { "speaker": "촌장", "portrait": "elder", "emotion": "resolve", "text": "마을 뒷산 성소에 '새벽별의 인장'이 잠들어 있다. 그들이 노리는 건 분명 그 인장이다." },
       { "speaker": "리에나", "portrait": "riena", "emotion": "resolve", "text": "그런데 방금 그들은 정찰대일 뿐이었어요. 본대가 온다면……." },
@@ -54,9 +54,9 @@
       { "speaker": "나레이션", "text": "마을로 이어지는 초원 길. 멀리 돌계단 위로 가면 정찰대가 진을 치고 있다." },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "normal", "text": "여기를 지나가면 마을 광장이에요. 저기 언덕 위가 문제네요." },
       { "speaker": "리에나", "portrait": "riena", "emotion": "resolve", "text": "궁병이 언덕 위에 있어요. 높은 곳에서 쏘면 우리가 불리해요." },
-      { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "resolve", "text": "돌계단으로 올라가야 해요. 올라가면 이동력이 더 드니까 주의하고요." },
+      { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "resolve", "text": "돌계단으로 올라가야 해요. 올라가면 이동 비용이 더 드니까 주의하고요." },
       { "speaker": "나레이션", "text": "그때, 초원 길 옆 숲에서 나뭇잎이 살짝 흔들렸다." },
-      { "speaker": "니아", "portrait": "nia", "emotion": "normal", "text": "……저쪽, 마을 쪽으로 가는 길을 막고 있어." },
+      { "speaker": "니아", "portrait": "nia", "emotion": "normal", "text": "……조용히 해. 저쪽에 정찰대가 있어." },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "surprised", "text": "누구세요? 숲지기…… 니아?" },
       { "speaker": "니아", "portrait": "nia", "emotion": "normal", "text": "마을 쪽으로 가는 길을 막고 있어. 내가 화살로 도울게." },
       { "speaker": "리에나", "portrait": "riena", "emotion": "happy", "text": "니아! 도와주시는 거예요?" },
@@ -71,7 +71,7 @@
     "id": "ch1_1_post", "place": "초원 길 · 전투 후", "bg": "bg_meadow", "bgm": "journey",
     "lines": [
       { "speaker": "나레이션", "text": "정찰대는 언덕 아래로 흩어졌다. 니아가 활을 내리며 다가온다." },
-      { "speaker": "니아", "portrait": "nia", "emotion": "normal", "text": "…너희, 꽤 싸우는데? 나도 같이 갈래." },
+      { "speaker": "니아", "portrait": "nia", "emotion": "normal", "text": "……너희, 꽤 싸우는데? 나도 같이 갈래." },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "happy", "text": "정말요? 니아가 함께하면 든든하네요!" },
       { "speaker": "리에나", "portrait": "riena", "emotion": "happy", "text": "환영해요, 니아! 이제 셋이면 어디든 갈 수 있겠어요." },
       { "speaker": "니아", "portrait": "nia", "emotion": "flustered", "text": "너, 너무 붙지 마. 나는 숲에서만 산다고." },
@@ -80,7 +80,7 @@
       { "speaker": "리에나", "portrait": "riena", "emotion": "surprised", "text": "새벽별이 잠든 언덕…… 하늘언덕 마을을 말하는 걸까요?" },
       { "speaker": "니아", "portrait": "nia", "emotion": "resolve", "text": "마을 뒤 성소 말이야. 나도 어릴 때 할머니한테 들었어. 거기 뭔가 숨겨져 있다고." },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "resolve", "text": "역시 본대는 성소를 노리고 있을 거예요. 서둘러 돌아가요." },
-      { "speaker": "니아", "portrait": "nia", "emotion": "normal", "text": "가까운 지름길이 있어. 속삭이는 숲길이라고, 나만 믿어." }
+      { "speaker": "니아", "portrait": "nia", "emotion": "normal", "text": "가까운 지름길이 있어. 속삭이는 숲길이라고, 따라와." }
     ],
     "end": { "type": "worldmap" }
   },
@@ -113,7 +113,7 @@
       { "speaker": "피난민", "text": "그런데 언덕 너머에서 불을 뿜는 마법사 아가씨가 도적들을 막아 주고 있었어요." },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "surprised", "text": "불을 뿜는 마법사 아가씨……?" },
       { "speaker": "니아", "portrait": "nia", "emotion": "normal", "text": "왕도 쪽에서 내려온 사람인가 봐. 하늘에 구멍이라도 뚫은 것처럼 빛이 번쩍였어." },
-      { "speaker": "리에나", "portrait": "riena", "emotion": "happy", "text": "적어도 우리 편인 것 같아요. 그런데…… 니아, 발밑을 봐요." },
+      { "speaker": "리에나", "portrait": "riena", "emotion": "happy", "text": "적어도 우리 편인 것 같아요. 그런데…… 니아, 위를 봐요." },
       { "speaker": "나레이션", "text": "나뭇가지 위에 바람처럼 내려앉은 인영. 빛나는 깃털과 에메랄드빛 갑옷의 창공 기사가 조용히 미소 짓는다." },
       { "speaker": "아엘", "portrait": "ael", "emotion": "happy", "text": "역시 바람이 가리킨 곳이 맞았네요! 마을을 지키는 견습 기사 일행이 맞죠?" },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "surprised", "text": "하늘에서…… 내려오셨어요?" },
@@ -142,7 +142,7 @@
       { "speaker": "니아", "portrait": "nia", "emotion": "resolve", "text": "정면으로 받으면 한 방에 끝장이야. 옆이나 등 뒤를 노려야 해." },
       { "speaker": "리에나", "portrait": "riena", "emotion": "resolve", "text": "제가 뒤에서 치유할게요. 무리하지 말고 차근차근 밀어내요." },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "resolve", "text": "우리가 막을게요. 촌장님, 조금만 버텨 주세요!" },
-      { "speaker": "촌장", "portrait": "elder", "emotion": "resolve", "text": "…부탁한다. 저들이 성소에 닿기 전에." }
+      { "speaker": "촌장", "portrait": "elder", "emotion": "resolve", "text": "……부탁한다. 저들이 성소에 닿기 전에." }
     ],
     "end": { "type": "battle", "stage": "1-3" }
   },
@@ -155,7 +155,7 @@
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "surprised", "text": "세라?! 왕도 아카데미에 있던……!" },
       { "speaker": "세라", "portrait": "sera", "emotion": "resolve", "text": "이야기는 나중에! 앞으로 나가 있어, 마법으로 지원할게!" },
       { "speaker": "리에나", "portrait": "riena", "emotion": "happy", "text": "세라 님! 뒤쪽은 저희가 지킬게요." },
-      { "speaker": "니아", "portrait": "nia", "emotion": "normal", "text": "…어디서 봤다 했더니, 소문의 아카데미 수석이었어?" },
+      { "speaker": "니아", "portrait": "nia", "emotion": "normal", "text": "……어쩐지 어디서 봤다 했더니, 소문의 아카데미 수석이었어?" },
       { "speaker": "세라", "portrait": "sera", "emotion": "flustered", "text": "수, 수석 맞아! 쫓겨난 수석이긴 하지만…… 아무튼!" },
       { "speaker": "세라", "portrait": "sera", "emotion": "happy", "text": "좋아, 그럼 서로 엇갈리지 말고 팀워크! 내 마법은 뜨겁다구!" }
     ],
@@ -166,12 +166,12 @@
     "id": "ch1_3_post", "place": "마을 광장 · 전투 후", "bg": "bg_village_fire", "bgm": "ending",
     "lines": [
       { "speaker": "나레이션", "text": "잿빛 가면이 갈라지며, 카르논의 거대한 몸이 무너져 내렸다.", "shake": 4 },
-      { "speaker": "카르논", "portrait": "karnon", "emotion": "sad", "text": "……공작…… 님의…… 뜻대로……" },
+      { "speaker": "카르논", "portrait": "karnon", "emotion": "sad", "text": "……공작님…… 뜻대로……" },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "surprised", "text": "이 반지는……? 공작이라고요?" },
       { "speaker": "나레이션", "text": "부서진 가면 아래에서 떨어진 것은 해가 지는 문양이 새겨진 진홍빛 반지였다." },
       { "speaker": "촌장", "portrait": "elder", "emotion": "surprised", "text": "이것은…… 섭정의 문장이다! {PLAYER}, 왕도로 가거라." },
       { "speaker": "리에나", "portrait": "riena", "emotion": "sad", "text": "섭정 공작이 황혼 교단과……? 믿을 수 없어요." },
-      { "speaker": "촌장", "portrait": "elder", "emotion": "resolve", "text": "인장을 지키는 일이 이제 네 몫이다. 루멘하트 대성당에 이 인장을 가져가야 한다." },
+      { "speaker": "촌장", "portrait": "elder", "emotion": "resolve", "text": "인장을 지키는 일이 이제 네 몫이다. 루멘하트 대성당으로 이 인장을 가져가야 한다." },
       { "speaker": "나레이션", "text": "촌장이 양피지에 싸인 인장 조각을 건넨다. 손끝에 새벽빛처럼 따뜻한 온기가 퍼진다.", "bg": "bg_shrine", "sfx": "item" },
       { "speaker": "{PLAYER}", "portrait": "arren", "emotion": "resolve", "text": "새벽별의 인장……. 제가 반드시 지켜내겠습니다." },
       { "speaker": "세라", "portrait": "sera", "emotion": "resolve", "text": "나도 데려가. 왕도에 볼일이 생겼으니까." },

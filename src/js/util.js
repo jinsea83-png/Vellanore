@@ -102,6 +102,25 @@ export const ELEMENTS = {
   dark: { id: 'dark', name: '어둠', color: '#8A4FD8', core: '#3B1E6E', glow: '#C79BFF', glyph: '闇' }
 };
 
+// 한국어 조사 자동 선택 — 이름·직업명 끝 글자의 받침 유무로 '은/는' 같은 표기에서 맞는 조사를 고른다.
+// pair 표기: '받침 있을 때/없을 때' (예: '은/는', '이/가', '을/를', '과/와', '아/야', '으로/로')
+
+export function hasBatchim(word) {
+  const s = String(word === null || word === undefined ? '' : word).trim();
+  if (!s) return false;
+  const code = s.charCodeAt(s.length - 1);
+  if (code >= 0xAC00 && code <= 0xD7A3) return ((code - 0xAC00) % 28) !== 0; // 한글 음절: 종성 유무
+  if (code >= 0x3131 && code <= 0x314E) return true;  // 낱자 자음
+  if (code >= 0x314F && code <= 0x3163) return false; // 낱자 모음
+  return /[bcdkgfhjlmnpqrstvwxz]$/i.test(s); // 영문 이름: 받침 소리로 끝나는 자음을 받침으로 취급
+}
+
+export function pickJosa(word, pair) {
+  const parts = String(pair || '').split('/');
+  if (parts.length !== 2) return parts[0] || '';
+  return hasBatchim(word) ? parts[0] : parts[1];
+}
+
 // 화면(client) 좌표 → 논리(1280×720) 좌표. 강제 가로 회전(90°) 상태에서는 축을 보정한다(dx=dy, dy=-dx).
 export function clientToLogical(clientX, clientY) {
   const stage = document.getElementById('stage');

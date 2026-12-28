@@ -1,6 +1,10 @@
 // 3개 국어(한국어 · English · 日本語) UI 문자열 — 키는 한국어 원문, 미등록 키는 한국어로 폴백
 // 최초 실행 시 OS 언어(navigator.languages[0] / navigator.language)로 자동 선택, 설정에서 변경하면 저장된다.
 import DICT from './i18n_data.js';
+import { pickJosa } from './util.js';
+
+// '{name}을/를' · '{cls}으로/로' 처럼 자리표시자 뒤에 조사 선택 표기가 오면 값의 받침 유무로 맞는 조사를 고른다.
+const JOSA_RE = /\{(\w+)\}(은\/는|이\/가|을\/를|과\/와|아\/야|으로\/로)/g;
 
 export const LANGS = [
   { id: 'ko', label: '한국어', htmlLang: 'ko' },
@@ -42,6 +46,11 @@ export function t(key, vars) {
     if (typeof row === 'string') s = row;
   }
   if (vars) {
+    s = s.replace(JOSA_RE, (m, k, pair) => {
+      const v = vars[k];
+      if (v === undefined || v === null) return m;
+      return String(v) + pickJosa(v, pair);
+    });
     s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined && vars[k] !== null) ? String(vars[k]) : m);
   }
   return s;

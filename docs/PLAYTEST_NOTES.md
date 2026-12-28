@@ -102,3 +102,12 @@
    - `getState()`: QA용 스냅샷(current, lastBgm, mode, activeName, suspended, needsGesture, failed, timer, ctxState, masterGain, effectiveVolume, fadesActive, settings, elements[name]={paused,loop,volume,muted,currentTime,duration,readyState,error,fade,srcKind,srcLen}).
 4. **검증 요약**(Playwright headless Chromium, WebGL OFF / Capacitor 목): 단독 HTML(`file://`)과 dist(HTTP) 양쪽에서 5곡 전환(타이틀→월드맵→편성→대화→1-1 battle→1-3 boss→ending→대화→타이틀) 전부 재생·`loop=true`·이전 트랙 페이드아웃 정지, 크로스페이드 180/400/1200ms 실측, 볼륨(마스터 5→0.315, 0→muted, BGM 0→muted, 설정 UI 슬라이더 즉시 반영·저장), 5곡 × 5이벤트(`visibilitychange hidden`·`blur`·`pagehide`·`appStateChange(false)`·`backButton`) 즉시 정지(suspended·ctx suspended·gain 0·전 요소 paused·volume 0·timer off)와 복귀 재개, 자동재생 잠금 시뮬레이션·MP3 실패 폴백, 콘솔 에러 0건. 상세는 `qa/v22_audio_results.json`·`qa/ui_overlap_report.md` v2.2 절.
 5. **미검증 한계**: 실제 음질·곡 간 음량 밸런스는 청취하지 못함(헤드리스는 소리를 출력하지 않음). ffmpeg ebur128 실측 — 원본 5곡 모두 -14.2 LUFS(peak -2.1~+0.1 dBFS), 적용 64k 스테레오 5곡 -14.6~-14.7 LUFS(peak -2.7~+0.1 dBFS)로 곡 간 균형은 유지됨. 실기기 APK/Android WebView의 data URI 오디오·백그라운드 동작은 실기기 미검증. 원본 트랙 끝에 0.16~1.95초의 여운/무음이 있어 loop 지점마다 짧은 간격이 생김(원본 그대로 유지, 트리밍 안 함).
+
+---
+
+## v2.3 한국어 대사·텍스트 검수 메모 (2026-12-29 · v0.2.3)
+
+1. **범위**: 대화 9씬 124줄(맥락·중복 대사·말줄임표·호칭·조사), 전투 말풍선·로그 문구, UI 텍스트(설정·편성·전직·장비·월드맵·결과·엔딩), 데이터 설명(스킬 47종·직업 10종·스테이지 튜토리얼·적·지형). 기능·오디오·UI 레이아웃은 변경 없음(v2.2 그대로).
+2. **조사 자동 선택**: `util.js`의 `hasBatchim()/pickJosa()` — 이름·직업명 끝 글자의 받침 유무로 `은/는`·`이/가`·`을/를`·`과/와`·`아/야`·`으로/로`를 고른다. 대화 `{PLAYER}은/는`(dialogue.js `lineText`)과 i18n 템플릿 `{name}을/를`, `{cls}으로/로`(i18n.js `t()`)에 적용(아렌→은/을/으로, 리아→는/를/로, 명궁→으로).
+3. **버전 표기**: `v0.2.3` — `package.json`, `src/index.html`(data-i18n 포함), `i18n_data.js` ko/en/ja, `sw.js` 캐시 `vellanor-v0.2.3`.
+4. **검증**: `qa/v23_results.json` · `qa/v23_korean_proofread_report.md` — Playwright(WebGL OFF) dist(HTTP)·단독 HTML(file://) 콘솔 에러 0, 타이틀 `v0.2.3`(ko/en/ja), 대화 9씬 × 글씨 크기 4조건(작게/보통/크게/크게+8자 이름) 전 496페이지 넘침·잘림·겹침 0, 나레이션 이름표 숨김, 전투 2D 폴백, MP3 5곡·audio.js 해시 v2.2와 동일·크로스페이드 유지.

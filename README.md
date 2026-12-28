@@ -1,7 +1,8 @@
-# 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 빌드 (v0.2.2 · v2.2 오케스트라 BGM 교체)
+# 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 빌드 (v0.2.3 · v2.3 한국어 대사·텍스트 검수)
 
 > 해가 가장 오래 머무는 언덕, 하늘언덕 마을에서 시작되는 왕도 판타지 SRPG.
 > **2단계 범위**: 프롤로그 + 제1장 3스테이지(`1-1` ~ `1-3`) — 대화 9씬 · 동료 합류(니아 · 아엘 · 세라) · 보스 `카르논` · 제1장 엔딩 예고까지의 "작은 완결" 체험판.
+> **v2.3 변경**: 한국어 대사·텍스트 전수 검수 — 대화 9씬 124줄(맥락·중복·말줄임표·조사)·전투 말풍선/로그·UI·스킬 47종·직업·스테이지 설명 교정, 주인공 이름·직업명 **조사 자동 선택**(받침 유무로 `은/는` · `을/를` · `으로/로`). 기능·오디오·UI 레이아웃 변경 없음 — 상세 `qa/v23_korean_proofread_report.md`.
 > **v2.2 변경**: BGM을 **오케스트라 5곡**(`title` · `journey` · `battle` · `boss` · `ending`, 64kbps 스테레오 MP3)으로 전면 교체 — `HTMLAudioElement` + **0.65~0.7초 크로스페이드** + `loop` 반복 + 설정 **마스터/BGM 볼륨 실시간 연동** + 라이프사이클 **즉시 정지**(pause/gain 0/suspend). 타격·스킬·UI **SFX는 프로시저럴 합성 그대로 유지**, 패배 `event` 트랙과 MP3 실패 시 폴백도 v2.1 신스 유지.
 > **v2.1 유지**: 전투 맵 줌/팬(0.7×~1.8×, 핀치·드래그·`+`/`−`/`1×`) · Canvas2D 폴백 맵 디테일 · 3개 국어 UI(한국어/English/日本語, OS 언어 자동 감지) · 대화 글자 속도 4단계 · 대사 글씨 기본 1.5배(작게/보통/크게) · 지문 화자 라벨 제거 · 강제 가로 회전 · WebGL OFF 2D 풀 폴백 · Capacitor 7 Android APK 구조.
 > 싱글플레이 전용 · 서버 불필요 · 오프라인 3슬롯 저장 · 오리지널 IP.
@@ -26,7 +27,7 @@
 ## 2. 게임 내용 (2단계)
 
 - **흐름**: 타이틀 → 슬롯(3개) → 주인공 이름 입력(기본 `아렌`, 최대 8자·빈 값이면 기본) → 난이도(스토리/표준) → 프롤로그 대화 → `P` 전투 → 대화 → `1-1` → `1-2` → `1-3`(보스 카르논) → 결과 → 제2장 예고 → 월드맵.
-- **대화 9씬** (총 125줄): `prologue_pre/post`, `ch1_1_pre/post`, `ch1_2_pre/post`, `ch1_3_pre/mid/post`. 초상화 7인×감정 7종, 타이핑 · 다음/스킵(재열람 시) · 오토 · 대화 로그 · 배경 크로스페이드 · 선택지.
+- **대화 9씬** (총 124줄): `prologue_pre/post`, `ch1_1_pre/post`, `ch1_2_pre/post`, `ch1_3_pre/mid/post`. 초상화 7인×감정 7종, 타이핑 · 다음/스킵(재열람 시) · 오토 · 대화 로그 · 배경 크로스페이드 · 선택지.
   - **v2.1**: 본문 기본 글씨 1.5배(36px, 설정에서 작게/보통/크게) · 최대 4줄 수용 레이아웃 · 타자기 속도 느림 75ms / 보통 35ms / 빠름 12ms / 즉시 0ms · 지문(나레이션)은 이름표·배지를 숨기고 본문만 출력 · 비한국어 UI에서는 상단에 한국어 본문 안내 표시.
 - **동료 합류**: 리에나(기본) · 니아(`1-1` 후) · 아엘(`1-2` 후, **창공 기사 — 비행 샘플 아군**) · 세라(`1-3` 4턴 중 이벤트로 합류).
 - **월드맵**: `제1장 ~ 제4장` 노드(제1장만 개방, `진행 중` 한글 배지, 미개방 장은 `준비 중` 미리보기), 상단 재화는 **골드만**(보석/`+` 없음), 스테이지 목록 `프롤로그 · 1-1 · 1-2 · 1-3`, `출격`. v2.1에서 안개·구름 드리프트, 활성 장 링 글로우 펄스, 경로 점선 애니메이션 추가.
@@ -64,7 +65,7 @@
 
 ### 언어 범위 (솔직한 한계)
 - **UI 전체 3개 국어**: 타이틀·슬롯·이름/난이도·설정·월드맵·편성/전직/장비·대화 UI(로그/오토/스킵/로그 모달/장소명)·전투 HUD·명령·툴팁/프롬프트·스킬/도구 패널·승리/패배 결과·엔딩·토스트·모달, 그리고 데이터 고유명사(인물·직업·스킬·아이템·적·스테이지/챕터 제목·속성/지형·직업 설명·스킬/장비/소모품 설명)까지 번역 사전(445키 × en/ja)으로 전환됩니다.
-- **대화 9씬 본문(125줄)과 엔딩 예고 지문은 한국어 원문 유지**입니다. 비한국어 UI에서는 대화 화면 상단에 `※ 대화 본문은 한국어로 제공됩니다` 안내를 표시합니다(직역 품질 저하 방지 목적).
+- **대화 9씬 본문(124줄)과 엔딩 예고 지문은 한국어 원문 유지**입니다. 비한국어 UI에서는 대화 화면 상단에 `※ 대화 본문은 한국어로 제공됩니다` 안내를 표시합니다(직역 품질 저하 방지 목적).
 
 ---
 
@@ -99,7 +100,7 @@ vellanor-v2/
 │  └─ js/    main · battle · ai · pathfind · unit · save · audio · i18n(+i18n_data 번역 사전) · render/(scene WebGL, fallback2d) · ui/(dialogue·worldmap·party·battle_ui·settings·modal) · native/bridge
 ├─ tools/   build.py (esbuild 번들 + standalone) · android-configure.py (--mock-test)
 ├─ docs/    design_doc.md (1단계 설계 원문) · PLAYTEST_NOTES.md (2단계 구현·규칙·한계) · ANDROID.md
-├─ qa/      ui_overlap_report.md · v21_*_results.json · v22_audio_results.json · v22_regress_audit.json · v22_misc_results.json · screenshots/ (v21_* 13장 + v22_* 2장)
+├─ qa/      ui_overlap_report.md · v23_korean_proofread_report.md · v21_*/v22_*/v23_results.json · screenshots/ (v21_* 13장 + v22_* 2장 + v23_* 4장)
 ├─ resources/icon.png (1024×1024) · capacitor.config.ts · .github/workflows/android-apk.yml · package.json
 └─ README.md
 ```
@@ -116,6 +117,15 @@ BGM 5곡(3.68MB)을 소스·dist·단독 HTML(base64)에 넣으면 전체 소스
 
 - 사용법: `vellanor-v22-core.zip`을 풀고 같은 위치에 `vellanor-v22-audio.zip`을 그대로 풀면 완전한 v2.2 소스 트리(src·dist에 MP3 포함)가 됩니다. `python3 tools/build.py`로 `dist/` + 단독 HTML(오디오 인라인)을 재생성할 수 있습니다.
 - 원본 MP3(48kHz 스테레오 192kbps, 각 90~99초) → 적용본: `ffmpeg -i in.mp3 -vn -map_metadata -1 -codec:a libmp3lame -b:a 64k -ac 2 -ar 48000 -joint_stereo 1 out.mp3`
+
+### v2.3 배포 산출물 (텍스트 검수)
+
+| 파일 | 내용 |
+|---|---|
+| `vellanor-v23-core.zip` | v2.3 검수 반영 소스·dist·문서·QA (MP3 제외, `vellanor-v2/` 트리 — `vellanor-v22-audio.zip` 그대로 호환) |
+| `vellanor-v23-text.patch` | v2.2 → v2.3 텍스트 변경 unified diff (`vellanor-v2/` 트리 루트에서 `patch -p1 < vellanor-v23-text.patch`) |
+| `vellanor-v23-SHA256SUMS.txt` | 산출물 SHA-256 |
+| `qa/v23_korean_proofread_report.md` | 카테고리별 수정 건수 + 전 항목 전/후 비교표 |
 
 ---
 

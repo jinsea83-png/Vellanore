@@ -37,7 +37,7 @@
   "bandit_boss": {
     "id": "bandit_boss", "name": "도적 두목 검은발톱", "kind": "mid", "sprite": "u_bandit_boss", "portrait": null,
     "level": 3, "hp": 90, "mp": 12, "atk": 22, "def": 12, "agi": 13, "mov": 5, "moveType": "skirmisher",
-    "weapon": { "name": "대부등 도끼", "rangeMin": 1, "rangeMax": 1, "element": "none" },
+    "weapon": { "name": "대형 도끼", "rangeMin": 1, "rangeMax": 1, "element": "none" },
     "attackSkill": "claw_strike", "skills": ["whirlwind"], "ai": "aggressive", "size": 1.2,
     "exp": 60, "gold": 80, "drops": [ { "id": "potion_s", "chance": 100 } ]
   },

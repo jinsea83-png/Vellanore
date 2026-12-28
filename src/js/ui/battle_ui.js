@@ -903,7 +903,7 @@ export class BattleUI {
     $('#hud-mp-text').textContent = `${u.mp}/${u.maxMp}`;
     const terr = terrainAt(this.stage, u.x, u.y) || { def: 0, eva: 0, name: '—', short: '—' };
     const terrName = t(terr.short || terr.name || '—');
-    const parts = [t('지형보너스 {v}% 방어', { v: (terr.def >= 0 ? '+' : '') + terr.def }), t(u.moveTypeName || '도보'), t('이동 {n}', { n: u.mov })];
+    const parts = [t('지형 보너스 {v}% 방어', { v: (terr.def >= 0 ? '+' : '') + terr.def }), t(u.moveTypeName || '도보'), t('이동 {n}', { n: u.mov })];
     if (u.guarding) parts.push(t('방어 자세'));
     if (u.statuses && u.statuses.length) parts.push(...u.statuses.map(s => t({ weaken: '약화', def_up: '방어↑', atk_up: '공격↑', evade_up: '회피↑', taunt: '도발', def_down: '방어↓' }[s.type] || s.type)));
     const el = $('#hud-terrain');

@@ -1,8 +1,8 @@
 {
   "name": "vellanor-chronicle",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
-  "description": "《벨라노어 연대기 (VELLANOR)》 2단계 v2.2 오케스트라 BGM 교체 빌드 — 오케스트라 BGM 5곡(title·journey·battle·boss·ending) HTMLAudioElement 크로스페이드·루프 + 프로시저럴 SFX 유지 / v2.1 피드백 7가지·눈검수 2건·강제 가로·Canvas2D 폴백·Capacitor 7 Android APK 구조 유지", 
+  "description": "《벨라노어 연대기 (VELLANOR)》 2단계 v2.3 한국어 대사·텍스트 검수 빌드 — 대화 9씬·전투 말풍선·UI·스킬/직업/스테이지 설명 전수 교정 + 주인공 이름 조사 자동 선택(은/는·을/를·으로/로) / v2.2 오케스트라 BGM 5곡·오디오 엔진·강제 가로·Canvas2D 폴백·Capacitor 7 구조 유지",
   "license": "UNLICENSED",
   "scripts": {
     "serve": "python3 -m http.server 5173 --directory dist",

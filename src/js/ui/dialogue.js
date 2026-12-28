@@ -1,5 +1,5 @@
 // 대화·이벤트 연출 시스템 — 타이핑 · 스킵 · 오토 · 로그 · 표정 7종 · 스탠딩 초상화
-import { $, h, assetUrl, clamp, escapeHtml } from '../util.js';
+import { $, h, assetUrl, clamp, escapeHtml, pickJosa } from '../util.js';
 import { openModal, closeModal, toast } from './modal.js';
 import { TEXT_SIZE_MULT } from '../save.js';
 import { t, getLang, applyI18n } from '../i18n.js';
@@ -132,7 +132,11 @@ export function playDialogue(app, sceneId) {
     }
 
     function lineText(line) {
-      return String(line.text || '').replace(/\{PLAYER\}/g, (app.save && app.save.name) || t('아렌'));
+      const nm = (app.save && app.save.name) || t('아렌');
+      // '{PLAYER}은/는' 처럼 조사 선택 표기가 붙으면 이름의 받침 유무로 맞는 조사를 고른다(아렌→은, 리아→는).
+      return String(line.text || '')
+        .replace(/\{PLAYER\}(은\/는|이\/가|을\/를|과\/와|아\/야|으로\/로)/g, (m, pair) => nm + pickJosa(nm, pair))
+        .replace(/\{PLAYER\}/g, nm);
     }
 
     function portraitKey(line) {
