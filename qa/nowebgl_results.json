@@ -1,0 +1,160 @@
+{
+ "shots": [
+  {
+   "vp": "1280x720",
+   "state": "title",
+   "file": "nowebgl_1280x720_title.png",
+   "std": 54.9,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "1280x720",
+   "state": "settings",
+   "file": "nowebgl_1280x720_settings.png",
+   "std": 79.0,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "1280x720",
+   "state": "worldmap",
+   "file": "nowebgl_1280x720_worldmap.png",
+   "std": 56.6,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "1280x720",
+   "state": "dialogue",
+   "file": "nowebgl_1280x720_dialogue.png",
+   "std": 64.1,
+   "darkFrac": 0.001
+  },
+  {
+   "vp": "1280x720",
+   "state": "party",
+   "file": "nowebgl_1280x720_party.png",
+   "std": 71.3,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "1280x720",
+   "state": "party_sera",
+   "file": "nowebgl_1280x720_party_sera.png",
+   "std": 71.8,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "1280x720",
+   "state": "class_modal",
+   "file": "nowebgl_1280x720_class_modal.png",
+   "std": 72.0,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "1280x720",
+   "state": "battle_1-1",
+   "file": "nowebgl_1280x720_battle_1-1.png",
+   "std": 47.4,
+   "darkFrac": 0.0,
+   "note": "별도 재실행(nowebgl_11.py)에서 캡처 성공 — using2D true · isFallback2D true · units 9 · reach 52 · errors 0"
+  },
+  {
+   "vp": "1280x720",
+   "state": "battle_1-2",
+   "file": "nowebgl_1280x720_battle_1-2.png",
+   "std": 49.5,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "1280x720",
+   "state": "battle_1-3",
+   "file": "nowebgl_1280x720_battle_1-3.png",
+   "std": 48.9,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "1280x720",
+   "state": "result_victory",
+   "file": "nowebgl_1280x720_result_victory.png",
+   "std": 71.3,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "1280x720",
+   "state": "ending",
+   "file": "nowebgl_1280x720_ending.png",
+   "std": 75.0,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "844x390",
+   "state": "title",
+   "file": "nowebgl_844x390_title.png",
+   "std": 53.7,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "844x390",
+   "state": "settings",
+   "file": "nowebgl_844x390_settings.png",
+   "std": 76.3,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "844x390",
+   "state": "worldmap",
+   "file": "nowebgl_844x390_worldmap.png",
+   "std": 53.7,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "844x390",
+   "state": "dialogue",
+   "file": "nowebgl_844x390_dialogue.png",
+   "std": 67.7,
+   "darkFrac": 0.001
+  },
+  {
+   "vp": "844x390",
+   "state": "party",
+   "file": "nowebgl_844x390_party.png",
+   "std": 73.1,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "844x390",
+   "state": "party_sera",
+   "file": "nowebgl_844x390_party_sera.png",
+   "std": 73.3,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "844x390",
+   "state": "class_modal",
+   "file": "nowebgl_844x390_class_modal.png",
+   "std": 71.4,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "844x390",
+   "state": "battle_1-3",
+   "file": "nowebgl_844x390_battle_1-3.png",
+   "std": 57.0,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "844x390",
+   "state": "result_victory",
+   "file": "nowebgl_844x390_result_victory.png",
+   "std": 75.7,
+   "darkFrac": 0.0
+  },
+  {
+   "vp": "844x390",
+   "state": "ending",
+   "file": "nowebgl_844x390_ending.png",
+   "std": 75.4,
+   "darkFrac": 0.0
+  }
+ ],
+ "errors": []
+}

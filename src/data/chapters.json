@@ -1,0 +1,129 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "label": "제1장",
+      "title": "제1장 · 햇살 드는 초원",
+      "shortTitle": "햇살 드는 초원",
+      "node": {
+        "x": 270,
+        "y": 545,
+        "size": 104
+      },
+      "unlocked": true,
+      "thumbnail": "assets/bg/bg_meadow.webp",
+      "recLevel": "1 ~ 3",
+      "attributes": [
+        "fire",
+        "water",
+        "wind",
+        "earth"
+      ],
+      "winText": "스테이지별 별도 조건",
+      "stages": [
+        "P",
+        "1-1",
+        "1-2",
+        "1-3"
+      ],
+      "desc": "하늘언덕 마을을 습격한 가면 기사단을 물리치고, 새벽별의 인장을 안고 왕도로 향하는 첫 여정."
+    },
+    {
+      "id": "2",
+      "label": "제2장",
+      "title": "제2장 · 푸른 항구와 회색 음모",
+      "shortTitle": "푸른 항구와 회색 음모",
+      "node": {
+        "x": 453,
+        "y": 471,
+        "size": 92
+      },
+      "unlocked": false,
+      "thumbnail": "assets/loading.webp",
+      "recLevel": "7 ~ 13",
+      "attributes": [
+        "water",
+        "wind",
+        "earth",
+        "dark"
+      ],
+      "winText": "적 전멸 · 탈출",
+      "stages": [
+        "2-1",
+        "2-2",
+        "2-3",
+        "2-4",
+        "2-5"
+      ],
+      "desc": "항구 도시 하르벤에서 브런·테오·갈렌을 만나고, 섭정 발드렌 공작의 밀서를 쫓는다. (3단계에서 개방)"
+    },
+    {
+      "id": "3",
+      "label": "제3장",
+      "title": "제3장 · 잿빛 성채와 배신",
+      "shortTitle": "잿빛 성채와 배신",
+      "node": {
+        "x": 374,
+        "y": 331,
+        "size": 92
+      },
+      "unlocked": false,
+      "thumbnail": "assets/bg/bg_forest_path.webp",
+      "recLevel": "14 ~ 21",
+      "attributes": [
+        "light",
+        "dark",
+        "water",
+        "earth"
+      ],
+      "winText": "적 전멸 · 봉인문 개방",
+      "stages": [
+        "3-1",
+        "3-2",
+        "3-3",
+        "3-4",
+        "3-5"
+      ],
+      "desc": "왕도 루멘하트의 축제 이면, 고대 숲의 수호자 페이와 룬 학자 에스텔을 만나 그늘별의 진실에 다가간다. (3단계에서 개방)"
+    },
+    {
+      "id": "4",
+      "label": "제4장",
+      "title": "제4장 · 황혼의 별을 넘어",
+      "shortTitle": "황혼의 별을 넘어",
+      "node": {
+        "x": 600,
+        "y": 311,
+        "size": 92
+      },
+      "unlocked": false,
+      "thumbnail": "assets/bg/bg_shrine.webp",
+      "recLevel": "22 ~ 30",
+      "attributes": [
+        "light",
+        "dark",
+        "fire",
+        "wind"
+      ],
+      "winText": "최종 결전 · 황혼의 별",
+      "stages": [
+        "4-1",
+        "4-2",
+        "4-3",
+        "4-4",
+        "4-5"
+      ],
+      "desc": "근위대장 카시안과 함께 황혼 교단에 맞서 최종 결전을 벌인다. (3단계에서 개방)"
+    }
+  ],
+  "endingTeaser": {
+    "chapter": "제2장",
+    "title": "푸른 항구와 회색 음모",
+    "lines": [
+      "하늘언덕의 불은 꺼졌지만, 카르논의 가면 아래에서 나온 것은 섭정 발드렌 공작의 인장 반지였다.",
+      "새벽별의 인장(단편)을 안은 일행은 왕도 루멘하트로 향한다.",
+      "그 길목에는 푸른 항구 도시 하르벤이, 그리고 그 항구의 그림자 속에는 황혼 교단의 밀서가 기다리고 있다.",
+      "— 다음 이야기 — 제2장 「푸른 항구와 회색 음모」 (3단계에서 계속)"
+    ]
+  }
+}

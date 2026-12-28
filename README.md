@@ -1,0 +1,130 @@
+# 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 빌드 (v0.2.2 · v2.2 오케스트라 BGM 교체)
+
+> 해가 가장 오래 머무는 언덕, 하늘언덕 마을에서 시작되는 왕도 판타지 SRPG.
+> **2단계 범위**: 프롤로그 + 제1장 3스테이지(`1-1` ~ `1-3`) — 대화 9씬 · 동료 합류(니아 · 아엘 · 세라) · 보스 `카르논` · 제1장 엔딩 예고까지의 "작은 완결" 체험판.
+> **v2.2 변경**: BGM을 **오케스트라 5곡**(`title` · `journey` · `battle` · `boss` · `ending`, 64kbps 스테레오 MP3)으로 전면 교체 — `HTMLAudioElement` + **0.65~0.7초 크로스페이드** + `loop` 반복 + 설정 **마스터/BGM 볼륨 실시간 연동** + 라이프사이클 **즉시 정지**(pause/gain 0/suspend). 타격·스킬·UI **SFX는 프로시저럴 합성 그대로 유지**, 패배 `event` 트랙과 MP3 실패 시 폴백도 v2.1 신스 유지.
+> **v2.1 유지**: 전투 맵 줌/팬(0.7×~1.8×, 핀치·드래그·`+`/`−`/`1×`) · Canvas2D 폴백 맵 디테일 · 3개 국어 UI(한국어/English/日本語, OS 언어 자동 감지) · 대화 글자 속도 4단계 · 대사 글씨 기본 1.5배(작게/보통/크게) · 지문 화자 라벨 제거 · 강제 가로 회전 · WebGL OFF 2D 풀 폴백 · Capacitor 7 Android APK 구조.
+> 싱글플레이 전용 · 서버 불필요 · 오프라인 3슬롯 저장 · 오리지널 IP.
+
+---
+
+## 1. 바로 실행하기
+
+| 방법 | 파일 | 설명 |
+|---|---|---|
+| **① 단독 HTML (가장 간단)** | `vellanor-playtest-standalone.html` | 더블클릭(`file://`)으로 즉시 실행. 모든 이미지·코드·**BGM 5곡(base64 data URI)** 이 인라인된 올인원 파일(약 9.6MB). Android 파일 뷰어·인앱 브라우저에서 바로 열 수 있음 |
+| **② PWA 빌드** | `dist/index.html` | `python3 -m http.server 5173 --directory dist` 후 `http://localhost:5173/` 접속. Service Worker 오프라인 캐시·홈 화면 추가 지원 |
+| **③ Android APK** | `android/` (Capacitor 7) | 아래 4장 "Android APK 빌드" 참고 |
+
+- **가로 16:9 전용 (1280×720 논리 해상도)**, 뷰포트에 맞춰 자동 스케일.
+- **회전 안내 오버레이 없음**: 세로 상태(세로 폰·폴드 접힘)에서도 첫 프레임부터 `#stage`를 `rotate(90deg)+scale` 로 **강제 가로 렌더**하며, 실제 가로가 되면 자동 해제됩니다. 강제 가로 상태에서 타일 탭·클릭 좌표도 축 회전 보정(`dx=dy, dy=-dx`)으로 정확히 동작합니다.
+- 터치 확대/이동(핀치·더블탭·휠+Ctrl·다중 터치 스크롤) 차단.
+- **WebGL을 쓸 수 없는 인앱 뷰어**에서도 절대 빈 화면이 되지 않습니다 — 전투 화면은 **Canvas2D 아이소메트릭 폴백 렌더러**로 자동 전환되고, 편성·전직 화면의 캐릭터 일러스트는 항상 `<img>`로 표시됩니다.
+
+---
+
+## 2. 게임 내용 (2단계)
+
+- **흐름**: 타이틀 → 슬롯(3개) → 주인공 이름 입력(기본 `아렌`, 최대 8자·빈 값이면 기본) → 난이도(스토리/표준) → 프롤로그 대화 → `P` 전투 → 대화 → `1-1` → `1-2` → `1-3`(보스 카르논) → 결과 → 제2장 예고 → 월드맵.
+- **대화 9씬** (총 125줄): `prologue_pre/post`, `ch1_1_pre/post`, `ch1_2_pre/post`, `ch1_3_pre/mid/post`. 초상화 7인×감정 7종, 타이핑 · 다음/스킵(재열람 시) · 오토 · 대화 로그 · 배경 크로스페이드 · 선택지.
+  - **v2.1**: 본문 기본 글씨 1.5배(36px, 설정에서 작게/보통/크게) · 최대 4줄 수용 레이아웃 · 타자기 속도 느림 75ms / 보통 35ms / 빠름 12ms / 즉시 0ms · 지문(나레이션)은 이름표·배지를 숨기고 본문만 출력 · 비한국어 UI에서는 상단에 한국어 본문 안내 표시.
+- **동료 합류**: 리에나(기본) · 니아(`1-1` 후) · 아엘(`1-2` 후, **창공 기사 — 비행 샘플 아군**) · 세라(`1-3` 4턴 중 이벤트로 합류).
+- **월드맵**: `제1장 ~ 제4장` 노드(제1장만 개방, `진행 중` 한글 배지, 미개방 장은 `준비 중` 미리보기), 상단 재화는 **골드만**(보석/`+` 없음), 스테이지 목록 `프롤로그 · 1-1 · 1-2 · 1-3`, `출격`. v2.1에서 안개·구름 드리프트, 활성 장 링 글로우 펄스, 경로 점선 애니메이션 추가.
+- **동료/편성 · 전직**: 아군 최대 5인(출격 4인 편성), 스탯(HP/MP/공격/방어/민첩/이동 + 이동 형태 + 이동력 성장표), 장비 4슬롯(무기·방어구·장신구·문장) 장착/해제, 전직 트리(견습 → 1차 2직업 + 잠금 2차 미리보기), 전직 확인 모달(정식: Lv 10 + 전직의 서 / **플레이테스트 미리체험: Lv 3 이상 무료** — 전직 시 **이동력 +1** + 특전 스킬).
+- **전투 (쿼터뷰 아이소메트릭 · Three.js WebGL2 + Canvas2D 폴백)**:
+  - 고저차 타일(초원·흙길·밀밭·숲·계단·석조 단상·시냇물·다리·민가·바위·불길) + 측면 클리프, 소품·유닛 빌보드 + 그림자, 물 반짝임·불꽃 파티클·방향광/림라이트.
+  - **v2.1 맵 디테일**: Canvas2D 폴백은 정적 지형을 오프스크린 프리렌더(2240×1480)로 그려 — 잔디/흙/밀/숲/석재 타일 미세 질감(풀잎·조약돌·바퀴자국·밀 이삭·석재 줄눈·균열·이끼), 절벽 층리·잔디 이끼 띠·계단 단면 강조, 흐르는 물결(2겹)·불꽃 혀/불티·등불 글로우·흔들리는 깃발, 폴백 테마별 대기 파티클(초원 꽃잎/빛먼지 · 숲 반딧불/낙엽 · 불 에메버/연기), 보드 밖 초원·들꽃·외곽 나무, 하늘 그라데이션·구름·원경 산·지평선 숲. WebGL도 지형별 색 변주·고저차 모서리 라인·바닥 데칼(풀포기·들꽃·조약돌·바위)·외곽 나무 34그루·테마별 부유 파티클로 보강.
+  - **맵 줌/팬**: WebGL·Canvas2D 공통 — 0.7×~1.8× 클램프, 핀치·드래그 팬·`−`/`1×`/`＋` 버튼. 카메라(WebGL)와 뷰 변환(Canvas2D)을 픽킹·`worldToScreen` 오버레이·강제 가로 회전 좌표 보정에 통합.
+  - **이동: 다익스트라** 기반 — 오르막 고저차 1당 비용 +1, 급경사(Δh>1, 계단만 Δh 2 허용) 불가, 내리막·평지·숲·시냇물 비용 차등. 직업별 이동력·이동 형태(`walk` 도보 / `skirmisher` 경보병(숲·밀밭 비용 1) / `cavalry` 기병 / `flying` 비행) + 레벨업 이동력 증가(Lv 4/5/6/10 등 데이터 테이블) + 전직 +1.
+  - **비행 유닛**: 고저차·시냇물·장애물 무시, 점유 타일 착지 불가, 고도별 그림자/부유 모션 — 적 `창공 정찰병 하피`(1-2·1-3), 아군 `아엘`(1-2 후 합류).
+  - **MP 시스템**: HP와 별도 MP, 스킬 버튼에 MP 소모 표시, 부족 시 비활성+안내, 라운드 +5% · 대기 +10% 자연 회복, 에테르(MP+20) 도구, 상태카드 MP 게이지.
+  - 속성 상성 🔥→🌪→🪨→💧→🔥 ±25%, ✨빛↔🌑어둠 +30% / 측면 +15% · 후방 +30% / 고저차 ±10% · 명중 ±5% / 지형 방어·회피 보정 / 상태이상 최대 2개.
+  - 우측 하단 전술 커맨드(`이동 · 공격 · 마법 · 도구 · 대기` — 터치 높이 56px 이상), 스킬/도구 서브패널, 우상단 미니맵 + ⚙ 설정 버튼 분리, 턴 순서 초상화 바, 한글 상태카드, 보스 바(카르논: 50% 이하 1회 회복·강화·스킬 해금).
+  - 적 AI: 공격/스킬/회복/고지 선점/보스 패턴, 아군 NPC 자동 행동.
+  - 승리/패배 조건, EXP·레벨업 팝업(스탯·**이동력 +1**·새 스킬), 금화·아이템 보상, **패배 시 즉시 재도전**.
+- **사운드 (v2.2)**:
+  - **BGM 5곡 — 오케스트라 MP3** (`src/assets/audio/`, 64kbps 스테레오 48kHz, 총 3.51MiB): `title`(타이틀) · `journey`(마을·대화·월드맵·편성) · `battle`(일반 전투) · `boss`(보스 전투 `1-3`) · `ending`(엔딩·에필로그·승리 결과). `HTMLAudioElement`(요소는 첫 재생 시 지연 생성, `loop=true`)로 재생하며 트랙 전환은 **0.65초 페이드아웃 + 0.7초 페이드인 크로스페이드**(30ms 스텝).
+  - **볼륨**: 요소 실효 음량 = `마스터(0..10)/10 × BGM(0..10)/10 × 0.9` — 설정의 마스터/BGM 슬라이더를 움직이면 재생 중에도 즉시 반영되고 0이면 `volume=0` + `muted=true`.
+  - **자동재생 잠금**: 첫 터치/클릭/키 입력 전에는 `play()`가 `NotAllowedError`로 보류되고(`needsGesture`), 첫 제스처에서 `unlock()`이 SFX용 `AudioContext` 생성과 함께 BGM을 시작·재개.
+  - **안전 폴백**: MP3 디코딩/로드/재생 실패 시 콘솔 에러 없이 v2.1 프로시저럴 신스 트랙으로 자동 폴백(패배 `event` 트랙은 항상 신스).
+  - **SFX**: Web Audio API 프로시저럴 합성 그대로 유지 — 타격(5단 분리)·스킬·UI·승리/패배·레벨업 등 20여 종.
+  - **라이프사이클 정지**: `visibilitychange(hidden)` · `blur` · `pagehide` · `beforeunload` · `freeze` 및 Capacitor `appStateChange(isActive:false)` · `backButton` · 종료 시 **즉시** 모든 BGM 요소 `pause` + 페이드 취소 + `volume/gain=0` + `AudioContext.suspend()`(신스 타이머 정지). 복귀(`visible`/`focus`/`resume`/`appStateChange(true)`) 시 설정이 ON일 때만 **일시정지 지점에서 이어서** 페이드인 재개합니다(설정 OFF면 계속 정지).
+- **저장**: 3슬롯(오프라인) — Capacitor Preferences + 웹 `localStorage` 폴백, 슬롯 덮어쓰기/삭제 2회 확인, 대화 종료·스테이지 클리어·결과 시 자동 저장.
+
+### 조작
+- 대화: 화면/대화 상자 탭 = 다음(타이핑 중엔 전체 표시), 우상단 `로그 · 오토 · 스킵`, `Esc`/뒤로가기 = 로그 닫기·다음.
+- 전투: 파란 타일 탭 = 이동, 커맨드 버튼 = 공격/마법/도구/대기, 빨간(적)·초록(아군) 타일 탭 = 대상 확정, 빈 곳 탭 = 취소. 유닛/타일을 가리키면 예상 피해·명중·측면/후방·속성 우위를 미리 보여 줍니다. 보라 테두리 = 적 위협 범위(설정에서 on/off).
+- 맵 줌/팬: 두 손가락 **핀치**(0.7×~1.8× 클램프) · 화면 우측 미니맵 아래 `−` / `1×` / `＋` 버튼 · **드래그**(논리 11px 이상 끌면 팬, 미만이면 탭) · `1×` 버튼으로 배율·위치 초기화. 강제 가로 회전·줌·팬 상태에서도 타일 탭 좌표를 `clientToLogical()` + 줌/팬 역변환으로 보정합니다.
+- 뒤로가기(`Esc` / Android 하드웨어 버튼): 모달 닫기 → 대화 → 전투 일시정지 → 편성→월드맵→타이틀 → 종료 확인.
+
+---
+
+## 3. 설정(⚙)
+**언어**(한국어 / English / 日本語 — 즉시 반영·저장, 첫 실행 시 OS 언어로 자동 선택), **대화 글씨 크기**(작게 1.17× / 보통 1.5× / 크게 1.78× — 보통이 기본), **대화 글자 속도**(느림 75ms · 보통 35ms · 빠름 12ms · 즉시 0ms/자), 자동 진행 속도, 마스터/BGM/SFX 볼륨, 이펙트 품질(낮음/보통/높음), 적 위협 범위 표시, 진동(햅틱), 전투 중 화면 켜짐 유지, 전투 중 계속하기/재시작/타이틀로.
+
+### 언어 범위 (솔직한 한계)
+- **UI 전체 3개 국어**: 타이틀·슬롯·이름/난이도·설정·월드맵·편성/전직/장비·대화 UI(로그/오토/스킵/로그 모달/장소명)·전투 HUD·명령·툴팁/프롬프트·스킬/도구 패널·승리/패배 결과·엔딩·토스트·모달, 그리고 데이터 고유명사(인물·직업·스킬·아이템·적·스테이지/챕터 제목·속성/지형·직업 설명·스킬/장비/소모품 설명)까지 번역 사전(445키 × en/ja)으로 전환됩니다.
+- **대화 9씬 본문(125줄)과 엔딩 예고 지문은 한국어 원문 유지**입니다. 비한국어 UI에서는 대화 화면 상단에 `※ 대화 본문은 한국어로 제공됩니다` 안내를 표시합니다(직역 품질 저하 방지 목적).
+
+---
+
+## 4. Android APK 빌드 (Capacitor 7)
+
+```bash
+npm install
+python3 tools/build.py              # dist/ + vellanor-playtest-standalone.html 생성
+npx cap add android                 # 최초 1회
+npx cap sync android
+python3 tools/android-configure.py  # sensorLandscape · 전체화면(노치 shortEdges) · 앱 이름/패키지 · mipmap 아이콘 15종
+cd android && ./gradlew assembleDebug
+```
+
+- `capacitor.config.ts`: `appId com.vellanor.chronicle`, `appName 벨라노어 연대기`, `webDir dist`, 배경 `#15233F`, `StatusBar` 오버레이, `SplashScreen`, `Preferences`, `ScreenOrientation`.
+- `tools/android-configure.py`: `AndroidManifest.xml` 의 `MainActivity` 에 `android:screenOrientation="sensorLandscape"` · `configChanges` · `keepScreenOn` · `hardwareAccelerated`, `styles.xml` 몰입형 전체화면, `strings.xml`, `resources/icon.png` → mipmap 아이콘(launcher/round/foreground/adaptive). `python3 tools/android-configure.py --mock-test` 로 임시 트리 모의 검증 가능.
+- `.github/workflows/android-apk.yml`: GitHub Actions 에서 웹 빌드 → `cap add/sync` → `android-configure.py` → debug APK(및 태그/키스토어가 있으면 서명 release APK) 아티팩트 업로드.
+- 네이티브 브리지(`src/js/native/bridge.js`): 상태바 숨김·가로 고정·하드웨어 뒤로가기·앱 비활성 시 저장/오디오 정지/복귀 시 일시정지 모달·WakeLock.
+- 상세: `docs/ANDROID.md` (원 설계 문서).
+
+---
+
+## 5. 폴더 구조
+
+```
+vellanor-v2/
+├─ vellanor-playtest-standalone.html   # 올인원 단일 HTML (file:// 즉시 실행)
+├─ dist/                               # 실행 빌드 (PWA) — index.html, css, js/game.js, assets, manifest, sw.js
+├─ src/                                # 소스 (js, css, data/*.json, assets, vendor/three r160, index.html, sw.js, manifest)
+│  ├─ assets/audio/                    # v2.2 오케스트라 BGM 5곡 (title·journey·battle·boss·ending.mp3, 64kbps 스테레오 48kHz)
+│  ├─ data/  balance · terrain · skills · classes · items · enemies · chapters · stages · dialogues
+│  └─ js/    main · battle · ai · pathfind · unit · save · audio · i18n(+i18n_data 번역 사전) · render/(scene WebGL, fallback2d) · ui/(dialogue·worldmap·party·battle_ui·settings·modal) · native/bridge
+├─ tools/   build.py (esbuild 번들 + standalone) · android-configure.py (--mock-test)
+├─ docs/    design_doc.md (1단계 설계 원문) · PLAYTEST_NOTES.md (2단계 구현·규칙·한계) · ANDROID.md
+├─ qa/      ui_overlap_report.md · v21_*_results.json · v22_audio_results.json · v22_regress_audit.json · v22_misc_results.json · screenshots/ (v21_* 13장 + v22_* 2장)
+├─ resources/icon.png (1024×1024) · capacitor.config.ts · .github/workflows/android-apk.yml · package.json
+└─ README.md
+```
+
+### v2.2 배포 패키지 분리 (10MB 제한 대응)
+
+BGM 5곡(3.68MB)을 소스·dist·단독 HTML(base64)에 넣으면 전체 소스 ZIP은 약 **20.0MB**가 되어 10MB를 넘습니다. 그래서 다음처럼 분리했습니다(모두 10MB 이하).
+
+| 파일 | 크기 | 내용 |
+|---|---|---|
+| `vellanor-playtest-standalone.html` | 9.59MB | **단독 실행용** — BGM 5곡 base64 인라인 포함(별도 파일로 배포) |
+| `vellanor-v22-core.zip` | 약 6.1MB | 코드·이미지·문서·dist 빌드 (MP3 제외) — `vellanor-v2/` 트리 |
+| `vellanor-v22-audio.zip` | 약 7.2MB | 오디오 5곡 — `vellanor-v2/src/assets/audio/` + `vellanor-v2/dist/assets/audio/` |
+
+- 사용법: `vellanor-v22-core.zip`을 풀고 같은 위치에 `vellanor-v22-audio.zip`을 그대로 풀면 완전한 v2.2 소스 트리(src·dist에 MP3 포함)가 됩니다. `python3 tools/build.py`로 `dist/` + 단독 HTML(오디오 인라인)을 재생성할 수 있습니다.
+- 원본 MP3(48kHz 스테레오 192kbps, 각 90~99초) → 적용본: `ffmpeg -i in.mp3 -vn -map_metadata -1 -codec:a libmp3lame -b:a 64k -ac 2 -ar 48000 -joint_stereo 1 out.mp3`
+
+---
+
+## 6. 빌드 재현
+
+- 요구: Python 3.10+ (`pillow` — android-configure 아이콘 처리용), Node 20 + `esbuild`(전역 또는 `ESBUILD` 환경변수), `three` r160 로컬 사본 `src/vendor/three.module.min.js` (외부 CDN 0).
+- `python3 tools/build.py` → `src/data/*.json` 을 `src/js/data_bundle.js` 로 합치고 esbuild 로 `dist/js/game.js` 번들 후 standalone HTML 까지 생성. `dist/assets/audio/*.mp3`(및 standalone의 `__VELLANOR_ASSET_MAP__` base64 인라인)도 자동 포함됩니다.
+- v2.2 오디오 교체 시: 원본 MP3를 `ffmpeg ... -b:a 64k -ac 2 -ar 48000`으로 `src/assets/audio/{title,journey,battle,boss,ending}.mp3`에 넣고 빌드.
+- 데이터(스테이지·대사·밸런스)는 `src/data/*.json` 에서, 로직은 `src/js/`, 화면 연출은 `src/css/style.css` + `src/index.html`(DOM 좌표 계약)에서 수정합니다. 확장 구조: `chapters.json` 은 제1~4장 × 5스테이지, `classes.json` 은 1·2차 전직까지 데이터로 정의되어 있습니다.
+
+## 7. 라이선스
+UNLICENSED — 오리지널 IP 프로젝트. 아트·음악·코드 모두 이 프로젝트를 위해 새로 제작되었습니다.

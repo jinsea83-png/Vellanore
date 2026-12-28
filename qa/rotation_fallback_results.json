@@ -1,0 +1,70 @@
+{
+ "forced_landscape_rotation": {
+  "viewport": "412x915 (portrait phone)",
+  "stage_dataset_rot": "1",
+  "stage_scale": "0.5722",
+  "transform": "translate(-50%, -50%) rotate(90deg) scale(0.572222)",
+  "overlay_present": false,
+  "note": "회전 안내 오버레이 전면 제거 — 첫 프레임부터 rotate(90deg)+scale로 가로 렌더",
+  "tap_accuracy_test": {
+   "logical_tile": [
+    3,
+    3
+   ],
+   "after_click": {
+    "pos": [
+     3,
+     3
+    ],
+    "mode": "cmd",
+    "moved": true
+   },
+   "result": "PASS"
+  },
+  "rotate_back_to_landscape": {
+   "rot": "0",
+   "transform": "translate(-50%, -50%) rotate(0deg) scale(0.572222)"
+  },
+  "screenshots": [
+   "rotation_412x915_worldmap_forced_landscape.png",
+   "rotation_412x915_battle_forced_landscape.png",
+   "rotation_412x915_battle_after_move.png"
+  ],
+  "events_bound": [
+   "resize",
+   "orientationchange",
+   "screen.orientation change",
+   "visualViewport resize",
+   "delayed relayout 50/150/350/700ms"
+  ]
+ },
+ "webgl_fallback_2d": {
+  "trigger": "window.__VELLANOR_FORCE_2D__=true (actual WebGL init failure also caught in try/catch), webglcontextlost 이벤트 시 런타임 전환",
+  "state": {
+   "using2D": true,
+   "isFallback2D": true
+  },
+  "click_move_test": {
+   "tile": [
+    0,
+    2
+   ],
+   "after": {
+    "pos": [
+     0,
+     2
+    ],
+    "mode": "cmd",
+    "moved": true
+   },
+   "result": "PASS"
+  },
+  "screenshots": [
+   "fallback2d_1280x720_battle_1-1.png",
+   "nowebgl_1280x720_battle_1-1.png",
+   "nowebgl_1280x720_battle_1-2.png",
+   "nowebgl_1280x720_battle_1-3.png"
+  ]
+ },
+ "populated_army_npc_fix": "1-1 니아(NPC)와 출격 멤버 니아 중복 배치 수정 — NPC id는 sortie에서 제외"
+}

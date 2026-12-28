@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "difficulty": {
+    "story": {
+      "id": "story",
+      "name": "스토리",
+      "desc": "적의 HP와 공격력이 15% 낮아집니다. 이야기와 전술을 편하게 즐겨 보세요.",
+      "enemyHp": 0.85,
+      "enemyAtk": 0.85
+    },
+    "standard": {
+      "id": "standard",
+      "name": "표준",
+      "desc": "설계된 기본 난이도입니다. 지형·속성 상성·측면 공격을 활용해 싸우세요.",
+      "enemyHp": 1.0,
+      "enemyAtk": 1.0
+    }
+  },
+  "exp": {
+    "needBase": 50,
+    "needPow": 18,
+    "needExp": 1.45,
+    "killBase": 10,
+    "killPerLv": 4,
+    "bossMult": { "normal": 1, "mid": 2, "boss": 3 },
+    "clearBase": 30,
+    "clearPerLv": 10,
+    "koShare": 0.5,
+    "benchShare": 0.3
+  },
+  "mpRegen": { "round": 0.05, "wait": 0.1 },
+  "flank": { "front": 1.0, "side": 1.15, "rear": 1.3 },
+  "elevation": { "damagePer": 0.1, "damageMax": 0.2, "hitPer": 5 },
+  "elements": {
+    "fire": { "beats": "wind", "losesTo": "water" },
+    "wind": { "beats": "earth", "losesTo": "fire" },
+    "earth": { "beats": "water", "losesTo": "wind" },
+    "water": { "beats": "fire", "losesTo": "earth" },
+    "light": { "beats": "dark" },
+    "dark": { "beats": "light" }
+  },
+  "elementMult": { "advantage": 1.25, "disadvantage": 0.75, "lightDark": 1.3 },
+  "crit": { "base": 5, "agiFactor": 0.2, "max": 30, "mult": 1.5 },
+  "hit": { "base": 90, "agiFactor": 0.5, "min": 50, "max": 100 },
+  "defenseConst": 120,
+  "waitDefend": 0.1,
+  "stats": {
+    "hpPerLevelFlat": 0
+  }
+}

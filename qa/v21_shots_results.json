@@ -1,0 +1,175 @@
+{
+ "A": {
+  "title": {
+   "disabled": true,
+   "opacity": "1",
+   "filter": "grayscale(0.85) brightness(0.62)",
+   "lang": "ko"
+  },
+  "dialogue": {
+   "nameHidden": true,
+   "nameText": "",
+   "boxNarr": true,
+   "fontSize": 36,
+   "text": "해가 가장 오래 머무는 계절. 하늘언덕 마을은 한 해의 수확을 기리는 축제로 아침부터",
+   "boxTop": 421.53125,
+   "boxH": 278.46875,
+   "textH": 208.46875,
+   "scrollH": 208,
+   "clientH": 208,
+   "lines": 4
+  },
+  "battleP": {
+   "screen": "battle",
+   "using2D": true,
+   "stage": "P"
+  },
+  "zoomDefault": {
+   "zoom": 1,
+   "label": "1×",
+   "using2D": true
+  },
+  "zoomIn": {
+   "zoom": 1.44,
+   "label": "1.4×"
+  },
+  "zoomOut": {
+   "zoom": 0.7,
+   "label": "0.7×"
+  },
+  "clicks": 41,
+  "errors": []
+ },
+ "B": {
+  "title_en": {
+   "lang": "en",
+   "lang0": "ko-KR",
+   "btn": "New Game"
+  },
+  "dialogue": {
+   "nameHidden": false,
+   "nameText": "Arren",
+   "fontSize": 42.72,
+   "fontSizeVar": "1.78",
+   "text": "좋아. 오늘만큼은 빈틈없이 검을 휘둘러야지.",
+   "boxTop": 383.359375,
+   "boxBottom": 700,
+   "boxH": 316.640625,
+   "textH": 246.640625,
+   "scrollH": 247,
+   "clientH": 247,
+   "lines": 4,
+   "noteHidden": false,
+   "noteText": "※ Dialogue text is provided in Korean (only the UI switches to your selected language).",
+   "logBtn": "Log",
+   "autoBtn": "Auto",
+   "skipBtn": "Skip",
+   "place": "Skyhill Village · Festival Morning"
+  },
+  "errors": []
+ },
+ "C": {
+  "rot": {
+   "rot": "1",
+   "scale": "0.5722",
+   "tf": "translate(-50%, -50%) rotate(90deg) scale(0.572222)",
+   "overlay": false
+  },
+  "start": {
+   "using2D": true,
+   "mode": "move",
+   "active": [
+    2,
+    4
+   ]
+  },
+  "zoomBeforePan": {
+   "zoom": 1.44,
+   "panX": 0,
+   "panY": 0
+  },
+  "afterPan": {
+   "zoom": 1.44,
+   "panX": 69.90562740300595,
+   "panY": -52.429220552254435,
+   "mode": "move"
+  },
+  "pinch": {
+   "z0": 1.44,
+   "z1": 1.8,
+   "label": "1.8×",
+   "moved": [
+    2,
+    4
+   ],
+   "mode": "move"
+  },
+  "tapPick": {
+   "tile": [
+    2,
+    3
+   ],
+   "dist": 1,
+   "lx": 490,
+   "ly": 261.6
+  },
+  "afterMove": {
+   "u": [
+    2,
+    3
+   ],
+   "mode": "cmd",
+   "busy": false,
+   "moved": true
+  },
+  "tapCandidates": 36,
+  "hit": {
+   "bubble": {
+    "text": "으윽!",
+    "ax": 766,
+    "ay": 289,
+    "x": 666,
+    "y": 97.19999999999999,
+    "h": 48
+   },
+   "numbers": [
+    {
+     "x": 759.8715206994714,
+     "y": 197.2,
+     "size": 27,
+     "half": 16.74,
+     "text": "57",
+     "dur": 950,
+     "life": 517,
+     "crit": false,
+     "queueY": -92
+    },
+    {
+     "x": 766,
+     "y": 233.2,
+     "size": 19,
+     "half": 11.78,
+     "text": "후방!",
+     "dur": 950,
+     "life": 517,
+     "crit": false,
+     "queueY": -56
+    },
+    {
+     "x": 766,
+     "y": 263.2,
+     "size": 19,
+     "half": 11.78,
+     "text": "효과가 굉장했다!",
+     "dur": 950,
+     "life": 50,
+     "crit": false,
+     "queueY": -26
+    }
+   ],
+   "overlaps": 0,
+   "zoom": 1.2
+  },
+  "errors": []
+ }
+}

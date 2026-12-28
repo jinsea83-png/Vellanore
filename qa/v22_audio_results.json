@@ -1,0 +1,5012 @@
+{
+ "dist_http": {
+  "network": [
+   {
+    "url": "title.mp3",
+    "status": 200,
+    "type": "audio/mpeg"
+   },
+   {
+    "url": "journey.mp3",
+    "status": 200,
+    "type": "audio/mpeg"
+   },
+   {
+    "url": "battle.mp3",
+    "status": 200,
+    "type": "audio/mpeg"
+   },
+   {
+    "url": "boss.mp3",
+    "status": 200,
+    "type": "audio/mpeg"
+   },
+   {
+    "url": "ending.mp3",
+    "status": 200,
+    "type": "audio/mpeg"
+   }
+  ],
+  "elements": {
+   "title": {
+    "srcKind": "url",
+    "srcLen": 44,
+    "paused": false,
+    "loop": true,
+    "duration": 90.22,
+    "volume": 0.63
+   },
+   "journey": {
+    "srcKind": "url",
+    "srcLen": 46,
+    "paused": true,
+    "loop": true,
+    "duration": 90.17,
+    "volume": 0
+   },
+   "battle": {
+    "srcKind": "url",
+    "srcLen": 45,
+    "paused": true,
+    "loop": true,
+    "duration": 90.22,
+    "volume": 0
+   },
+   "boss": {
+    "srcKind": "url",
+    "srcLen": 43,
+    "paused": true,
+    "loop": true,
+    "duration": 90.22,
+    "volume": 0
+   },
+   "ending": {
+    "srcKind": "url",
+    "srcLen": 45,
+    "paused": true,
+    "loop": true,
+    "duration": 99.02,
+    "volume": 0
+   }
+  },
+  "srcSample": "url",
+  "errors": [],
+  "flow": {
+   "steps": {
+    "title": {
+     "current": "title",
+     "activeName": "title",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 1.59,
+     "duration": 90.22,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "url",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "worldmap": {
+     "current": "journey",
+     "activeName": "journey",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 1.33,
+     "duration": 90.17,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "url",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "party": {
+     "current": "journey",
+     "activeName": "journey",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 2.08,
+     "duration": 90.17,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "url",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "dialogue": {
+     "current": "journey",
+     "activeName": "journey",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 3.51,
+     "duration": 90.17,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "url",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "battle_1-1": {
+     "current": "battle",
+     "activeName": "battle",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 2.83,
+     "duration": 90.22,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "url",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "battle_1-3_boss": {
+     "current": "boss",
+     "activeName": "boss",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 2.94,
+     "duration": 90.22,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "url",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "ending": {
+     "current": "ending",
+     "activeName": "ending",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 0.93,
+     "duration": 99.02,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "url",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "dialogue_back_journey": {
+     "current": "journey",
+     "activeName": "journey",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 0.94,
+     "duration": 90.17,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "url",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "back_to_title": {
+     "current": "title",
+     "activeName": "title",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 0.95,
+     "duration": 90.22,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "url",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "event_synth": {
+     "current": "event",
+     "mode": "synth",
+     "timer": true,
+     "activeName": null,
+     "pass": true
+    }
+   },
+   "beforeGesture": {
+    "current": "title",
+    "lastBgm": "title",
+    "mode": "file",
+    "activeName": "title",
+    "suspended": false,
+    "needsGesture": false,
+    "failed": [],
+    "timer": false,
+    "ctxState": null,
+    "masterGain": null,
+    "effectiveVolume": 0.63,
+    "fadesActive": 1,
+    "settings": {
+     "bgm": 7,
+     "sfx": 8,
+     "master": 10
+    },
+    "elements": {
+     "title": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.54,
+      "muted": false,
+      "currentTime": 0.58,
+      "duration": 90.22,
+      "readyState": 4,
+      "error": null,
+      "fade": 0.857,
+      "srcKind": "url",
+      "srcLen": 44
+     }
+    }
+   },
+   "worldmapImmediate": {
+    "current": "journey",
+    "lastBgm": "journey",
+    "mode": "file",
+    "activeName": "journey",
+    "suspended": false,
+    "needsGesture": false,
+    "failed": [],
+    "timer": false,
+    "ctxState": "running",
+    "masterGain": 1,
+    "effectiveVolume": 0.63,
+    "fadesActive": 2,
+    "settings": {
+     "bgm": 7,
+     "sfx": 8,
+     "master": 10
+    },
+    "elements": {
+     "title": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.136,
+      "muted": false,
+      "currentTime": 2.51,
+      "duration": 90.22,
+      "readyState": 4,
+      "error": null,
+      "fade": 0.215,
+      "srcKind": "url",
+      "srcLen": 44
+     },
+     "journey": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.459,
+      "muted": false,
+      "currentTime": 0.42,
+      "duration": 90.17,
+      "readyState": 4,
+      "error": null,
+      "fade": 0.729,
+      "srcKind": "url",
+      "srcLen": 46
+     }
+    }
+   },
+   "worldmap_titleFadedOut": {
+    "titlePaused": true,
+    "titleVolume": 0
+   },
+   "dialogue_screen": "dialogue",
+   "battle_screen": {
+    "screen": "battle",
+    "stage": "1-1",
+    "using2D": true
+   },
+   "battle_journeyFadedOut": {
+    "journeyPaused": true,
+    "journeyVolume": 0
+   },
+   "boss_battleFadedOut": {
+    "battlePaused": true,
+    "battleVolume": 0
+   },
+   "ending_bossFadedOut": {
+    "bossPaused": true,
+    "bossVolume": 0
+   },
+   "allTracksPlayed": {
+    "title": true,
+    "journey": true,
+    "battle": true,
+    "boss": true,
+    "ending": true
+   },
+   "errors": [],
+   "warns": [
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ],
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ]
+   ]
+  },
+  "volume": {
+   "steps": [
+    {
+     "tag": "initial(10/7)",
+     "settings": {
+      "bgm": 7,
+      "sfx": 8,
+      "master": 10
+     },
+     "effectiveVolume": 0.63,
+     "elVolume": 0.63,
+     "elMuted": false,
+     "masterGain": 1,
+     "buses": {
+      "master": 1,
+      "sfx": 0.800000011920929,
+      "bgm": 0.5950000286102295
+     },
+     "expect": 0.63,
+     "pass": true
+    },
+    {
+     "tag": "master=5",
+     "settings": {
+      "bgm": 7,
+      "sfx": 8,
+      "master": 5
+     },
+     "effectiveVolume": 0.315,
+     "elVolume": 0.315,
+     "elMuted": false,
+     "masterGain": 0.5,
+     "buses": {
+      "master": 0.5,
+      "sfx": 0.800000011920929,
+      "bgm": 0.5950000286102295
+     },
+     "expect": 0.315,
+     "pass": true
+    },
+    {
+     "tag": "master=5,bgm=10",
+     "settings": {
+      "bgm": 10,
+      "sfx": 8,
+      "master": 5
+     },
+     "effectiveVolume": 0.45,
+     "elVolume": 0.45,
+     "elMuted": false,
+     "masterGain": 0.5,
+     "buses": {
+      "master": 0.5,
+      "sfx": 0.800000011920929,
+      "bgm": 0.8500000238418579
+     },
+     "expect": 0.45,
+     "pass": true
+    },
+    {
+     "tag": "master=0",
+     "settings": {
+      "bgm": 10,
+      "sfx": 8,
+      "master": 0
+     },
+     "effectiveVolume": 0,
+     "elVolume": 0,
+     "elMuted": true,
+     "masterGain": 0,
+     "buses": {
+      "master": 0,
+      "sfx": 0.800000011920929,
+      "bgm": 0.8500000238418579
+     },
+     "expect": 0.0,
+     "pass": true
+    },
+    {
+     "tag": "bgm=0",
+     "settings": {
+      "bgm": 0,
+      "sfx": 8,
+      "master": 10
+     },
+     "effectiveVolume": 0,
+     "elVolume": 0,
+     "elMuted": true,
+     "masterGain": 1,
+     "buses": {
+      "master": 1,
+      "sfx": 0.800000011920929,
+      "bgm": 0
+     },
+     "expect": 0.0,
+     "pass": true
+    },
+    {
+     "tag": "restore(10/7,sfx=4)",
+     "settings": {
+      "bgm": 7,
+      "sfx": 4,
+      "master": 10
+     },
+     "effectiveVolume": 0.63,
+     "elVolume": 0.63,
+     "elMuted": false,
+     "masterGain": 1,
+     "buses": {
+      "master": 1,
+      "sfx": 0.4000000059604645,
+      "bgm": 0.5950000286102295
+     },
+     "expect": 0.63,
+     "pass": true
+    },
+    {
+     "tag": "UI master slider=4",
+     "settings": {
+      "bgm": 7,
+      "sfx": 8,
+      "master": 4
+     },
+     "effectiveVolume": 0.252,
+     "elVolume": 0.252,
+     "elMuted": false,
+     "masterGain": 0.4,
+     "buses": {
+      "master": 0.4000000059604645,
+      "sfx": 0.800000011920929,
+      "bgm": 0.5950000286102295
+     },
+     "expect": 0.252,
+     "pass": true
+    },
+    {
+     "tag": "UI bgm slider=0",
+     "settings": {
+      "bgm": 0,
+      "sfx": 8,
+      "master": 4
+     },
+     "effectiveVolume": 0,
+     "elVolume": 0,
+     "elMuted": true,
+     "masterGain": 0.4,
+     "buses": {
+      "master": 0.4000000059604645,
+      "sfx": 0.800000011920929,
+      "bgm": 0
+     },
+     "expect": 0.0,
+     "pass": true
+    },
+    {
+     "tag": "UI restore 10/7",
+     "settings": {
+      "bgm": 7,
+      "sfx": 8,
+      "master": 10
+     },
+     "effectiveVolume": 0.63,
+     "elVolume": 0.63,
+     "elMuted": false,
+     "masterGain": 1,
+     "buses": {
+      "master": 1,
+      "sfx": 0.800000011920929,
+      "bgm": 0.5950000286102295
+     },
+     "expect": 0.63,
+     "pass": true
+    }
+   ],
+   "ui_sliders_initial": {
+    "count": 3,
+    "values": [
+     "10",
+     "7",
+     "8"
+    ]
+   },
+   "ui_after_master": {
+    "volValues": [
+     "4",
+     "7",
+     "8"
+    ],
+    "storedMaster": 4
+   },
+   "pass": true,
+   "errors": []
+  },
+  "lifecycle": {
+   "tracks": {
+    "title": {
+     "before": {
+      "current": "title",
+      "activeName": "title",
+      "mode": "file",
+      "suspended": false,
+      "ctxState": "running",
+      "masterGain": 1,
+      "needsGesture": false,
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 1.99,
+      "duration": 90.22,
+      "readyState": 4,
+      "fade": 1,
+      "srcKind": "url",
+      "error": null,
+      "failed": [],
+      "fadesActive": 0,
+      "pass": true
+     },
+     "events": {
+      "visibilitychange_hidden": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "title",
+        "lastBgm": "title",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 1.99,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterVisible": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 2.95,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "blur": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "title",
+        "lastBgm": "title",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2.96,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterFocus": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 3.92,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "pagehide": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "title",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 3.92,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterResume": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 4.89,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "appStateChange_false": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "title",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 4.89,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterActive": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 5.85,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "backButton": {
+       "before": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 7.06,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       },
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "title",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 7.06,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterAutoResume": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.621,
+        "muted": false,
+        "currentTime": 7.76,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 0.986,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 1,
+        "pass": true
+       }
+      }
+     },
+     "pass": true
+    },
+    "journey": {
+     "before": {
+      "current": "journey",
+      "activeName": "journey",
+      "mode": "file",
+      "suspended": false,
+      "ctxState": "running",
+      "masterGain": 1,
+      "needsGesture": false,
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 0.95,
+      "duration": 90.17,
+      "readyState": 4,
+      "fade": 1,
+      "srcKind": "url",
+      "error": null,
+      "failed": [],
+      "fadesActive": 0,
+      "pass": true
+     },
+     "events": {
+      "visibilitychange_hidden": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "journey",
+        "lastBgm": "journey",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0.95,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterVisible": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 1.91,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "blur": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "journey",
+        "lastBgm": "journey",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 1.91,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterFocus": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 2.88,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "pagehide": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "journey",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2.88,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterResume": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 3.84,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "appStateChange_false": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "journey",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 3.84,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterActive": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 4.8,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "backButton": {
+       "before": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 6.01,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       },
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "journey",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 6.01,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterAutoResume": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.621,
+        "muted": false,
+        "currentTime": 6.71,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 0.986,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 1,
+        "pass": true
+       }
+      }
+     },
+     "pass": true
+    },
+    "battle": {
+     "before": {
+      "current": "battle",
+      "activeName": "battle",
+      "mode": "file",
+      "suspended": false,
+      "ctxState": "running",
+      "masterGain": 1,
+      "needsGesture": false,
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 0.94,
+      "duration": 90.22,
+      "readyState": 4,
+      "fade": 1,
+      "srcKind": "url",
+      "error": null,
+      "failed": [],
+      "fadesActive": 0,
+      "pass": true
+     },
+     "events": {
+      "visibilitychange_hidden": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "battle",
+        "lastBgm": "battle",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0.94,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterVisible": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 1.91,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "blur": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "battle",
+        "lastBgm": "battle",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 1.91,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterFocus": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 2.87,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "pagehide": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "battle",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2.87,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterResume": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 3.84,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "appStateChange_false": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "battle",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 3.84,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterActive": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 4.8,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "backButton": {
+       "before": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 6.01,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       },
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "battle",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 6.01,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterAutoResume": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.621,
+        "muted": false,
+        "currentTime": 6.73,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 0.986,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 1,
+        "pass": true
+       }
+      }
+     },
+     "pass": true
+    },
+    "boss": {
+     "before": {
+      "current": "boss",
+      "activeName": "boss",
+      "mode": "file",
+      "suspended": false,
+      "ctxState": "running",
+      "masterGain": 1,
+      "needsGesture": false,
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 0.94,
+      "duration": 90.22,
+      "readyState": 4,
+      "fade": 1,
+      "srcKind": "url",
+      "error": null,
+      "failed": [],
+      "fadesActive": 0,
+      "pass": true
+     },
+     "events": {
+      "visibilitychange_hidden": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "boss",
+        "lastBgm": "boss",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0.94,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterVisible": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 1.9,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "blur": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "boss",
+        "lastBgm": "boss",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 1.9,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterFocus": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 2.87,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "pagehide": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "boss",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2.87,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterResume": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 3.83,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "appStateChange_false": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "boss",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 3.83,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterActive": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 4.8,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "backButton": {
+       "before": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 6,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       },
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "boss",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 6,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterAutoResume": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.621,
+        "muted": false,
+        "currentTime": 6.72,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 0.986,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 1,
+        "pass": true
+       }
+      }
+     },
+     "pass": true
+    },
+    "ending": {
+     "before": {
+      "current": "ending",
+      "activeName": "ending",
+      "mode": "file",
+      "suspended": false,
+      "ctxState": "running",
+      "masterGain": 1,
+      "needsGesture": false,
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 0.93,
+      "duration": 99.02,
+      "readyState": 4,
+      "fade": 1,
+      "srcKind": "url",
+      "error": null,
+      "failed": [],
+      "fadesActive": 0,
+      "pass": true
+     },
+     "events": {
+      "visibilitychange_hidden": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "ending",
+        "lastBgm": "ending",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "ending": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0.93,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterVisible": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 1.88,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "blur": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "ending",
+        "lastBgm": "ending",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "ending": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 1.88,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterFocus": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 2.84,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "pagehide": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "ending",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "ending": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2.84,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterResume": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 3.81,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "appStateChange_false": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "ending",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "ending": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 3.81,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterActive": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 4.77,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "backButton": {
+       "before": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 5.98,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       },
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "ending",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "ending": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 5.98,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterAutoResume": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.621,
+        "muted": false,
+        "currentTime": 6.7,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 0.986,
+        "srcKind": "url",
+        "error": null,
+        "failed": [],
+        "fadesActive": 1,
+        "pass": true
+       }
+      }
+     },
+     "pass": true
+    }
+   },
+   "listeners": [
+    "backButton",
+    "appStateChange"
+   ],
+   "pass": true,
+   "errors": []
+  }
+ },
+ "standalone": {
+  "flow": {
+   "steps": {
+    "title": {
+     "current": "title",
+     "activeName": "title",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 1.5,
+     "duration": 90.22,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "data",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "worldmap": {
+     "current": "journey",
+     "activeName": "journey",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 1.34,
+     "duration": 90.17,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "data",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "party": {
+     "current": "journey",
+     "activeName": "journey",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 2.08,
+     "duration": 90.17,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "data",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "dialogue": {
+     "current": "journey",
+     "activeName": "journey",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 3.51,
+     "duration": 90.17,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "data",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "battle_1-1": {
+     "current": "battle",
+     "activeName": "battle",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 2.85,
+     "duration": 90.22,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "data",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "battle_1-3_boss": {
+     "current": "boss",
+     "activeName": "boss",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 2.91,
+     "duration": 90.22,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "data",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "ending": {
+     "current": "ending",
+     "activeName": "ending",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 0.92,
+     "duration": 99.02,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "data",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "dialogue_back_journey": {
+     "current": "journey",
+     "activeName": "journey",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 0.93,
+     "duration": 90.17,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "data",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "back_to_title": {
+     "current": "title",
+     "activeName": "title",
+     "mode": "file",
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "needsGesture": false,
+     "paused": false,
+     "loop": true,
+     "volume": 0.63,
+     "muted": false,
+     "currentTime": 0.94,
+     "duration": 90.22,
+     "readyState": 4,
+     "fade": 1,
+     "srcKind": "data",
+     "error": null,
+     "failed": [],
+     "fadesActive": 0,
+     "pass": true
+    },
+    "event_synth": {
+     "current": "event",
+     "mode": "synth",
+     "timer": true,
+     "activeName": null,
+     "pass": true
+    }
+   },
+   "beforeGesture": {
+    "current": "title",
+    "lastBgm": "title",
+    "mode": "file",
+    "activeName": "title",
+    "suspended": false,
+    "needsGesture": false,
+    "failed": [],
+    "timer": false,
+    "ctxState": null,
+    "masterGain": null,
+    "effectiveVolume": 0.63,
+    "fadesActive": 1,
+    "settings": {
+     "bgm": 7,
+     "sfx": 8,
+     "master": 10
+    },
+    "elements": {
+     "title": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.567,
+      "muted": false,
+      "currentTime": 0.46,
+      "duration": 90.22,
+      "readyState": 4,
+      "error": null,
+      "fade": 0.9,
+      "srcKind": "data",
+      "srcLen": 962839
+     }
+    }
+   },
+   "worldmapImmediate": {
+    "current": "journey",
+    "lastBgm": "journey",
+    "mode": "file",
+    "activeName": "journey",
+    "suspended": false,
+    "needsGesture": false,
+    "failed": [],
+    "timer": false,
+    "ctxState": "running",
+    "masterGain": 1,
+    "effectiveVolume": 0.63,
+    "fadesActive": 2,
+    "settings": {
+     "bgm": 7,
+     "sfx": 8,
+     "master": 10
+    },
+    "elements": {
+     "title": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.107,
+      "muted": false,
+      "currentTime": 2.48,
+      "duration": 90.22,
+      "readyState": 4,
+      "error": null,
+      "fade": 0.169,
+      "srcKind": "data",
+      "srcLen": 962839
+     },
+     "journey": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.486,
+      "muted": false,
+      "currentTime": 0.44,
+      "duration": 90.17,
+      "readyState": 4,
+      "error": null,
+      "fade": 0.771,
+      "srcKind": "data",
+      "srcLen": 962327
+     }
+    }
+   },
+   "worldmap_titleFadedOut": {
+    "titlePaused": true,
+    "titleVolume": 0
+   },
+   "dialogue_screen": "dialogue",
+   "battle_screen": {
+    "screen": "battle",
+    "stage": "1-1",
+    "using2D": true
+   },
+   "battle_journeyFadedOut": {
+    "journeyPaused": true,
+    "journeyVolume": 0
+   },
+   "boss_battleFadedOut": {
+    "battlePaused": true,
+    "battleVolume": 0
+   },
+   "ending_bossFadedOut": {
+    "bossPaused": true,
+    "bossVolume": 0
+   },
+   "allTracksPlayed": {
+    "title": true,
+    "journey": true,
+    "battle": true,
+    "boss": true,
+    "ending": true
+   },
+   "errors": [],
+   "warns": [
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ],
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ]
+   ]
+  },
+  "crossfade": {
+   "start": {
+    "current": "title",
+    "lastBgm": "title",
+    "mode": "file",
+    "activeName": "title",
+    "suspended": false,
+    "needsGesture": false,
+    "failed": [],
+    "timer": false,
+    "ctxState": "running",
+    "masterGain": 1,
+    "effectiveVolume": 0.63,
+    "fadesActive": 0,
+    "settings": {
+     "bgm": 7,
+     "sfx": 8,
+     "master": 10
+    },
+    "elements": {
+     "title": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 1.59,
+      "duration": 90.22,
+      "readyState": 4,
+      "error": null,
+      "fade": 1,
+      "srcKind": "data",
+      "srcLen": 962839
+     }
+    }
+   },
+   "t180": {
+    "current": "journey",
+    "lastBgm": "journey",
+    "mode": "file",
+    "activeName": "journey",
+    "suspended": false,
+    "needsGesture": false,
+    "failed": [],
+    "timer": false,
+    "ctxState": "running",
+    "masterGain": 1,
+    "effectiveVolume": 0.63,
+    "fadesActive": 2,
+    "settings": {
+     "bgm": 7,
+     "sfx": 8,
+     "master": 10
+    },
+    "elements": {
+     "title": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.455,
+      "muted": false,
+      "currentTime": 1.78,
+      "duration": 90.22,
+      "readyState": 4,
+      "error": null,
+      "fade": 0.723,
+      "srcKind": "data",
+      "srcLen": 962839
+     },
+     "journey": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.162,
+      "muted": false,
+      "currentTime": 0.11,
+      "duration": 90.17,
+      "readyState": 4,
+      "error": null,
+      "fade": 0.257,
+      "srcKind": "data",
+      "srcLen": 962327
+     }
+    }
+   },
+   "t400": {
+    "current": "journey",
+    "lastBgm": "journey",
+    "mode": "file",
+    "activeName": "journey",
+    "suspended": false,
+    "needsGesture": false,
+    "failed": [],
+    "timer": false,
+    "ctxState": "running",
+    "masterGain": 1,
+    "effectiveVolume": 0.63,
+    "fadesActive": 2,
+    "settings": {
+     "bgm": 7,
+     "sfx": 8,
+     "master": 10
+    },
+    "elements": {
+     "title": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.252,
+      "muted": false,
+      "currentTime": 2,
+      "duration": 90.22,
+      "readyState": 4,
+      "error": null,
+      "fade": 0.4,
+      "srcKind": "data",
+      "srcLen": 962839
+     },
+     "journey": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.351,
+      "muted": false,
+      "currentTime": 0.34,
+      "duration": 90.17,
+      "readyState": 4,
+      "error": null,
+      "fade": 0.557,
+      "srcKind": "data",
+      "srcLen": 962327
+     }
+    }
+   },
+   "t1200": {
+    "current": "journey",
+    "lastBgm": "journey",
+    "mode": "file",
+    "activeName": "journey",
+    "suspended": false,
+    "needsGesture": false,
+    "failed": [],
+    "timer": false,
+    "ctxState": "running",
+    "masterGain": 1,
+    "effectiveVolume": 0.63,
+    "fadesActive": 0,
+    "settings": {
+     "bgm": 7,
+     "sfx": 8,
+     "master": 10
+    },
+    "elements": {
+     "title": {
+      "paused": true,
+      "loop": true,
+      "volume": 0,
+      "muted": true,
+      "currentTime": 0,
+      "duration": 90.22,
+      "readyState": 4,
+      "error": null,
+      "fade": 0,
+      "srcKind": "data",
+      "srcLen": 962839
+     },
+     "journey": {
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 1.14,
+      "duration": 90.17,
+      "readyState": 4,
+      "error": null,
+      "fade": 1,
+      "srcKind": "data",
+      "srcLen": 962327
+     }
+    }
+   },
+   "pass": true,
+   "checks": {
+    "bothPlayingAt180ms": true,
+    "titleDecreasing": true,
+    "journeyIncreasing": true,
+    "titlePausedAtEnd": true,
+    "journeyFinalVolume": 0.63,
+    "journeyFinalFade": 1,
+    "fadesActiveAtEnd": 0
+   },
+   "errors": []
+  },
+  "volume": {
+   "steps": [
+    {
+     "tag": "initial(10/7)",
+     "settings": {
+      "bgm": 7,
+      "sfx": 8,
+      "master": 10
+     },
+     "effectiveVolume": 0.63,
+     "elVolume": 0.63,
+     "elMuted": false,
+     "masterGain": 1,
+     "buses": {
+      "master": 1,
+      "sfx": 0.800000011920929,
+      "bgm": 0.5950000286102295
+     },
+     "expect": 0.63,
+     "pass": true
+    },
+    {
+     "tag": "master=5",
+     "settings": {
+      "bgm": 7,
+      "sfx": 8,
+      "master": 5
+     },
+     "effectiveVolume": 0.315,
+     "elVolume": 0.315,
+     "elMuted": false,
+     "masterGain": 0.5,
+     "buses": {
+      "master": 0.5,
+      "sfx": 0.800000011920929,
+      "bgm": 0.5950000286102295
+     },
+     "expect": 0.315,
+     "pass": true
+    },
+    {
+     "tag": "master=5,bgm=10",
+     "settings": {
+      "bgm": 10,
+      "sfx": 8,
+      "master": 5
+     },
+     "effectiveVolume": 0.45,
+     "elVolume": 0.45,
+     "elMuted": false,
+     "masterGain": 0.5,
+     "buses": {
+      "master": 0.5,
+      "sfx": 0.800000011920929,
+      "bgm": 0.8500000238418579
+     },
+     "expect": 0.45,
+     "pass": true
+    },
+    {
+     "tag": "master=0",
+     "settings": {
+      "bgm": 10,
+      "sfx": 8,
+      "master": 0
+     },
+     "effectiveVolume": 0,
+     "elVolume": 0,
+     "elMuted": true,
+     "masterGain": 0,
+     "buses": {
+      "master": 0,
+      "sfx": 0.800000011920929,
+      "bgm": 0.8500000238418579
+     },
+     "expect": 0.0,
+     "pass": true
+    },
+    {
+     "tag": "bgm=0",
+     "settings": {
+      "bgm": 0,
+      "sfx": 8,
+      "master": 10
+     },
+     "effectiveVolume": 0,
+     "elVolume": 0,
+     "elMuted": true,
+     "masterGain": 1,
+     "buses": {
+      "master": 1,
+      "sfx": 0.800000011920929,
+      "bgm": 0
+     },
+     "expect": 0.0,
+     "pass": true
+    },
+    {
+     "tag": "restore(10/7,sfx=4)",
+     "settings": {
+      "bgm": 7,
+      "sfx": 4,
+      "master": 10
+     },
+     "effectiveVolume": 0.63,
+     "elVolume": 0.63,
+     "elMuted": false,
+     "masterGain": 1,
+     "buses": {
+      "master": 1,
+      "sfx": 0.4000000059604645,
+      "bgm": 0.5950000286102295
+     },
+     "expect": 0.63,
+     "pass": true
+    },
+    {
+     "tag": "UI master slider=4",
+     "settings": {
+      "bgm": 7,
+      "sfx": 8,
+      "master": 4
+     },
+     "effectiveVolume": 0.252,
+     "elVolume": 0.252,
+     "elMuted": false,
+     "masterGain": 0.4,
+     "buses": {
+      "master": 0.4000000059604645,
+      "sfx": 0.800000011920929,
+      "bgm": 0.5950000286102295
+     },
+     "expect": 0.252,
+     "pass": true
+    },
+    {
+     "tag": "UI bgm slider=0",
+     "settings": {
+      "bgm": 0,
+      "sfx": 8,
+      "master": 4
+     },
+     "effectiveVolume": 0,
+     "elVolume": 0,
+     "elMuted": true,
+     "masterGain": 0.4,
+     "buses": {
+      "master": 0.4000000059604645,
+      "sfx": 0.800000011920929,
+      "bgm": 0
+     },
+     "expect": 0.0,
+     "pass": true
+    },
+    {
+     "tag": "UI restore 10/7",
+     "settings": {
+      "bgm": 7,
+      "sfx": 8,
+      "master": 10
+     },
+     "effectiveVolume": 0.63,
+     "elVolume": 0.63,
+     "elMuted": false,
+     "masterGain": 1,
+     "buses": {
+      "master": 1,
+      "sfx": 0.800000011920929,
+      "bgm": 0.5950000286102295
+     },
+     "expect": 0.63,
+     "pass": true
+    }
+   ],
+   "ui_sliders_initial": {
+    "count": 3,
+    "values": [
+     "10",
+     "7",
+     "8"
+    ]
+   },
+   "ui_after_master": {
+    "volValues": [
+     "4",
+     "7",
+     "8"
+    ],
+    "storedMaster": 4
+   },
+   "pass": true,
+   "errors": []
+  },
+  "lifecycle": {
+   "tracks": {
+    "title": {
+     "before": {
+      "current": "title",
+      "activeName": "title",
+      "mode": "file",
+      "suspended": false,
+      "ctxState": "running",
+      "masterGain": 1,
+      "needsGesture": false,
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 2,
+      "duration": 90.22,
+      "readyState": 4,
+      "fade": 1,
+      "srcKind": "data",
+      "error": null,
+      "failed": [],
+      "fadesActive": 0,
+      "pass": true
+     },
+     "events": {
+      "visibilitychange_hidden": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "title",
+        "lastBgm": "title",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterVisible": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 2.96,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "blur": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "title",
+        "lastBgm": "title",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2.96,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterFocus": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 3.94,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "pagehide": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "title",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 3.94,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterResume": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 4.91,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "appStateChange_false": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "title",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 4.91,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterActive": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 5.87,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "backButton": {
+       "before": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 7.08,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       },
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "title",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 7.08,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterAutoResume": {
+        "current": "title",
+        "activeName": "title",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.621,
+        "muted": false,
+        "currentTime": 7.78,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 0.986,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 1,
+        "pass": true
+       }
+      }
+     },
+     "pass": true
+    },
+    "journey": {
+     "before": {
+      "current": "journey",
+      "activeName": "journey",
+      "mode": "file",
+      "suspended": false,
+      "ctxState": "running",
+      "masterGain": 1,
+      "needsGesture": false,
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 0.95,
+      "duration": 90.17,
+      "readyState": 4,
+      "fade": 1,
+      "srcKind": "data",
+      "error": null,
+      "failed": [],
+      "fadesActive": 0,
+      "pass": true
+     },
+     "events": {
+      "visibilitychange_hidden": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "journey",
+        "lastBgm": "journey",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0.95,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterVisible": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 1.91,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "blur": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "journey",
+        "lastBgm": "journey",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 1.91,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterFocus": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 2.85,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "pagehide": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "journey",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2.86,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterResume": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 3.82,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "appStateChange_false": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "journey",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 3.82,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterActive": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 4.78,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "backButton": {
+       "before": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 5.99,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       },
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "journey",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 5.99,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterAutoResume": {
+        "current": "journey",
+        "activeName": "journey",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.621,
+        "muted": false,
+        "currentTime": 6.69,
+        "duration": 90.17,
+        "readyState": 4,
+        "fade": 0.986,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 1,
+        "pass": true
+       }
+      }
+     },
+     "pass": true
+    },
+    "battle": {
+     "before": {
+      "current": "battle",
+      "activeName": "battle",
+      "mode": "file",
+      "suspended": false,
+      "ctxState": "running",
+      "masterGain": 1,
+      "needsGesture": false,
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 0.94,
+      "duration": 90.22,
+      "readyState": 4,
+      "fade": 1,
+      "srcKind": "data",
+      "error": null,
+      "failed": [],
+      "fadesActive": 0,
+      "pass": true
+     },
+     "events": {
+      "visibilitychange_hidden": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "battle",
+        "lastBgm": "battle",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0.94,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterVisible": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 1.91,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "blur": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "battle",
+        "lastBgm": "battle",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 1.91,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterFocus": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 2.87,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "pagehide": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "battle",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2.87,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterResume": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 3.84,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "appStateChange_false": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "battle",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 3.84,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterActive": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 4.8,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "backButton": {
+       "before": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 6.01,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       },
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "battle",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 6.01,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterAutoResume": {
+        "current": "battle",
+        "activeName": "battle",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.621,
+        "muted": false,
+        "currentTime": 6.73,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 0.986,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 1,
+        "pass": true
+       }
+      }
+     },
+     "pass": true
+    },
+    "boss": {
+     "before": {
+      "current": "boss",
+      "activeName": "boss",
+      "mode": "file",
+      "suspended": false,
+      "ctxState": "running",
+      "masterGain": 1,
+      "needsGesture": false,
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 0.94,
+      "duration": 90.22,
+      "readyState": 4,
+      "fade": 1,
+      "srcKind": "data",
+      "error": null,
+      "failed": [],
+      "fadesActive": 0,
+      "pass": true
+     },
+     "events": {
+      "visibilitychange_hidden": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "boss",
+        "lastBgm": "boss",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0.94,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterVisible": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 1.91,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "blur": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "boss",
+        "lastBgm": "boss",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 1.91,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterFocus": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 2.87,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "pagehide": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "boss",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2.87,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterResume": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 3.81,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "appStateChange_false": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "boss",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 3.82,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterActive": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 4.78,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "backButton": {
+       "before": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 5.98,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       },
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "boss",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 5.98,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterAutoResume": {
+        "current": "boss",
+        "activeName": "boss",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.621,
+        "muted": false,
+        "currentTime": 6.7,
+        "duration": 90.22,
+        "readyState": 4,
+        "fade": 0.986,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 1,
+        "pass": true
+       }
+      }
+     },
+     "pass": true
+    },
+    "ending": {
+     "before": {
+      "current": "ending",
+      "activeName": "ending",
+      "mode": "file",
+      "suspended": false,
+      "ctxState": "running",
+      "masterGain": 1,
+      "needsGesture": false,
+      "paused": false,
+      "loop": true,
+      "volume": 0.63,
+      "muted": false,
+      "currentTime": 0.94,
+      "duration": 99.02,
+      "readyState": 4,
+      "fade": 1,
+      "srcKind": "data",
+      "error": null,
+      "failed": [],
+      "fadesActive": 0,
+      "pass": true
+     },
+     "events": {
+      "visibilitychange_hidden": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "ending",
+        "lastBgm": "ending",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "ending": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0.94,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterVisible": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 1.9,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "blur": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": "ending",
+        "lastBgm": "ending",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "ending": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 1.9,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterFocus": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 2.87,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "pagehide": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "ending",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "ending": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 2.87,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterResume": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 3.83,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "appStateChange_false": {
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "ending",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "ending": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 3.83,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterActive": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 4.8,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       }
+      },
+      "backButton": {
+       "before": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.63,
+        "muted": false,
+        "currentTime": 6,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 1,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 0,
+        "pass": true
+       },
+       "stopped": {
+        "suspended": true,
+        "ctxState": "suspended",
+        "masterGain": 0,
+        "timer": false,
+        "current": null,
+        "lastBgm": "ending",
+        "allPaused": true,
+        "maxVolume": 0,
+        "elements": {
+         "title": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "journey": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "battle": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "boss": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 0,
+          "fade": 0
+         },
+         "ending": {
+          "paused": true,
+          "volume": 0,
+          "muted": true,
+          "currentTime": 6,
+          "fade": 0
+         }
+        },
+        "pass": true
+       },
+       "afterAutoResume": {
+        "current": "ending",
+        "activeName": "ending",
+        "mode": "file",
+        "suspended": false,
+        "ctxState": "running",
+        "masterGain": 1,
+        "needsGesture": false,
+        "paused": false,
+        "loop": true,
+        "volume": 0.621,
+        "muted": false,
+        "currentTime": 6.72,
+        "duration": 99.02,
+        "readyState": 4,
+        "fade": 0.986,
+        "srcKind": "data",
+        "error": null,
+        "failed": [],
+        "fadesActive": 1,
+        "pass": true
+       }
+      }
+     },
+     "pass": true
+    }
+   },
+   "listeners": [
+    "backButton",
+    "appStateChange"
+   ],
+   "pass": true,
+   "errors": []
+  },
+  "gesture_unlock": {
+   "beforeGesture": {
+    "current": "title",
+    "activeName": "title",
+    "mode": "file",
+    "suspended": false,
+    "ctxState": null,
+    "masterGain": null,
+    "needsGesture": true,
+    "paused": true,
+    "loop": true,
+    "volume": 0,
+    "muted": true,
+    "currentTime": 0,
+    "duration": 90.22,
+    "readyState": 4,
+    "fade": 0,
+    "srcKind": "data",
+    "error": null,
+    "failed": [],
+    "fadesActive": 1,
+    "pass": false
+   },
+   "errorsBefore": [],
+   "afterGesture": {
+    "current": "title",
+    "activeName": "title",
+    "mode": "file",
+    "suspended": false,
+    "ctxState": "running",
+    "masterGain": 1,
+    "needsGesture": false,
+    "paused": false,
+    "loop": true,
+    "volume": 0.63,
+    "muted": false,
+    "currentTime": 0.97,
+    "duration": 90.22,
+    "readyState": 4,
+    "fade": 1,
+    "srcKind": "data",
+    "error": null,
+    "failed": [],
+    "fadesActive": 0,
+    "pass": true
+   },
+   "pass": true,
+   "errors": []
+  },
+  "fallback": {
+   "bootBeforeGesture": {
+    "current": "title",
+    "failed": [
+     "title"
+    ],
+    "mode": "synth",
+    "timer": false,
+    "ctxState": null
+   },
+   "titleAfterGesture": {
+    "current": "title",
+    "failed": [
+     "title"
+    ],
+    "mode": "synth",
+    "timer": true,
+    "ctxState": "running",
+    "titleElPaused": true
+   },
+   "battleFail": {
+    "current": "battle",
+    "failed": [
+     "title",
+     "battle"
+    ],
+    "mode": "synth",
+    "timer": true,
+    "ctxState": "running"
+   },
+   "eventSynth": {
+    "current": "event",
+    "mode": "synth",
+    "timer": true
+   },
+   "pass": true,
+   "errors": []
+  },
+  "version_i18n": {
+   "ko": {
+    "text": "v0.2.2 · 2단계 플레이 테스트",
+    "htmlLang": "ko",
+    "rect": {
+     "x": 1073,
+     "y": 689,
+     "w": 187,
+     "h": 17
+    },
+    "errors": []
+   },
+   "en": {
+    "text": "v0.2.2 · Stage 2 Playtest",
+    "htmlLang": "en",
+    "rect": {
+     "x": 1105,
+     "y": 689,
+     "w": 155,
+     "h": 17
+    },
+    "errors": []
+   },
+   "ja": {
+    "text": "v0.2.2・第2段階プレイテスト",
+    "htmlLang": "ja",
+    "rect": {
+     "x": 1063,
+     "y": 689,
+     "w": 197,
+     "h": 17
+    },
+    "errors": []
+   },
+   "pass": true
+  },
+  "shots": {
+   "title_version": "v0.2.2 · 2단계 플레이 테스트",
+   "title_shot": "qa/screenshots/v22_nowebgl_title_1280x720.png",
+   "battle_shot": "qa/screenshots/v22_nowebgl_battle_1-1_1280x720.png",
+   "battle_state": {
+    "using2D": true,
+    "stage": "1-1",
+    "bgm": "battle",
+    "bgmPaused": false,
+    "bgmVolume": 0.63
+   },
+   "errors": []
+  }
+ },
+ "specs": {
+  "encoding": "ffmpeg -vn -map_metadata -1 -codec:a libmp3lame -b:a 64k -ac 2 -ar 48000 -joint_stereo 1",
+  "tracks": {
+   "title": {
+    "source": "0-vellanor-bgm-title.mp3",
+    "dst": "src/assets/audio/title.mp3",
+    "src": {
+     "duration_s": 90.216,
+     "bitrate_kbps": 192,
+     "sample_rate": 48000,
+     "channels": 2,
+     "size": 2172992,
+     "lufs": -14.2
+    },
+    "applied": {
+     "duration_s": 90.216,
+     "bitrate_kbps": 64,
+     "sample_rate": 48000,
+     "channels": 2,
+     "size": 722112,
+     "lufs": -14.6,
+     "peak_dbfs": -2.7
+    }
+   },
+   "journey": {
+    "source": "1-vellanor-bgm-journey.mp3",
+    "dst": "src/assets/audio/journey.mp3",
+    "src": {
+     "duration_s": 90.168,
+     "bitrate_kbps": 192,
+     "sample_rate": 48000,
+     "channels": 2,
+     "size": 2171840,
+     "lufs": -14.2
+    },
+    "applied": {
+     "duration_s": 90.168,
+     "bitrate_kbps": 64,
+     "sample_rate": 48000,
+     "channels": 2,
+     "size": 721728,
+     "lufs": -14.7,
+     "peak_dbfs": -0.1
+    }
+   },
+   "battle": {
+    "source": "2-vellanor-bgm-battle.mp3",
+    "dst": "src/assets/audio/battle.mp3",
+    "src": {
+     "duration_s": 90.216,
+     "bitrate_kbps": 192,
+     "sample_rate": 48000,
+     "channels": 2,
+     "size": 2172992,
+     "lufs": -14.2
+    },
+    "applied": {
+     "duration_s": 90.216,
+     "bitrate_kbps": 64,
+     "sample_rate": 48000,
+     "channels": 2,
+     "size": 722112,
+     "lufs": -14.6,
+     "peak_dbfs": -0.1
+    }
+   },
+   "boss": {
+    "source": "3-vellanor-bgm-boss.mp3",
+    "dst": "src/assets/audio/boss.mp3",
+    "src": {
+     "duration_s": 90.216,
+     "bitrate_kbps": 192,
+     "sample_rate": 48000,
+     "channels": 2,
+     "size": 2172992,
+     "lufs": -14.2
+    },
+    "applied": {
+     "duration_s": 90.216,
+     "bitrate_kbps": 64,
+     "sample_rate": 48000,
+     "channels": 2,
+     "size": 722112,
+     "lufs": -14.6,
+     "peak_dbfs": -0.7
+    }
+   },
+   "ending": {
+    "source": "4-vellanor-bgm-ending.mp3",
+    "dst": "src/assets/audio/ending.mp3",
+    "src": {
+     "duration_s": 99.024,
+     "bitrate_kbps": 192,
+     "sample_rate": 48000,
+     "channels": 2,
+     "size": 2384384,
+     "lufs": -14.2
+    },
+    "applied": {
+     "duration_s": 99.024,
+     "bitrate_kbps": 64,
+     "sample_rate": 48000,
+     "channels": 2,
+     "size": 792576,
+     "lufs": -14.7,
+     "peak_dbfs": 0.1
+    }
+   }
+  },
+  "total_source_bytes": 11075200,
+  "total_applied_bytes": 3680640,
+  "standalone_html_bytes": 9592660,
+  "dist_audio_bytes": 3680640,
+  "src_audio_bytes": 3680640
+ },
+ "summary": {
+  "standalone": {
+   "flow_all_tracks_played": {
+    "title": true,
+    "journey": true,
+    "battle": true,
+    "boss": true,
+    "ending": true
+   },
+   "flow_errors": 0,
+   "crossfade_pass": true,
+   "volume_pass": true,
+   "lifecycle_pass": true,
+   "lifecycle_tracks": {
+    "title": true,
+    "journey": true,
+    "battle": true,
+    "boss": true,
+    "ending": true
+   },
+   "gesture_unlock_pass": true,
+   "fallback_pass": true,
+   "version_i18n_pass": true,
+   "errors_total": 0
+  },
+  "dist_http": {
+   "flow_all_tracks_played": {
+    "title": true,
+    "journey": true,
+    "battle": true,
+    "boss": true,
+    "ending": true
+   },
+   "flow_errors": 0,
+   "volume_pass": true,
+   "lifecycle_pass": true,
+   "media_200_audio_mpeg": true,
+   "errors_total": 0
+  }
+ }
+}

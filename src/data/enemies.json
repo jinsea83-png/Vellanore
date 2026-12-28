@@ -1,0 +1,73 @@
+{
+  "goblin_raider": {
+    "id": "goblin_raider", "name": "고블린 약탈자", "kind": "normal", "sprite": "u_goblin", "portrait": null,
+    "level": 1, "hp": 34, "mp": 0, "atk": 14, "def": 6, "agi": 10, "mov": 4, "moveType": "walk",
+    "weapon": { "name": "곤봉", "rangeMin": 1, "rangeMax": 1, "element": "earth" },
+    "attackSkill": "club_smash", "skills": [], "ai": "aggressive", "size": 1.0,
+    "exp": 14, "gold": 12, "drops": [ { "id": "potion_s", "chance": 15 } ]
+  },
+  "mask_scout": {
+    "id": "mask_scout", "name": "가면 정찰병", "kind": "normal", "sprite": "u_scout", "portrait": null,
+    "level": 1, "hp": 30, "mp": 0, "atk": 15, "def": 8, "agi": 12, "mov": 5, "moveType": "skirmisher",
+    "weapon": { "name": "단창", "rangeMin": 1, "rangeMax": 1, "element": "none" },
+    "attackSkill": "spear_thrust", "skills": [], "ai": "aggressive", "size": 1.0,
+    "exp": 15, "gold": 14, "drops": []
+  },
+  "mask_archer": {
+    "id": "mask_archer", "name": "가면 궁병", "kind": "normal", "sprite": "u_archer_enemy", "portrait": null,
+    "level": 1, "hp": 25, "mp": 8, "atk": 15, "def": 6, "agi": 13, "mov": 4, "moveType": "walk",
+    "weapon": { "name": "곡궁", "rangeMin": 2, "rangeMax": 5, "element": "none" },
+    "attackSkill": "cult_arrow", "skills": [], "ai": "highground", "size": 1.0,
+    "exp": 16, "gold": 14, "drops": []
+  },
+  "bandit": {
+    "id": "bandit", "name": "검은발톱 도적", "kind": "normal", "sprite": "u_bandit", "portrait": null,
+    "level": 2, "hp": 38, "mp": 0, "atk": 17, "def": 8, "agi": 12, "mov": 5, "moveType": "skirmisher",
+    "weapon": { "name": "손도끼", "rangeMin": 1, "rangeMax": 1, "element": "none" },
+    "attackSkill": "axe_chop", "skills": [], "ai": "aggressive", "size": 1.0,
+    "exp": 18, "gold": 16, "drops": [ { "id": "potion_s", "chance": 15 } ]
+  },
+  "wolf": {
+    "id": "wolf", "name": "숲의 늑대", "kind": "normal", "sprite": "u_wolf", "portrait": null,
+    "level": 2, "hp": 30, "mp": 0, "atk": 16, "def": 6, "agi": 17, "mov": 6, "moveType": "skirmisher",
+    "weapon": { "name": "이빨", "rangeMin": 1, "rangeMax": 1, "element": "none" },
+    "attackSkill": "bite", "skills": [], "ai": "aggressive", "size": 0.95,
+    "exp": 17, "gold": 10, "drops": []
+  },
+  "bandit_boss": {
+    "id": "bandit_boss", "name": "도적 두목 검은발톱", "kind": "mid", "sprite": "u_bandit_boss", "portrait": null,
+    "level": 3, "hp": 90, "mp": 12, "atk": 22, "def": 12, "agi": 13, "mov": 5, "moveType": "skirmisher",
+    "weapon": { "name": "대부등 도끼", "rangeMin": 1, "rangeMax": 1, "element": "none" },
+    "attackSkill": "claw_strike", "skills": ["whirlwind"], "ai": "aggressive", "size": 1.2,
+    "exp": 60, "gold": 80, "drops": [ { "id": "potion_s", "chance": 100 } ]
+  },
+  "mask_knight": {
+    "id": "mask_knight", "name": "가면 기사", "kind": "normal", "sprite": "u_darkknight", "portrait": null,
+    "level": 3, "hp": 54, "mp": 0, "atk": 22, "def": 14, "agi": 10, "mov": 4, "moveType": "walk",
+    "weapon": { "name": "미늘창", "rangeMin": 1, "rangeMax": 2, "element": "none" },
+    "attackSkill": "halberd_cleave", "skills": [], "ai": "aggressive", "size": 1.1,
+    "exp": 32, "gold": 25, "drops": []
+  },
+  "dark_shaman": {
+    "id": "dark_shaman", "name": "암흑 주술사", "kind": "normal", "sprite": "u_shaman", "portrait": null,
+    "level": 3, "hp": 36, "mp": 26, "atk": 21, "def": 8, "agi": 12, "mov": 4, "moveType": "walk",
+    "weapon": { "name": "저주 지팡이", "rangeMin": 1, "rangeMax": 4, "element": "dark" },
+    "attackSkill": "dark_bolt", "skills": ["dark_heal", "curse_weaken"], "ai": "healer", "size": 1.0,
+    "exp": 34, "gold": 26, "drops": [ { "id": "ether_s", "chance": 30 } ]
+  },
+  "wind_harpy": {
+    "id": "wind_harpy", "name": "창공 정찰병 하피", "kind": "normal", "sprite": "u_harpy", "portrait": null,
+    "level": 2, "hp": 32, "mp": 8, "atk": 17, "def": 8, "agi": 16, "mov": 7, "moveType": "flying",
+    "weapon": { "name": "바람 칼날", "rangeMin": 1, "rangeMax": 1, "element": "wind" },
+    "attackSkill": "sky_dive", "skills": [], "ai": "highground", "size": 1.0,
+    "exp": 24, "gold": 20, "drops": []
+  },
+  "karnon": {
+    "id": "karnon", "name": "잿빛 가면의 기사 카르논", "shortName": "카르논", "kind": "boss", "sprite": "u_karnon", "portrait": "karnon",
+    "level": 5, "hp": 180, "mp": 30, "atk": 26, "def": 16, "agi": 12, "mov": 4, "moveType": "walk",
+    "weapon": { "name": "잿불 대검", "rangeMin": 1, "rangeMax": 1, "element": "fire" },
+    "attackSkill": "ember_slash", "skills": ["flame_wave", "ember_roar"], "ai": "boss", "size": 1.35,
+    "exp": 150, "gold": 200, "drops": [ { "id": "revive_tear", "chance": 100 } ],
+    "phase2": { "hpPct": 0.5, "healPct": 0.25, "atkMult": 1.1, "unlock": ["flame_wave"], "line": "……아직이다! 이 몸의 잿불은 꺼지지 않는다!" }
+  }
+}

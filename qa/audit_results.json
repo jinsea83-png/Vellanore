@@ -1,0 +1,645 @@
+{
+ "results": [
+  {
+   "scope": "screen:title",
+   "count": 5,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "title"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "settings"
+  },
+  {
+   "scope": "modal",
+   "count": 8,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "slots_new"
+  },
+  {
+   "scope": "modal",
+   "count": 6,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "name_difficulty"
+  },
+  {
+   "scope": "modal",
+   "count": 11,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "slots_load"
+  },
+  {
+   "scope": "screen:worldmap",
+   "count": 14,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "worldmap"
+  },
+  {
+   "scope": "screen:worldmap",
+   "count": 10,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "worldmap_locked"
+  },
+  {
+   "scope": "screen:party",
+   "count": 22,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "party"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "party_class_modal"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "equip_picker"
+  },
+  {
+   "scope": "screen:dialogue",
+   "count": 8,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "dialogue"
+  },
+  {
+   "scope": "dlg-log",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "dialogue_log"
+  },
+  {
+   "scope": "screen:battle",
+   "count": 20,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "battle_1-3"
+  },
+  {
+   "scope": "screen:battle",
+   "count": 23,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "battle_magic"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "result_victory"
+  },
+  {
+   "scope": "screen:ending",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "ref-1280x720",
+   "state": "ending"
+  },
+  {
+   "scope": "screen:title",
+   "count": 5,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "title"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "settings"
+  },
+  {
+   "scope": "modal",
+   "count": 8,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "slots_new"
+  },
+  {
+   "scope": "modal",
+   "count": 6,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "name_difficulty"
+  },
+  {
+   "scope": "modal",
+   "count": 11,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "slots_load"
+  },
+  {
+   "scope": "screen:worldmap",
+   "count": 14,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "worldmap"
+  },
+  {
+   "scope": "screen:worldmap",
+   "count": 10,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "worldmap_locked"
+  },
+  {
+   "scope": "screen:party",
+   "count": 22,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "party"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "party_class_modal"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "equip_picker"
+  },
+  {
+   "scope": "screen:dialogue",
+   "count": 8,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "dialogue"
+  },
+  {
+   "scope": "dlg-log",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "dialogue_log"
+  },
+  {
+   "scope": "screen:battle",
+   "count": 20,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "battle_1-3"
+  },
+  {
+   "scope": "screen:battle",
+   "count": 23,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "battle_magic"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "result_victory"
+  },
+  {
+   "scope": "screen:ending",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "tab-1280x800",
+   "state": "ending"
+  },
+  {
+   "scope": "screen:title",
+   "count": 5,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "title"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "settings"
+  },
+  {
+   "scope": "modal",
+   "count": 8,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "slots_new"
+  },
+  {
+   "scope": "modal",
+   "count": 6,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "name_difficulty"
+  },
+  {
+   "scope": "modal",
+   "count": 11,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "slots_load"
+  },
+  {
+   "scope": "screen:worldmap",
+   "count": 14,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "worldmap"
+  },
+  {
+   "scope": "screen:worldmap",
+   "count": 10,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "worldmap_locked"
+  },
+  {
+   "scope": "screen:party",
+   "count": 22,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "party"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "party_class_modal"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "equip_picker"
+  },
+  {
+   "scope": "screen:dialogue",
+   "count": 8,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "dialogue"
+  },
+  {
+   "scope": "dlg-log",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "dialogue_log"
+  },
+  {
+   "scope": "screen:battle",
+   "count": 20,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "battle_1-3"
+  },
+  {
+   "scope": "screen:battle",
+   "count": 23,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "battle_magic"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "result_victory"
+  },
+  {
+   "scope": "screen:ending",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-844x390",
+   "state": "ending"
+  },
+  {
+   "scope": "screen:title",
+   "count": 5,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "title"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "settings"
+  },
+  {
+   "scope": "modal",
+   "count": 8,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "slots_new"
+  },
+  {
+   "scope": "modal",
+   "count": 6,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "name_difficulty"
+  },
+  {
+   "scope": "modal",
+   "count": 11,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "slots_load"
+  },
+  {
+   "scope": "screen:worldmap",
+   "count": 14,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "worldmap"
+  },
+  {
+   "scope": "screen:worldmap",
+   "count": 10,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "worldmap_locked"
+  },
+  {
+   "scope": "screen:party",
+   "count": 22,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "party"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "party_class_modal"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "equip_picker"
+  },
+  {
+   "scope": "screen:dialogue",
+   "count": 8,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "dialogue"
+  },
+  {
+   "scope": "dlg-log",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "dialogue_log"
+  },
+  {
+   "scope": "screen:battle",
+   "count": 20,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "battle_1-3"
+  },
+  {
+   "scope": "screen:battle",
+   "count": 23,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "battle_magic"
+  },
+  {
+   "scope": "modal",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "result_victory"
+  },
+  {
+   "scope": "screen:ending",
+   "count": 2,
+   "overlaps": [],
+   "outOfStage": [],
+   "overflow": [],
+   "smallTouch": [],
+   "viewport": "phone-932x430",
+   "state": "ending"
+  }
+ ],
+ "errors": []
+}

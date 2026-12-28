@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#1E3058" />
+<title>벨라노어 연대기 (VELLANOR) — 2단계 플레이 테스트</title>
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./assets/icons/icon-48.png" />
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+<div id="app">
+  <div id="viewport">
+    <div id="stage" data-scale="1">
+
+      <!-- ================= 로딩 ================= -->
+      <section id="screen-loading" class="screen active" data-screen="loading">
+        <img class="bg-bleed bg-blur" src="./assets/loading.webp" alt="" />
+        <img class="bg-fit" src="./assets/loading.webp" alt="" />
+        <div class="loading-veil"></div>
+        <div id="loading-bar-wrap" data-ui="loading-bar" data-anchor="BC">
+          <div class="loading-bar-frame">
+            <div id="loading-bar-fill"></div>
+            <div class="loading-bar-shine"></div>
+          </div>
+        </div>
+        <div id="loading-tip" data-ui="loading-tip" data-anchor="BC" data-i18n="모험의 첫 장을 준비하고 있어요…">모험의 첫 장을 준비하고 있어요…</div>
+      </section>
+
+      <!-- ================= 타이틀 ================= -->
+      <section id="screen-title" class="screen" data-screen="title">
+        <img class="bg-bleed bg-blur" src="./assets/title.webp" alt="" />
+        <img class="bg-fit" src="./assets/title.webp" alt="벨라노어 연대기" />
+        <div class="title-shade"></div>
+        <button id="btn-title-new" class="btn btn-title btn-title-1" data-ui="title-new" data-anchor="BC" data-interactive data-i18n="새로 시작">새로 시작</button>
+        <button id="btn-title-continue" class="btn btn-title btn-title-2" data-ui="title-continue" data-anchor="BC" data-interactive data-i18n="이어하기">이어하기</button>
+        <button id="btn-title-settings" class="btn btn-title btn-title-3" data-ui="title-settings" data-anchor="BC" data-interactive data-i18n="설정">설정</button>
+        <div id="title-version" data-ui="title-version" data-anchor="BR" data-i18n="v0.2.2 · 2단계 플레이 테스트">v0.2.2 · 2단계 플레이 테스트</div>
+        <div id="title-copy" data-ui="title-copy" data-anchor="BL">© 2026 VELLANOR Project</div>
+      </section>
+
+      <!-- ================= 대화 ================= -->
+      <section id="screen-dialogue" class="screen" data-screen="dialogue">
+        <img id="dlg-bg" class="bg-bleed" src="./assets/bg/bg_village_morning.webp" alt="" />
+        <div class="dlg-veil"></div>
+        <div id="dlg-place" class="dlg-place" data-ui="dlg-place" data-anchor="TL">
+          <span class="dlg-place-icon">✦</span><span id="dlg-place-text">하늘언덕 마을</span>
+        </div>
+        <div id="dlg-lang-note" class="dlg-lang-note" hidden></div>
+        <div class="dlg-topbtns">
+          <button id="dlg-log" class="icon-btn dlg-topbtn" data-ui="dlg-log" data-anchor="TR" data-interactive title="대화 로그" data-i18n-title="대화 로그" data-i18n="로그">로그</button>
+          <button id="dlg-auto" class="icon-btn dlg-topbtn" data-ui="dlg-auto" data-anchor="TR" data-interactive title="자동 진행" data-i18n-title="자동 진행" data-i18n="오토">오토</button>
+          <button id="dlg-skip" class="icon-btn dlg-topbtn" data-ui="dlg-skip" data-anchor="TR" data-interactive title="스킵" data-i18n-title="스킵" data-i18n="스킵">스킵</button>
+        </div>
+        <div id="dlg-portraits">
+          <div class="dlg-slot dlg-slot-left" data-ui="dlg-portrait-left" data-anchor="BL" data-overlap-ok><img id="dlg-por-left" alt="" /></div>
+          <div class="dlg-slot dlg-slot-right" data-ui="dlg-portrait-right" data-anchor="BR" data-overlap-ok><img id="dlg-por-right" alt="" /></div>
+          <div class="dlg-slot dlg-slot-center" data-ui="dlg-portrait-center" data-anchor="BC" data-overlap-ok><img id="dlg-por-center" alt="" /></div>
+        </div>
+        <div id="dlg-choices" data-ui="dlg-choices" data-anchor="BC"></div>
+        <div id="dlg-box" class="dlg-box" data-ui="dlg-box" data-anchor="BC" data-interactive>
+          <div id="dlg-name" class="dlg-name" data-ui="dlg-name" data-anchor="BL" hidden></div>
+          <div id="dlg-text" class="dlg-text"></div>
+          <div id="dlg-next" class="dlg-next">▼</div>
+        </div>
+        <div id="dlg-log-modal" class="modal-layer" hidden>
+          <div class="modal-scrim" data-close="1"></div>
+          <div class="panel modal-panel dlg-log-panel" data-ui="dlg-log-panel" data-anchor="C">
+            <div class="panel-header"><span data-i18n="대화 로그">대화 로그</span><button id="dlg-log-close" class="icon-btn modal-close" data-ui="dlg-log-close" data-anchor="TR" data-interactive>✕</button></div>
+            <div id="dlg-log-list" class="dlg-log-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 월드맵 ================= -->
+      <section id="screen-worldmap" class="screen" data-screen="worldmap">
+        <img class="bg-bleed bg-blur" src="./assets/map.webp" alt="" />
+        <img class="bg-fit" src="./assets/map.webp" alt="아스텔리아 대륙 지도" />
+        <div class="wm-fx" aria-hidden="true">
+          <div class="wm-godray wm-godray-1"></div>
+          <div class="wm-cloud wm-cloud-1"></div>
+          <div class="wm-cloud wm-cloud-2"></div>
+          <div class="wm-cloud wm-cloud-3"></div>
+          <div class="wm-mist wm-mist-1"></div>
+          <div class="wm-mist wm-mist-2"></div>
+        </div>
+        <svg id="wm-path" class="wm-path" viewBox="0 0 1280 720" aria-hidden="true">
+          <path class="wm-path-line" d="M282 538 Q 380 524 441 479" />
+          <path class="wm-path-line dim" d="M446 463 Q 492 392 388 337 Q 448 268 592 314" />
+        </svg>
+        <div class="wm-header" data-ui="wm-header" data-anchor="TC">
+          <div class="wm-title"><span class="wm-orn">✦</span><span data-i18n="스테이지 선택">스테이지 선택</span><span class="wm-orn">✦</span></div>
+          <div class="wm-gold" data-ui="wm-gold" data-anchor="TR"><span class="coin-icon"></span><span id="wm-gold-value">0</span></div>
+        </div>
+        <div id="wm-nodes"></div>
+        <div id="wm-card" class="panel wm-card" data-ui="wm-card" data-anchor="MR"></div>
+        <div class="wm-bottom">
+          <button id="wm-back" class="btn btn-navy wm-btn" data-ui="wm-back" data-anchor="BL" data-interactive data-i18n="← 타이틀">← 타이틀</button>
+          <button id="wm-party" class="btn btn-gold wm-btn" data-ui="wm-party" data-anchor="BL" data-interactive data-i18n="동료 · 전직">동료 · 전직</button>
+        </div>
+      </section>
+
+      <!-- ================= 동료·편성·전직 ================= -->
+      <section id="screen-party" class="screen" data-screen="party">
+        <img class="bg-bleed" src="./assets/bg/bg_hall.webp" alt="" />
+        <div class="party-veil"></div>
+        <div id="party-left" class="panel party-panel-left" data-ui="party-left" data-anchor="ML">
+          <div class="panel-header"><span data-i18n="동료 명단">동료 명단</span></div>
+          <div id="party-cards" class="party-cards"></div>
+        </div>
+        <div id="party-center" class="party-center">
+          <img id="party-illust" data-ui="party-illust" data-anchor="C" data-overlap-ok alt="" />
+          <div id="party-stats" class="panel party-stats" data-ui="party-stats" data-anchor="BC"></div>
+        </div>
+        <div id="party-right-top" class="panel party-panel-rt" data-ui="party-class-tree" data-anchor="MR"></div>
+        <div id="party-right-bottom" class="panel party-panel-rb" data-ui="party-equip" data-anchor="MR"></div>
+        <div class="party-bottom-btns">
+          <button id="party-sortie" class="btn btn-gold party-btn" data-ui="party-sortie" data-anchor="BC" data-interactive data-i18n="출격 편성">출격 편성</button>
+          <button id="party-class-btn" class="btn btn-gold party-btn" data-ui="party-class-btn" data-anchor="BC" data-interactive data-i18n="전직 확인">전직 확인</button>
+        </div>
+      </section>
+
+      <!-- ================= 전투 ================= -->
+      <section id="screen-battle" class="screen" data-screen="battle">
+        <div id="battle-backdrop"></div>
+        <canvas id="glcanvas" width="1280" height="720"></canvas>
+        <canvas id="fx2d" width="1280" height="720"></canvas>
+        <div id="battle-hud">
+          <div id="hud-turns" class="hud-turns" data-ui="hud-turns" data-anchor="TL">
+            <div class="hud-turn-badge"><span id="hud-turn-num">턴 1</span></div>
+            <div id="hud-phase" class="hud-phase">아군 페이즈</div>
+            <div id="hud-order" class="hud-order"></div>
+          </div>
+          <div id="hud-objective" class="hud-objective" data-ui="hud-objective" data-anchor="TC">
+            <span id="hud-objective-text">승리 조건: 적 전멸</span>
+          </div>
+          <div id="hud-boss" class="hud-boss" data-ui="hud-boss" data-anchor="TC" hidden>
+            <div class="hud-boss-name"><span id="hud-boss-name">보스</span><span id="hud-boss-phase">페이즈 1</span></div>
+            <div class="hud-boss-bar"><div id="hud-boss-fill"></div><span id="hud-boss-hp">0 / 0</span></div>
+          </div>
+          <div id="hud-minimap" class="hud-minimap" data-ui="hud-minimap" data-anchor="TR">
+            <canvas id="minimap-canvas" width="160" height="160"></canvas>
+            <div class="hud-minimap-label" data-i18n="미니맵">미니맵</div>
+          </div>
+          <div id="hud-zoom" class="hud-zoom" data-ui="hud-zoom" data-anchor="TR">
+            <button id="zoom-out" class="zoom-btn" data-ui="zoom-out" data-interactive title="맵 축소" data-i18n-title="맵 축소" aria-label="맵 축소">−</button>
+            <button id="zoom-reset" class="zoom-btn zoom-val" data-ui="zoom-reset" data-interactive title="맵 배율 초기화 (1×)" data-i18n-title="맵 배율 초기화 (1×)" aria-label="맵 배율 초기화">1×</button>
+            <button id="zoom-in" class="zoom-btn" data-ui="zoom-in" data-interactive title="맵 확대" data-i18n-title="맵 확대" aria-label="맵 확대">＋</button>
+          </div>
+          <button id="hud-gear" class="icon-btn hud-gear" data-ui="hud-gear" data-anchor="TR" data-interactive title="설정 / 일시정지" data-i18n-title="설정 / 일시정지">⚙</button>
+          <div id="hud-status" class="panel hud-status" data-ui="hud-status" data-anchor="BL">
+            <div class="hud-status-face"><img id="hud-status-img" alt="" /></div>
+            <div class="hud-status-info">
+              <div class="hud-status-top"><span id="hud-status-name">아군 기사</span><span id="hud-status-lv">Lv 3</span></div>
+              <div class="hud-bar-row"><span class="hud-bar-label hp">HP</span><div class="hud-bar"><div id="hud-hp-fill" class="hud-bar-fill hp"></div><span id="hud-hp-text">120/120</span></div></div>
+              <div class="hud-bar-row"><span class="hud-bar-label mp">MP</span><div class="hud-bar"><div id="hud-mp-fill" class="hud-bar-fill mp"></div><span id="hud-mp-text">30/30</span></div></div>
+              <div class="hud-status-terrain" id="hud-terrain">지형보너스 — · 이동 형태 —</div>
+            </div>
+          </div>
+          <div id="hud-sub" class="panel hud-sub" data-ui="hud-sub" data-anchor="BR" hidden></div>
+          <div id="hud-cmds" class="hud-cmds" data-ui="hud-cmds" data-anchor="BR">
+            <button id="cmd-move" class="cmd-btn" data-ui="cmd-move" data-anchor="BR" data-interactive><span class="cmd-ico">✦</span><span class="cmd-label" data-i18n="이동">이동</span></button>
+            <button id="cmd-attack" class="cmd-btn" data-ui="cmd-attack" data-anchor="BR" data-interactive><span class="cmd-ico">‡</span><span class="cmd-label" data-i18n="공격">공격</span></button>
+            <button id="cmd-magic" class="cmd-btn" data-ui="cmd-magic" data-anchor="BR" data-interactive><span class="cmd-ico">✧</span><span class="cmd-label" data-i18n="마법">마법</span></button>
+            <button id="cmd-item" class="cmd-btn" data-ui="cmd-item" data-anchor="BR" data-interactive><span class="cmd-ico">✚</span><span class="cmd-label" data-i18n="도구">도구</span></button>
+            <button id="cmd-wait" class="cmd-btn" data-ui="cmd-wait" data-anchor="BR" data-interactive><span class="cmd-ico">⌛</span><span class="cmd-label" data-i18n="대기">대기</span></button>
+          </div>
+          <div id="hud-toast" class="hud-toast" data-ui="hud-toast" data-anchor="BC"></div>
+          <div id="hud-prompt" class="hud-prompt" data-ui="hud-prompt" data-anchor="BC"></div>
+        </div>
+        <div id="battle-modal" class="modal-layer" hidden></div>
+      </section>
+
+      <!-- ================= 엔딩/예고 ================= -->
+      <section id="screen-ending" class="screen" data-screen="ending">
+        <img class="bg-bleed" src="./assets/bg/bg_shrine.webp" alt="" />
+        <div class="ending-veil"></div>
+        <div id="ending-card" class="panel ending-card" data-ui="ending-card" data-anchor="C"></div>
+      </section>
+
+      <!-- ================= 모달 / 토스트 ================= -->
+      <div id="modal-root"></div>
+      <div id="toast-root"></div>
+    </div>
+  </div>
+</div>
+<script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) { window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

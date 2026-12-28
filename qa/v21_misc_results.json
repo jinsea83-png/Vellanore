@@ -1,0 +1,112 @@
+{
+ "webgl": {
+  "webglAvailable": true,
+  "preLogs": [],
+  "scene": {
+   "using2D": false,
+   "isFallback": false,
+   "hasRenderer": true,
+   "zoom": 1
+  },
+  "zoomPick": {
+   "tiles": [],
+   "reach": 0,
+   "mode": "idle",
+   "active": [
+    3,
+    6
+   ],
+   "zoom": 1.44
+  },
+  "tapMove": {
+   "want": null,
+   "u": [
+    3,
+    4
+   ],
+   "mode": "cmd",
+   "moved": true
+  },
+  "tapTarget": [
+   3,
+   4
+  ],
+  "renderInfo": {
+   "tiles": 108,
+   "decals": 51,
+   "motes": 30,
+   "theme": "meadow"
+  },
+  "errors": [],
+  "warns": []
+ },
+ "bgm": {
+  "title": {
+   "current": "title",
+   "timer": true,
+   "ctx": "running",
+   "gain": 1,
+   "capListeners": [
+    "backButton",
+    "appStateChange"
+   ]
+  },
+  "hidden": {
+   "suspended": true,
+   "timer": false,
+   "gain": 0,
+   "ctx": "suspended"
+  },
+  "visible": {
+   "suspended": false,
+   "timer": true,
+   "gain": 1,
+   "ctx": "running",
+   "current": "title"
+  },
+  "blur": {
+   "suspended": true,
+   "timer": false,
+   "gain": 0,
+   "ctx": "suspended"
+  },
+  "focus": {
+   "suspended": false,
+   "timer": true,
+   "gain": 1,
+   "ctx": "running"
+  },
+  "pagehide": {
+   "current": null,
+   "timer": false,
+   "gain": 0,
+   "suspended": true,
+   "ctx": "suspended"
+  },
+  "capAppState": {
+   "before": {
+    "timer": true
+   },
+   "suspended": true,
+   "timer": false,
+   "gain": 0
+  },
+  "capBack": {
+   "suspended": true,
+   "timer": false,
+   "gain": 0,
+   "screen": "title"
+  },
+  "errors": []
+ },
+ "dist_http": {
+  "titleLang": "ko",
+  "battle": {
+   "using2D": true,
+   "stage": "1-1",
+   "zoom": 1,
+   "zoomBtns": true
+  },
+  "errors": []
+ }
+}

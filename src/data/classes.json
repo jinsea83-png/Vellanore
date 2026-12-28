@@ -1,0 +1,626 @@
+{
+  "characters": {
+    "arren": {
+      "id": "arren",
+      "name": "{PLAYER}",
+      "defaultName": "아렌",
+      "title": "견습 기사",
+      "classId": "squire",
+      "portrait": "arren",
+      "sprite": "u_arren",
+      "join": "start",
+      "element": "none",
+      "bio": "하늘언덕 마을 촌장의 손자이자 견습 기사. 마을을 지키겠다는 마음 하나로 여정에 오른다."
+    },
+    "riena": {
+      "id": "riena",
+      "name": "리에나",
+      "title": "견습 사제",
+      "classId": "acolyte",
+      "portrait": "riena",
+      "sprite": "u_riena",
+      "join": "start",
+      "element": "light",
+      "bio": "햇살 수녀원에서 온 견습 사제. 치유와 빛의 주문으로 일행을 지킨다."
+    },
+    "nia": {
+      "id": "nia",
+      "name": "니아",
+      "title": "숲지기 사냥꾼",
+      "classId": "scout_archer",
+      "portrait": "nia",
+      "sprite": "u_nia",
+      "join": "1-1",
+      "element": "wind",
+      "bio": "숲지기 사냥꾼. 말은 퉁명스럽지만 동물과 아이들에게는 한없이 다정하다."
+    },
+    "sera": {
+      "id": "sera",
+      "name": "세라",
+      "title": "견습 마법사",
+      "classId": "apprentice_mage",
+      "portrait": "sera",
+      "sprite": "u_sera",
+      "join": "1-3",
+      "element": "fire",
+      "bio": "왕도 마법 아카데미의 수석이자 견습 마법사. 호기심 많고 씩씩한 활력소."
+    },
+    "ael": {
+      "id": "ael",
+      "name": "아엘",
+      "title": "창공 기사",
+      "classId": "sky_lancer",
+      "portrait": "ael",
+      "sprite": "u_ael",
+      "join": "1-2",
+      "element": "wind",
+      "bio": "바람 정령의 가호를 받는 창공 기사. 하늘을 날아 고저차와 장애물을 넘어 싸운다. (비행 테스트 유닛)"
+    }
+  },
+  "base": {
+    "squire": {
+      "id": "squire",
+      "name": "견습 기사",
+      "family": "전사",
+      "tier": 1,
+      "character": "arren",
+      "base": {
+        "hp": 100,
+        "mp": 26,
+        "atk": 37,
+        "def": 25,
+        "agi": 16,
+        "mov": 5
+      },
+      "growth": {
+        "hp": 10,
+        "mp": 2,
+        "atk": 2.5,
+        "def": 1.5,
+        "agi": 1.0
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveDesc": "표준 지형 이동. 오를 때 고저차만큼 이동 비용이 늘어납니다.",
+      "moveGrowth": [
+        {
+          "lv": 5,
+          "amount": 1
+        },
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "moveOnClassChange": 1,
+      "weapon": {
+        "name": "검",
+        "rangeMin": 1,
+        "rangeMax": 1,
+        "element": "none"
+      },
+      "attackSkill": "slash",
+      "skills": [
+        "slash",
+        "shield_bash",
+        "guard_stance",
+        "holy_slash",
+        "provoke"
+      ],
+      "advanced": [
+        "paladin",
+        "dark_knight"
+      ],
+      "skillLevels": [
+        1,
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    "acolyte": {
+      "id": "acolyte",
+      "name": "견습 사제",
+      "family": "성직자",
+      "tier": 1,
+      "character": "riena",
+      "base": {
+        "hp": 80,
+        "mp": 52,
+        "atk": 36,
+        "def": 18,
+        "agi": 14,
+        "mov": 4
+      },
+      "growth": {
+        "hp": 7,
+        "mp": 5,
+        "atk": 2.4,
+        "def": 1.1,
+        "agi": 0.9
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveDesc": "표준 지형 이동. 오를 때 고저차만큼 이동 비용이 늘어납니다.",
+      "moveGrowth": [
+        {
+          "lv": 6,
+          "amount": 1
+        },
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "moveOnClassChange": 1,
+      "weapon": {
+        "name": "성광 지팡이",
+        "rangeMin": 1,
+        "rangeMax": 2,
+        "element": "light"
+      },
+      "attackSkill": "light_bolt",
+      "skills": [
+        "heal_prayer",
+        "light_bolt",
+        "bless",
+        "cleanse",
+        "guard_light"
+      ],
+      "advanced": [
+        "high_priest",
+        "sage"
+      ],
+      "skillLevels": [
+        1,
+        1,
+        4,
+        6,
+        8
+      ]
+    },
+    "apprentice_mage": {
+      "id": "apprentice_mage",
+      "name": "견습 마법사",
+      "family": "마법사",
+      "tier": 1,
+      "character": "sera",
+      "base": {
+        "hp": 70,
+        "mp": 60,
+        "atk": 44,
+        "def": 14,
+        "agi": 14,
+        "mov": 4
+      },
+      "growth": {
+        "hp": 6,
+        "mp": 6,
+        "atk": 3.2,
+        "def": 0.9,
+        "agi": 0.9
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveDesc": "표준 지형 이동. 오를 때 고저차만큼 이동 비용이 늘어납니다.",
+      "moveGrowth": [
+        {
+          "lv": 5,
+          "amount": 1
+        },
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "moveOnClassChange": 1,
+      "weapon": {
+        "name": "마력탄",
+        "rangeMin": 1,
+        "rangeMax": 3,
+        "element": "none"
+      },
+      "attackSkill": "fire_bolt",
+      "skills": [
+        "fire_bolt",
+        "water_arrow",
+        "wind_blade",
+        "healing_wave",
+        "fire_burst"
+      ],
+      "advanced": [
+        "archmage",
+        "spiritcaller"
+      ],
+      "skillLevels": [
+        1,
+        1,
+        4,
+        6,
+        8
+      ]
+    },
+    "scout_archer": {
+      "id": "scout_archer",
+      "name": "견습 궁수",
+      "family": "궁수",
+      "tier": 1,
+      "character": "nia",
+      "base": {
+        "hp": 82,
+        "mp": 28,
+        "atk": 40,
+        "def": 17,
+        "agi": 21,
+        "mov": 6
+      },
+      "growth": {
+        "hp": 7,
+        "mp": 2,
+        "atk": 2.7,
+        "def": 1.0,
+        "agi": 1.4
+      },
+      "moveType": "skirmisher",
+      "moveTypeName": "경보병",
+      "moveDesc": "날렵한 이동. 숲과 밀밭의 추가 이동 비용을 무시합니다.",
+      "moveGrowth": [
+        {
+          "lv": 4,
+          "amount": 1
+        },
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "moveOnClassChange": 1,
+      "weapon": {
+        "name": "활",
+        "rangeMin": 2,
+        "rangeMax": 5,
+        "element": "none"
+      },
+      "attackSkill": "aimed_shot",
+      "skills": [
+        "aimed_shot",
+        "sharp_arrow",
+        "double_shot",
+        "wind_pierce"
+      ],
+      "advanced": [
+        "sharpshooter",
+        "storm_bow"
+      ],
+      "skillLevels": [
+        1,
+        1,
+        6,
+        8
+      ]
+    },
+    "sky_lancer": {
+      "id": "sky_lancer",
+      "name": "창공 기사",
+      "family": "창공 기사",
+      "tier": 1,
+      "character": "ael",
+      "base": {
+        "hp": 86,
+        "mp": 30,
+        "atk": 39,
+        "def": 18,
+        "agi": 19,
+        "mov": 7
+      },
+      "growth": {
+        "hp": 7.5,
+        "mp": 2.5,
+        "atk": 2.6,
+        "def": 1.1,
+        "agi": 1.3
+      },
+      "moveType": "flying",
+      "moveTypeName": "비행",
+      "moveDesc": "하늘을 날아 고저차·시냇물·장애물의 이동 비용을 모두 무시합니다. 점유된 타일에는 착지할 수 없습니다.",
+      "moveGrowth": [
+        {
+          "lv": 6,
+          "amount": 1
+        },
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "moveOnClassChange": 1,
+      "weapon": {
+        "name": "하늘창",
+        "rangeMin": 1,
+        "rangeMax": 2,
+        "element": "wind"
+      },
+      "attackSkill": "sky_charge",
+      "skills": [
+        "sky_charge",
+        "sky_guard",
+        "gust_lance"
+      ],
+      "advanced": [
+        "storm_lancer",
+        "dawn_lancer"
+      ],
+      "skillLevels": [
+        1,
+        1,
+        5
+      ]
+    }
+  },
+  "advanced": {
+    "paladin": {
+      "id": "paladin",
+      "name": "성기사",
+      "family": "전사",
+      "tier": 2,
+      "from": "squire",
+      "element": "light",
+      "mods": {
+        "hp": 1.12,
+        "def": 1.18,
+        "atk": 0.95
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "holy_judgment",
+      "desc": "빛의 수호 기사. HP +12%, 방어 +18%, 공격 −5%. 빛의 심판을 내립니다.",
+      "tier2Preview": [
+        "빛의 수호자",
+        "심판의 기사"
+      ]
+    },
+    "dark_knight": {
+      "id": "dark_knight",
+      "name": "암흑기사",
+      "family": "전사",
+      "tier": 2,
+      "from": "squire",
+      "element": "dark",
+      "mods": {
+        "hp": 1.08,
+        "atk": 1.12,
+        "def": 1.05
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "drain_slash",
+      "desc": "어둠을 마시는 흡혈 딜탱. HP +8%, 공격 +12%, 방어 +5%. 가한 피해의 일부를 회복합니다.",
+      "tier2Preview": [
+        "그늘의 군주",
+        "피의 기사"
+      ]
+    },
+    "high_priest": {
+      "id": "high_priest",
+      "name": "대사제",
+      "family": "성직자",
+      "tier": 2,
+      "from": "acolyte",
+      "element": "light",
+      "mods": {
+        "mp": 1.2,
+        "def": 1.08
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "mass_heal",
+      "desc": "광역 치유의 대사제. MP +20%, 방어 +8%. 반경 1칸 아군을 모두 치유합니다.",
+      "tier2Preview": [
+        "성역의 수호자",
+        "빛의 성인"
+      ]
+    },
+    "sage": {
+      "id": "sage",
+      "name": "현자",
+      "family": "성직자",
+      "tier": 2,
+      "from": "acolyte",
+      "element": "light",
+      "mods": {
+        "mp": 1.15,
+        "atk": 1.1
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "rune_mark",
+      "desc": "룬과 약점 분석의 현자. MP +15%, 공격 +10%. 룬으로 적의 방어를 무너뜨립니다.",
+      "tier2Preview": [
+        "별을 읽는 자",
+        "고대 룬마스터"
+      ]
+    },
+    "archmage": {
+      "id": "archmage",
+      "name": "대마법사",
+      "family": "마법사",
+      "tier": 2,
+      "from": "apprentice_mage",
+      "element": "fire",
+      "mods": {
+        "mp": 1.2,
+        "atk": 1.15,
+        "hp": 0.95
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "fire_pillar",
+      "desc": "3원소 광역 마법사. MP +20%, 공격 +15%, HP −5%. 불기둥으로 십자 범위를 태웁니다.",
+      "tier2Preview": [
+        "원소의 지배자",
+        "불꽃 현자"
+      ]
+    },
+    "spiritcaller": {
+      "id": "spiritcaller",
+      "name": "정령술사",
+      "family": "마법사",
+      "tier": 2,
+      "from": "apprentice_mage",
+      "element": "water",
+      "mods": {
+        "mp": 1.15,
+        "agi": 1.1
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "water_blessing",
+      "desc": "지형과 정령을 부리는 술사. MP +15%, 민첩 +10%. 물의 축복으로 넓게 치유합니다.",
+      "tier2Preview": [
+        "대정령",
+        "숲의 대리인"
+      ]
+    },
+    "sharpshooter": {
+      "id": "sharpshooter",
+      "name": "명궁",
+      "family": "궁수",
+      "tier": 2,
+      "from": "scout_archer",
+      "element": "wind",
+      "mods": {
+        "agi": 1.15,
+        "atk": 1.1
+      },
+      "moveType": "skirmisher",
+      "moveTypeName": "경보병",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "pierce_shot",
+      "desc": "단일 저격의 명궁. 민첩 +15%, 공격 +10%. 관통 화살이 직선을 꿰뚫습니다.",
+      "tier2Preview": [
+        "천리안",
+        "매의 사수"
+      ]
+    },
+    "storm_bow": {
+      "id": "storm_bow",
+      "name": "폭풍궁사",
+      "family": "궁수",
+      "tier": 2,
+      "from": "scout_archer",
+      "element": "wind",
+      "mods": {
+        "agi": 1.1,
+        "atk": 1.05
+      },
+      "moveType": "skirmisher",
+      "moveTypeName": "경보병",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "arrow_rain",
+      "desc": "연사와 광역 사격의 폭풍궁사. 민첩 +10%, 공격 +5%. 화살비로 반경을 덮습니다.",
+      "tier2Preview": [
+        "폭풍의 눈",
+        "화살의 주인"
+      ]
+    },
+    "storm_lancer": {
+      "id": "storm_lancer",
+      "name": "폭풍창기사",
+      "family": "창공 기사",
+      "tier": 2,
+      "from": "sky_lancer",
+      "element": "wind",
+      "mods": {
+        "atk": 1.15,
+        "agi": 1.08
+      },
+      "moveType": "flying",
+      "moveTypeName": "비행",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "tempest_lance",
+      "desc": "폭풍을 가르는 창공 기사. 공격 +15%, 민첩 +8%. 폭풍 창격이 직선을 쓸어버립니다.",
+      "tier2Preview": [
+        "폭풍의 화신",
+        "창공의 지배자"
+      ]
+    },
+    "dawn_lancer": {
+      "id": "dawn_lancer",
+      "name": "섬광창기사",
+      "family": "창공 기사",
+      "tier": 2,
+      "from": "sky_lancer",
+      "element": "light",
+      "mods": {
+        "def": 1.12,
+        "atk": 1.08
+      },
+      "moveType": "flying",
+      "moveTypeName": "비행",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "dawn_lance",
+      "desc": "새벽빛을 두른 창공 기사. 방어 +12%, 공격 +8%. 섬광 창격으로 적을 궤멸합니다.",
+      "tier2Preview": [
+        "새벽의 기사",
+        "성광의 창"
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "consumables": {
+    "potion_s": { "id": "potion_s", "name": "회복 약초", "icon": "potion", "desc": "HP를 40 회복합니다.", "use": { "hp": 40 }, "target": "ally", "rangeMax": 1, "rarity": "common" },
+    "potion_m": { "id": "potion_m", "name": "고급 회복약", "icon": "potion", "desc": "HP를 120 회복합니다.", "use": { "hp": 120 }, "target": "ally", "rangeMax": 1, "rarity": "uncommon" },
+    "ether_s": { "id": "ether_s", "name": "에테르", "icon": "ether", "desc": "MP를 20 회복합니다.", "use": { "mp": 20 }, "target": "ally", "rangeMax": 1, "rarity": "common" },
+    "antidote": { "id": "antidote", "name": "해독초", "icon": "herb", "desc": "상태이상을 모두 정화합니다.", "use": { "cleanse": true }, "target": "ally", "rangeMax": 1, "rarity": "common" },
+    "smoke_ball": { "id": "smoke_ball", "name": "연기 구슬", "icon": "smoke", "desc": "1턴 동안 회피 +30%.", "use": { "status": "evade_up" }, "target": "self", "rangeMax": 0, "rarity": "uncommon" },
+    "revive_tear": { "id": "revive_tear", "name": "부활의 눈물", "icon": "tear", "desc": "전투 불능 아군 1명을 HP 30%로 되살립니다.", "use": { "revive": 0.3 }, "target": "downed", "rangeMax": 1, "rarity": "rare" }
+  },
+  "equipment": {
+    "iron_sword": { "id": "iron_sword", "name": "철검", "slot": "weapon", "families": ["전사"], "mods": { "atk": 8 }, "rarity": "common", "icon": "sword", "desc": "공격 +8" },
+    "dawn_blade": { "id": "dawn_blade", "name": "여명의 검", "slot": "weapon", "families": ["전사"], "mods": { "atk": 13, "agi": 1 }, "rarity": "rare", "icon": "sword", "desc": "공격 +13 · 민첩 +1" },
+    "sun_rod": { "id": "sun_rod", "name": "햇살의 지팡이", "slot": "weapon", "families": ["성직자"], "mods": { "atk": 5, "mp": 10 }, "rarity": "common", "icon": "staff", "desc": "공격 +5 · MP +10" },
+    "oak_staff": { "id": "oak_staff", "name": "참나무 지팡이", "slot": "weapon", "families": ["마법사"], "mods": { "atk": 6, "mp": 8 }, "rarity": "common", "icon": "staff", "desc": "공격 +6 · MP +8" },
+    "short_bow": { "id": "short_bow", "name": "단궁", "slot": "weapon", "families": ["궁수"], "mods": { "atk": 4 }, "rarity": "common", "icon": "bow", "desc": "공격 +4" },
+    "hunter_bow": { "id": "hunter_bow", "name": "사냥꾼의 활", "slot": "weapon", "families": ["궁수"], "mods": { "atk": 7, "agi": 1 }, "rarity": "uncommon", "icon": "bow", "desc": "공격 +7 · 민첩 +1" },
+    "sky_spear": { "id": "sky_spear", "name": "하늘의 창", "slot": "weapon", "families": ["창공 기사"], "mods": { "atk": 8 }, "rarity": "common", "icon": "lance", "desc": "공격 +8" },
+    "gale_spear": { "id": "gale_spear", "name": "질풍의 창", "slot": "weapon", "families": ["창공 기사"], "mods": { "atk": 11, "agi": 2 }, "rarity": "rare", "icon": "lance", "desc": "공격 +11 · 민첩 +2" },
+
+    "leather_vest": { "id": "leather_vest", "name": "가죽 조끼", "slot": "armor", "families": ["전사"], "mods": { "def": 5 }, "rarity": "common", "icon": "armor", "desc": "방어 +5" },
+    "steel_mail": { "id": "steel_mail", "name": "강철 갑주", "slot": "armor", "families": ["전사"], "mods": { "def": 10, "agi": -1 }, "rarity": "uncommon", "icon": "armor", "desc": "방어 +10 · 민첩 −1" },
+    "priest_robe": { "id": "priest_robe", "name": "사제복", "slot": "armor", "families": ["성직자"], "mods": { "def": 6, "mp": 10 }, "rarity": "common", "icon": "armor", "desc": "방어 +6 · MP +10" },
+    "mage_cloak": { "id": "mage_cloak", "name": "마법 망토", "slot": "armor", "families": ["마법사"], "mods": { "def": 5, "mp": 10 }, "rarity": "common", "icon": "armor", "desc": "방어 +5 · MP +10" },
+    "hunter_garb": { "id": "hunter_garb", "name": "사냥꾼의 경갑", "slot": "armor", "families": ["궁수"], "mods": { "def": 5, "agi": 2 }, "rarity": "common", "icon": "armor", "desc": "방어 +5 · 민첩 +2" },
+    "feather_mail": { "id": "feather_mail", "name": "깃털 갑옷", "slot": "armor", "families": ["창공 기사"], "mods": { "def": 6, "agi": 1 }, "rarity": "common", "icon": "armor", "desc": "방어 +6 · 민첩 +1" },
+
+    "leather_belt": { "id": "leather_belt", "name": "가죽 벨트", "slot": "accessory", "families": [], "mods": { "def": 3 }, "rarity": "common", "icon": "ring", "desc": "방어 +3" },
+    "agi_ring": { "id": "agi_ring", "name": "민첩의 반지", "slot": "accessory", "families": [], "mods": { "agi": 3 }, "rarity": "uncommon", "icon": "ring", "desc": "민첩 +3" },
+    "fire_charm": { "id": "fire_charm", "name": "화염 저항의 부적", "slot": "accessory", "families": [], "mods": { "fireResist": 0.2 }, "rarity": "rare", "icon": "charm", "desc": "받는 불 피해 −20%" },
+    "lucky_coin": { "id": "lucky_coin", "name": "행운의 동전", "slot": "accessory", "families": [], "mods": { "goldBonus": 0.1 }, "rarity": "uncommon", "icon": "coin", "desc": "획득 금화 +10%" },
+
+    "squire_medal": { "id": "squire_medal", "name": "견습 기사의 훈장", "slot": "crest", "families": [], "mods": { "hp": 10 }, "rarity": "common", "icon": "crest", "desc": "HP +10" },
+    "dawn_crest": { "id": "dawn_crest", "name": "새벽별 문장", "slot": "crest", "families": [], "mods": { "lightBonus": 0.1 }, "rarity": "rare", "icon": "crest", "desc": "빛 피해 +10%" },
+    "meadow_crest": { "id": "meadow_crest", "name": "초원의 문장", "slot": "crest", "families": [], "mods": { "grassDef": 0.1 }, "rarity": "uncommon", "icon": "crest", "desc": "초원 지형에서 방어 +10%" },
+    "merc_crest": { "id": "merc_crest", "name": "용병의 문장", "slot": "crest", "families": [], "mods": { "atk": 5 }, "rarity": "uncommon", "icon": "crest", "desc": "공격 +5" }
+  },
+  "keyItems": {
+    "dawn_seal_fragment": { "id": "dawn_seal_fragment", "name": "새벽별의 인장(단편)", "desc": "하늘언덕 성소의 봉인 조각. 왕도 루멘하트의 대성당으로 가져가야 한다." },
+    "class_scroll": { "id": "class_scroll", "name": "전직의 서", "desc": "1차 전직에 필요한 서. Lv 10 이상이면 정식으로 전직할 수 있다." }
+  },
+  "slots": {
+    "weapon": "무기", "armor": "방어구", "accessory": "장신구", "crest": "문장"
+  },
+  "rarity": {
+    "common": { "name": "일반", "color": "#8C7A5B" },
+    "uncommon": { "name": "우수", "color": "#2E7FB8" },
+    "rare": { "name": "희귀", "color": "#B8860B" },
+    "legend": { "name": "전설", "color": "#7B4FD0" }
+  }
+}

@@ -1,0 +1,40 @@
+{
+ "webgl": {
+  "tag": "webgl",
+  "state": {
+   "using2D": false,
+   "fb": false,
+   "mode": "move",
+   "active": "단독",
+   "reach": 21
+  },
+  "after": {
+   "pos": [
+    3,
+    4
+   ],
+   "mode": "cmd",
+   "moved": true
+  },
+  "errors": []
+ },
+ "nowebgl": {
+  "tag": "nowebgl",
+  "state": {
+   "using2D": true,
+   "fb": true,
+   "mode": "move",
+   "active": "단독",
+   "reach": 21
+  },
+  "after": {
+   "pos": [
+    3,
+    4
+   ],
+   "mode": "cmd",
+   "moved": true
+  },
+  "errors": []
+ }
+}

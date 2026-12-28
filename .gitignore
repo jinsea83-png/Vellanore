@@ -1,0 +1,10 @@
+# dependencies / build outputs (CI generates these)
+node_modules/
+android/
+out/
+*.apk
+*.keystore
+vellanor-playtest-standalone.html
+__pycache__/
+*.pyc
+.DS_Store

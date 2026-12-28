@@ -1,0 +1,31 @@
+{
+  "name": "vellanor-chronicle",
+  "version": "0.2.2",
+  "private": true,
+  "description": "《벨라노어 연대기 (VELLANOR)》 2단계 v2.2 오케스트라 BGM 교체 빌드 — 오케스트라 BGM 5곡(title·journey·battle·boss·ending) HTMLAudioElement 크로스페이드·루프 + 프로시저럴 SFX 유지 / v2.1 피드백 7가지·눈검수 2건·강제 가로·Canvas2D 폴백·Capacitor 7 Android APK 구조 유지", 
+  "license": "UNLICENSED",
+  "scripts": {
+    "serve": "python3 -m http.server 5173 --directory dist",
+    "build": "python3 tools/build.py",
+    "cap:add": "cap add android",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android",
+    "apk:debug": "cd android && ./gradlew assembleDebug",
+    "android:configure": "python3 tools/android-configure.py"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0",
+    "@capacitor/preferences": "^7.0.0",
+    "@capacitor/screen-orientation": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3"
+  }
+}

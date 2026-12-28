@@ -1,0 +1,84 @@
+{
+ "speed": {
+  "firstLineFull": {
+   "len": 47,
+   "nameHidden": true
+  },
+  "speeds_after_420ms": {
+   "slow": {
+    "shown": 5,
+    "full": "hidden",
+    "text": "마을 뒤편"
+   },
+   "normal": {
+    "shown": 12,
+    "full": "hidden",
+    "text": "좋아. 오늘만큼은 빈틈"
+   },
+   "fast": {
+    "shown": 29,
+    "full": "visible",
+    "text": "훈련장 난간 너머로 햇살처럼 "
+   },
+   "instant": {
+    "shown": 22,
+    "full": "visible",
+    "text": "려, 리에나! 아침부터 놀라게"
+   }
+  },
+  "errors": []
+ },
+ "autolang": {
+  "ko-KR": {
+   "htmlLang": "ko",
+   "lang": "ko",
+   "titleNew": "새로 시작",
+   "settingsBtn": "설정"
+  },
+  "ja-JP": {
+   "htmlLang": "ja",
+   "lang": "ja",
+   "titleNew": "はじめから",
+   "settingsBtn": "設定"
+  },
+  "en-US": {
+   "htmlLang": "en",
+   "lang": "en",
+   "titleNew": "New Game",
+   "settingsBtn": "Settings"
+  },
+  "fr-FR": {
+   "htmlLang": "en",
+   "lang": "en",
+   "titleNew": "New Game",
+   "settingsBtn": "Settings"
+  },
+  "savedKo_over_jaOS": {
+   "htmlLang": "ko",
+   "lang": "ko",
+   "titleNew": "새로 시작",
+   "saved": true
+  }
+ },
+ "themes": {
+  "1-2": {
+   "using2D": true,
+   "theme": "forest",
+   "water": 10,
+   "fire": 0,
+   "lamps": 0,
+   "flags": 0,
+   "ambient": 18
+  },
+  "1-3": {
+   "using2D": true,
+   "theme": "fire",
+   "water": 0,
+   "fire": 4,
+   "lamps": 3,
+   "flags": 4,
+   "ambient": 18
+  },
+  "errors": []
+ }
+}

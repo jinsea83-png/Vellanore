@@ -1,0 +1,642 @@
+[
+ {
+  "viewport": "1280x720",
+  "states": {
+   "title": {
+    "scope": "screen:title",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "settings": {
+    "scope": "modal",
+    "nodes": 21,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_new": {
+    "scope": "modal",
+    "nodes": 8,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "name_difficulty": {
+    "scope": "modal",
+    "nodes": 6,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_load": {
+    "scope": "modal",
+    "nodes": 11,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap": {
+    "scope": "screen:worldmap",
+    "nodes": 14,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap_locked": {
+    "scope": "screen:worldmap",
+    "nodes": 10,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party": {
+    "scope": "screen:party",
+    "nodes": 19,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "equip_picker": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party_class_modal": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue": {
+    "scope": "screen:dialogue",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_named": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_log": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_1-1": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_magic": {
+    "scope": "screen:battle",
+    "nodes": 28,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_zoom_max": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "result_victory": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "ending": {
+    "scope": "screen:ending",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   }
+  },
+  "zoomMax": 1.8,
+  "dialogueClicks": 120,
+  "errors": []
+ },
+ {
+  "viewport": "1280x800",
+  "states": {
+   "title": {
+    "scope": "screen:title",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "settings": {
+    "scope": "modal",
+    "nodes": 21,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_new": {
+    "scope": "modal",
+    "nodes": 8,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "name_difficulty": {
+    "scope": "modal",
+    "nodes": 6,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_load": {
+    "scope": "modal",
+    "nodes": 11,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap": {
+    "scope": "screen:worldmap",
+    "nodes": 14,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap_locked": {
+    "scope": "screen:worldmap",
+    "nodes": 10,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party": {
+    "scope": "screen:party",
+    "nodes": 19,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "equip_picker": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party_class_modal": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue": {
+    "scope": "screen:dialogue",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_named": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_log": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_1-1": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_magic": {
+    "scope": "screen:battle",
+    "nodes": 28,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_zoom_max": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "result_victory": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "ending": {
+    "scope": "screen:ending",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   }
+  },
+  "zoomMax": 1.8,
+  "dialogueClicks": 120,
+  "errors": []
+ },
+ {
+  "viewport": "844x390",
+  "states": {
+   "title": {
+    "scope": "screen:title",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "settings": {
+    "scope": "modal",
+    "nodes": 21,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_new": {
+    "scope": "modal",
+    "nodes": 8,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "name_difficulty": {
+    "scope": "modal",
+    "nodes": 6,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_load": {
+    "scope": "modal",
+    "nodes": 11,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap": {
+    "scope": "screen:worldmap",
+    "nodes": 14,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap_locked": {
+    "scope": "screen:worldmap",
+    "nodes": 10,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party": {
+    "scope": "screen:party",
+    "nodes": 19,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "equip_picker": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party_class_modal": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue": {
+    "scope": "screen:dialogue",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_named": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_log": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_1-1": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_magic": {
+    "scope": "screen:battle",
+    "nodes": 28,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_zoom_max": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "result_victory": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "ending": {
+    "scope": "screen:ending",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   }
+  },
+  "zoomMax": 1.8,
+  "dialogueClicks": 120,
+  "errors": []
+ },
+ {
+  "viewport": "932x430",
+  "states": {
+   "title": {
+    "scope": "screen:title",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "settings": {
+    "scope": "modal",
+    "nodes": 21,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_new": {
+    "scope": "modal",
+    "nodes": 8,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "name_difficulty": {
+    "scope": "modal",
+    "nodes": 6,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_load": {
+    "scope": "modal",
+    "nodes": 11,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap": {
+    "scope": "screen:worldmap",
+    "nodes": 14,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap_locked": {
+    "scope": "screen:worldmap",
+    "nodes": 10,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party": {
+    "scope": "screen:party",
+    "nodes": 19,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "equip_picker": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party_class_modal": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue": {
+    "scope": "screen:dialogue",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_named": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_log": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_1-1": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_magic": {
+    "scope": "screen:battle",
+    "nodes": 28,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_zoom_max": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "result_victory": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "ending": {
+    "scope": "screen:ending",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   }
+  },
+  "zoomMax": 1.8,
+  "dialogueClicks": 120,
+  "errors": []
+ }
+]

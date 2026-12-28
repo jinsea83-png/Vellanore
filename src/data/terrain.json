@@ -1,0 +1,58 @@
+{
+  "grass": {
+    "id": "grass", "name": "초원", "cost": 1, "def": 0, "eva": 0,
+    "short": "초원", "desc": "평지. 이동 비용 1.",
+    "tex": "tex_grass"
+  },
+  "dirt": {
+    "id": "dirt", "name": "흙길", "cost": 1, "def": 0, "eva": 0,
+    "short": "흙길", "desc": "다져진 길. 이동 비용 1.",
+    "tex": "tex_dirt"
+  },
+  "wheat": {
+    "id": "wheat", "name": "밀밭", "cost": 2, "def": 0, "eva": 5,
+    "fireTaken": 1.2, "short": "밀밭", "desc": "이동 비용 2 · 회피 +5% · 불 피해 +20%.",
+    "tex": "tex_wheat"
+  },
+  "forest": {
+    "id": "forest", "name": "숲", "cost": 2, "def": 5, "eva": 15,
+    "fireTaken": 1.25, "waterTaken": 0.9, "rangedRangeMinus": 1, "losBlock": true,
+    "short": "숲", "desc": "이동 비용 2 · 방어 +5% · 회피 +15% · 원거리 사거리 −1 · 시야 차단.",
+    "tex": "tex_grass_dark"
+  },
+  "stairs": {
+    "id": "stairs", "name": "돌계단", "cost": 1, "def": 5, "eva": 0,
+    "maxClimb": 2, "short": "계단", "desc": "고저차 2까지 오를 수 있는 돌계단.",
+    "tex": "tex_stone"
+  },
+  "stone": {
+    "id": "stone", "name": "석조 단상", "cost": 1, "def": 10, "eva": -5,
+    "short": "석조 단상", "desc": "이동 비용 1 · 방어 +10% · 회피 −5%.",
+    "tex": "tex_stone"
+  },
+  "water": {
+    "id": "water", "name": "시냇물", "cost": 2, "def": -10, "eva": -10,
+    "waterTaken": 1.2, "fireTaken": 0.8, "short": "시냇물", "desc": "이동 비용 2 · 방어 −10% · 회피 −10% · 물 피해 +20% · 불 피해 −20%.",
+    "tex": "tex_water"
+  },
+  "bridge": {
+    "id": "bridge", "name": "부교", "cost": 1, "def": 0, "eva": 0,
+    "short": "부교", "desc": "물 위를 건너는 나무 다리. 이동 비용 1.",
+    "tex": "tex_bridge"
+  },
+  "rock": {
+    "id": "rock", "name": "바위", "cost": 99, "block": true, "losBlock": true, "def": 0, "eva": 0,
+    "short": "바위", "desc": "통과 불가 · 시야 차단.",
+    "tex": "tex_grass"
+  },
+  "wall": {
+    "id": "wall", "name": "건물", "cost": 99, "block": true, "losBlock": true, "def": 0, "eva": 0,
+    "short": "건물", "desc": "통과 불가 · 시야 차단.",
+    "tex": "tex_stone"
+  },
+  "fire": {
+    "id": "fire", "name": "불타는 터", "cost": 1, "def": -5, "eva": -5,
+    "burn": 8, "short": "불길", "desc": "이동 비용 1 · 턴 시작 시 불 피해 8 · 방어 −5%.",
+    "tex": "tex_dirt"
+  }
+}

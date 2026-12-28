@@ -1,0 +1,633 @@
+{
+ "P": {
+  "id": "P",
+  "chapter": "1",
+  "code": "프롤로그",
+  "title": "축제의 아침",
+  "recLevel": 1,
+  "recLevelMax": 1,
+  "bgm": "battle",
+  "attrText": "불 · 물 · 바람 · 땅",
+  "mapW": 8,
+  "mapH": 6,
+  "ground": [
+   "xggwgggx",
+   "gwwggggg",
+   "ddgggggg",
+   "ggrwwdgg",
+   "ddggwwgg",
+   "fggggggf"
+  ],
+  "elev": [
+   "00000000",
+   "00000110",
+   "00000110",
+   "00000000",
+   "00000000",
+   "00000000"
+  ],
+  "props": [
+   {
+    "x": 0,
+    "y": 0,
+    "type": "house"
+   },
+   {
+    "x": 7,
+    "y": 0,
+    "type": "house"
+   },
+   {
+    "x": 2,
+    "y": 3,
+    "type": "cart"
+   },
+   {
+    "x": 0,
+    "y": 5,
+    "type": "tree"
+   },
+   {
+    "x": 7,
+    "y": 5,
+    "type": "tree"
+   }
+  ],
+  "deco": [
+   {
+    "x": 3,
+    "y": 4,
+    "type": "bush"
+   },
+   {
+    "x": 6,
+    "y": 4,
+    "type": "bush"
+   }
+  ],
+  "allies": [
+   {
+    "id": "arren",
+    "x": 1,
+    "y": 4
+   },
+   {
+    "id": "riena",
+    "x": 2,
+    "y": 4
+   }
+  ],
+  "enemies": [
+   {
+    "id": "mask_scout",
+    "x": 5,
+    "y": 1
+   },
+   {
+    "id": "mask_scout",
+    "x": 6,
+    "y": 2
+   },
+   {
+    "id": "goblin_raider",
+    "x": 3,
+    "y": 1
+   }
+  ],
+  "win": {
+   "type": "annihilate",
+   "text": "적 전멸"
+  },
+  "pre": "prologue_pre",
+  "post": "prologue_post",
+  "midTurnEvents": [],
+  "rewards": {
+   "gold": 150,
+   "items": {
+    "squire_medal": 1,
+    "potion_s": 2
+   }
+  },
+  "tutorial": "초보자 안내: 파란 타일을 눌러 이동하고, 빨간 타일의 적을 눌러 공격해 보세요. 높은 곳에서 내려치는 공격은 +10% 피해를 줍니다."
+ },
+ "1-1": {
+  "id": "1-1",
+  "chapter": "1",
+  "code": "1-1",
+  "title": "초원의 정찰대",
+  "recLevel": 1,
+  "recLevelMax": 3,
+  "bgm": "battle",
+  "attrText": "불 · 물 · 바람 · 땅",
+  "mapW": 12,
+  "mapH": 9,
+  "ground": [
+   "fggwwwggoooo",
+   "ggwwwwggoooo",
+   "ggwwggggoooo",
+   "gggggddgsooo",
+   "ddgggdggsooo",
+   "gggggdggsooo",
+   "ggwwgddggfgg",
+   "grwwggddgggg",
+   "gggggggggggg"
+  ],
+  "elev": [
+   "000000001111",
+   "000000001111",
+   "000000001111",
+   "000000001111",
+   "000000001111",
+   "000000001111",
+   "000000000000",
+   "000000000000",
+   "000000000000"
+  ],
+  "props": [
+   {
+    "x": 0,
+    "y": 0,
+    "type": "tree"
+   },
+   {
+    "x": 9,
+    "y": 6,
+    "type": "tree"
+   },
+   {
+    "x": 11,
+    "y": 8,
+    "type": "tree2"
+   },
+   {
+    "x": 1,
+    "y": 7,
+    "type": "cart"
+   }
+  ],
+  "deco": [
+   {
+    "x": 2,
+    "y": 2,
+    "type": "bush"
+   },
+   {
+    "x": 6,
+    "y": 6,
+    "type": "bush"
+   },
+   {
+    "x": 10,
+    "y": 8,
+    "type": "bush"
+   }
+  ],
+  "allies": [
+   {
+    "id": "arren",
+    "x": 2,
+    "y": 4
+   },
+   {
+    "id": "riena",
+    "x": 1,
+    "y": 5
+   },
+   {
+    "id": "nia",
+    "x": 1,
+    "y": 3,
+    "npc": true
+   }
+  ],
+  "enemies": [
+   {
+    "id": "mask_scout",
+    "x": 5,
+    "y": 1
+   },
+   {
+    "id": "mask_scout",
+    "x": 4,
+    "y": 3
+   },
+   {
+    "id": "goblin_raider",
+    "x": 5,
+    "y": 2
+   },
+   {
+    "id": "goblin_raider",
+    "x": 6,
+    "y": 4
+   },
+   {
+    "id": "mask_archer",
+    "x": 9,
+    "y": 3
+   }
+  ],
+  "win": {
+   "type": "annihilate",
+   "text": "적 전멸"
+  },
+  "pre": "ch1_1_pre",
+  "post": "ch1_1_post",
+  "midTurnEvents": [],
+  "rewards": {
+   "gold": 300,
+   "items": {
+    "leather_belt": 1,
+    "potion_s": 1
+   }
+  },
+  "tutorial": "아군 NPC 니아가 자동으로 화살을 쏩니다. 측면·후방에서 공격하면 추가 피해를 줍니다."
+ },
+ "1-2": {
+  "id": "1-2",
+  "chapter": "1",
+  "code": "1-2",
+  "title": "속삭이는 숲길",
+  "recLevel": 2,
+  "recLevelMax": 3,
+  "bgm": "battle",
+  "attrText": "불 · 물 · 바람 · 땅",
+  "mapW": 14,
+  "mapH": 10,
+  "ground": [
+   "ffggggvvgffgff",
+   "fgggggvvgfgggf",
+   "ggffggvvgfgggg",
+   "gddgggbvggdddg",
+   "gdggfggvggdggg",
+   "gdggfggvggdggf",
+   "gdddgggvggdddg",
+   "gggdggbbgggdgg",
+   "ffgdddgggggdgg",
+   "ffgggggffggdgf"
+  ],
+  "elev": [
+   "11100000000122",
+   "11000000000122",
+   "00000000000011",
+   "00000000001111",
+   "00000000000000",
+   "00000000000000",
+   "00000000000000",
+   "00000000000000",
+   "00001100000000",
+   "00001100000000"
+  ],
+  "props": [
+   {
+    "x": 4,
+    "y": 8,
+    "type": "tree"
+   },
+   {
+    "x": 5,
+    "y": 8,
+    "type": "tree"
+   },
+   {
+    "x": 12,
+    "y": 0,
+    "type": "tree2"
+   },
+   {
+    "x": 12,
+    "y": 1,
+    "type": "tree2"
+   },
+   {
+    "x": 10,
+    "y": 2,
+    "type": "tree"
+   },
+   {
+    "x": 0,
+    "y": 0,
+    "type": "tree"
+   },
+   {
+    "x": 13,
+    "y": 5,
+    "type": "tree"
+   },
+   {
+    "x": 0,
+    "y": 8,
+    "type": "tree2"
+   },
+   {
+    "x": 1,
+    "y": 9,
+    "type": "tree2"
+   }
+  ],
+  "deco": [
+   {
+    "x": 3,
+    "y": 5,
+    "type": "bush"
+   },
+   {
+    "x": 9,
+    "y": 8,
+    "type": "bush"
+   },
+   {
+    "x": 2,
+    "y": 6,
+    "type": "bush"
+   }
+  ],
+  "allies": [
+   {
+    "id": "arren",
+    "x": 2,
+    "y": 8
+   },
+   {
+    "id": "riena",
+    "x": 1,
+    "y": 8
+   },
+   {
+    "id": "nia",
+    "x": 3,
+    "y": 8
+   }
+  ],
+  "enemies": [
+   {
+    "id": "bandit",
+    "x": 4,
+    "y": 2
+   },
+   {
+    "id": "bandit",
+    "x": 9,
+    "y": 2
+   },
+   {
+    "id": "bandit",
+    "x": 10,
+    "y": 5
+   },
+   {
+    "id": "wolf",
+    "x": 8,
+    "y": 7
+   },
+   {
+    "id": "wolf",
+    "x": 9,
+    "y": 4
+   },
+   {
+    "id": "bandit_boss",
+    "x": 11,
+    "y": 6
+   },
+   {
+    "id": "wind_harpy",
+    "x": 12,
+    "y": 2
+   }
+  ],
+  "win": {
+   "type": "annihilate",
+   "text": "적 전멸"
+  },
+  "pre": "ch1_2_pre",
+  "post": "ch1_2_post",
+  "midTurnEvents": [],
+  "rewards": {
+   "gold": 400,
+   "items": {
+    "hunter_bow": 1,
+    "potion_s": 1
+   }
+  },
+  "tutorial": "시냇물은 이동 비용 2를 소모합니다. 부교(다리)를 건너면 1만 듭니다. 창공 정찰병 하피는 날아서 고저차를 무시합니다."
+ },
+ "1-3": {
+  "id": "1-3",
+  "chapter": "1",
+  "code": "1-3",
+  "title": "마을을 삼키는 불꽃",
+  "recLevel": 3,
+  "recLevelMax": 5,
+  "bgm": "boss",
+  "attrText": "불 · 물 · 바람 · 땅",
+  "mapW": 14,
+  "mapH": 10,
+  "ground": [
+   "xxgxxggggooooo",
+   "xxgFFggggooooo",
+   "ggFFdggggsoooo",
+   "gggddggggsoooo",
+   "xxgddoodgsoooo",
+   "xxgddoodggoooo",
+   "gggddoodgggxxg",
+   "gggddgddgggxxg",
+   "gggddgddgggggg",
+   "gggddgddgggggg"
+  ],
+  "elev": [
+   "00000000011122",
+   "00000000011122",
+   "00000000011111",
+   "00000000011111",
+   "00000011001111",
+   "00000011000111",
+   "00000011000000",
+   "00000000000000",
+   "00000000000000",
+   "00000000000000"
+  ],
+  "props": [
+   {
+    "x": 0,
+    "y": 0,
+    "type": "house"
+   },
+   {
+    "x": 1,
+    "y": 0,
+    "type": "house"
+   },
+   {
+    "x": 0,
+    "y": 1,
+    "type": "house"
+   },
+   {
+    "x": 1,
+    "y": 1,
+    "type": "house"
+   },
+   {
+    "x": 3,
+    "y": 0,
+    "type": "warehouse"
+   },
+   {
+    "x": 4,
+    "y": 0,
+    "type": "warehouse"
+   },
+   {
+    "x": 0,
+    "y": 4,
+    "type": "house"
+   },
+   {
+    "x": 1,
+    "y": 4,
+    "type": "house"
+   },
+   {
+    "x": 0,
+    "y": 5,
+    "type": "house"
+   },
+   {
+    "x": 1,
+    "y": 5,
+    "type": "house"
+   },
+   {
+    "x": 12,
+    "y": 6,
+    "type": "house"
+   },
+   {
+    "x": 13,
+    "y": 6,
+    "type": "house"
+   },
+   {
+    "x": 12,
+    "y": 7,
+    "type": "house"
+   },
+   {
+    "x": 13,
+    "y": 7,
+    "type": "house"
+   }
+  ],
+  "deco": [
+   {
+    "x": 5,
+    "y": 8,
+    "type": "bush"
+   },
+   {
+    "x": 11,
+    "y": 9,
+    "type": "bush"
+   }
+  ],
+  "burnProps": [
+   {
+    "x": 3,
+    "y": 0
+   },
+   {
+    "x": 4,
+    "y": 0
+   }
+  ],
+  "allies": [
+   {
+    "id": "arren",
+    "x": 4,
+    "y": 8
+   },
+   {
+    "id": "riena",
+    "x": 3,
+    "y": 8
+   },
+   {
+    "id": "nia",
+    "x": 5,
+    "y": 8
+   },
+   {
+    "id": "ael",
+    "x": 6,
+    "y": 8
+   }
+  ],
+  "enemies": [
+   {
+    "id": "mask_knight",
+    "x": 11,
+    "y": 3
+   },
+   {
+    "id": "mask_knight",
+    "x": 9,
+    "y": 4
+   },
+   {
+    "id": "mask_archer",
+    "x": 12,
+    "y": 0
+   },
+   {
+    "id": "mask_archer",
+    "x": 10,
+    "y": 5
+   },
+   {
+    "id": "dark_shaman",
+    "x": 8,
+    "y": 1
+   },
+   {
+    "id": "wind_harpy",
+    "x": 7,
+    "y": 1
+   },
+   {
+    "id": "karnon",
+    "x": 11,
+    "y": 2
+   }
+  ],
+  "win": {
+   "type": "defeatBoss",
+   "boss": "karnon",
+   "text": "보스 카르논 격파"
+  },
+  "midTurnEvents": [
+   {
+    "turn": 4,
+    "dialogue": "ch1_3_mid",
+    "spawn": [
+     {
+      "id": "sera",
+      "x": 6,
+      "y": 9
+     }
+    ]
+   }
+  ],
+  "pre": "ch1_3_pre",
+  "post": "ch1_3_post",
+  "rewards": {
+   "gold": 600,
+   "items": {
+    "fire_charm": 1,
+    "dawn_seal_fragment": 1,
+    "class_scroll": 1
+   }
+  },
+  "tutorial": "보스 카르논은 HP 50% 이하에서 잿빛 포효로 강화되고 불길 휘몰이를 씁니다. 불 속성 피해에 주의하세요."
+ }
+}

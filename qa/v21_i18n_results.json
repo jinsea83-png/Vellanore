@@ -1,0 +1,606 @@
+[
+ {
+  "lang": "en",
+  "viewport": "1280x720",
+  "states": {
+   "title": {
+    "scope": "screen:title",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "settings": {
+    "scope": "modal",
+    "nodes": 21,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_load": {
+    "scope": "modal",
+    "nodes": 11,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap": {
+    "scope": "screen:worldmap",
+    "nodes": 14,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap_locked": {
+    "scope": "screen:worldmap",
+    "nodes": 10,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party": {
+    "scope": "screen:party",
+    "nodes": 19,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "equip_picker": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party_class_modal": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large_narr": {
+    "scope": "screen:dialogue",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large_named": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_log": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_1-1": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_magic": {
+    "scope": "screen:battle",
+    "nodes": 28,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_item": {
+    "scope": "screen:battle",
+    "nodes": 27,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "result_victory": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "ending": {
+    "scope": "screen:ending",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   }
+  },
+  "htmlLang": "en",
+  "titleBtn": "New Game",
+  "dlgNote": "※ Dialogue text is provided in Korean (only the UI switches to your selected language).",
+  "dlgName": "Arren",
+  "midBattleKo": {
+   "obj": "승리 조건: 적 전멸",
+   "phase": "아군 페이즈",
+   "move": "이동",
+   "title": "설정"
+  },
+  "midBattleBack": {
+   "obj": "Victory: Defeat all enemies",
+   "phase": "Ally Phase",
+   "move": "Move",
+   "settingsTitle": "Settings"
+  },
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "viewport": "844x390",
+  "states": {
+   "title": {
+    "scope": "screen:title",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "settings": {
+    "scope": "modal",
+    "nodes": 21,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_load": {
+    "scope": "modal",
+    "nodes": 11,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap": {
+    "scope": "screen:worldmap",
+    "nodes": 14,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap_locked": {
+    "scope": "screen:worldmap",
+    "nodes": 10,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party": {
+    "scope": "screen:party",
+    "nodes": 19,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "equip_picker": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party_class_modal": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large_narr": {
+    "scope": "screen:dialogue",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large_named": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_log": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_1-1": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_magic": {
+    "scope": "screen:battle",
+    "nodes": 28,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_item": {
+    "scope": "screen:battle",
+    "nodes": 27,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "result_victory": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "ending": {
+    "scope": "screen:ending",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   }
+  },
+  "htmlLang": "en",
+  "titleBtn": "New Game",
+  "dlgNote": "※ Dialogue text is provided in Korean (only the UI switches to your selected language).",
+  "dlgName": "Arren",
+  "midBattleKo": {
+   "obj": "승리 조건: 적 전멸",
+   "phase": "아군 페이즈",
+   "move": "이동",
+   "title": "설정"
+  },
+  "midBattleBack": {
+   "obj": "Victory: Defeat all enemies",
+   "phase": "Ally Phase",
+   "move": "Move",
+   "settingsTitle": "Settings"
+  },
+  "errors": []
+ },
+ {
+  "lang": "ja",
+  "viewport": "1280x720",
+  "states": {
+   "title": {
+    "scope": "screen:title",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "settings": {
+    "scope": "modal",
+    "nodes": 21,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_load": {
+    "scope": "modal",
+    "nodes": 11,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap": {
+    "scope": "screen:worldmap",
+    "nodes": 14,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap_locked": {
+    "scope": "screen:worldmap",
+    "nodes": 10,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party": {
+    "scope": "screen:party",
+    "nodes": 19,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "equip_picker": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party_class_modal": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large_narr": {
+    "scope": "screen:dialogue",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large_named": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_log": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_1-1": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_magic": {
+    "scope": "screen:battle",
+    "nodes": 28,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_item": {
+    "scope": "screen:battle",
+    "nodes": 27,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "result_victory": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "ending": {
+    "scope": "screen:ending",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   }
+  },
+  "htmlLang": "ja",
+  "titleBtn": "はじめから",
+  "dlgNote": "※ 会話本文は韓国語のままです（UI のみ選択言語に切替）。",
+  "dlgName": "アレン",
+  "midBattleKo": {
+   "obj": "승리 조건: 적 전멸",
+   "phase": "아군 페이즈",
+   "move": "이동",
+   "title": "설정"
+  },
+  "midBattleBack": {
+   "obj": "勝利条件：敵を全滅させる",
+   "phase": "味方フェーズ",
+   "move": "移動",
+   "settingsTitle": "設定"
+  },
+  "errors": []
+ },
+ {
+  "lang": "ja",
+  "viewport": "844x390",
+  "states": {
+   "title": {
+    "scope": "screen:title",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "settings": {
+    "scope": "modal",
+    "nodes": 21,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "slots_load": {
+    "scope": "modal",
+    "nodes": 11,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap": {
+    "scope": "screen:worldmap",
+    "nodes": 14,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "worldmap_locked": {
+    "scope": "screen:worldmap",
+    "nodes": 10,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party": {
+    "scope": "screen:party",
+    "nodes": 19,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "equip_picker": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "party_class_modal": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large_narr": {
+    "scope": "screen:dialogue",
+    "nodes": 5,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_large_named": {
+    "scope": "screen:dialogue",
+    "nodes": 7,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "dialogue_log": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_1-1": {
+    "scope": "screen:battle",
+    "nodes": 23,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_magic": {
+    "scope": "screen:battle",
+    "nodes": 28,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "battle_item": {
+    "scope": "screen:battle",
+    "nodes": 27,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "result_victory": {
+    "scope": "modal",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   },
+   "ending": {
+    "scope": "screen:ending",
+    "nodes": 2,
+    "overlaps": [],
+    "out": [],
+    "overflow": [],
+    "small": []
+   }
+  },
+  "htmlLang": "ja",
+  "titleBtn": "はじめから",
+  "dlgNote": "※ 会話本文は韓国語のままです（UI のみ選択言語に切替）。",
+  "dlgName": "アレン",
+  "midBattleKo": {
+   "obj": "승리 조건: 적 전멸",
+   "phase": "아군 페이즈",
+   "move": "이동",
+   "title": "설정"
+  },
+  "midBattleBack": {
+   "obj": "勝利条件：敵を全滅させる",
+   "phase": "味方フェーズ",
+   "move": "移動",
+   "settingsTitle": "設定"
+  },
+  "errors": []
+ }
+]
