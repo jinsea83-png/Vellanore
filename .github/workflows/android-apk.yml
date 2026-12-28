@@ -1,0 +1,145 @@
+name: android-apk
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-web:
+    name: Build web (dist)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build web bundle (dist + standalone)
+        run: python3 tools/build.py
+
+      - name: Upload web dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+          retention-days: 30
+
+  android-apk:
+    name: Build Android APK
+    needs: build-web
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Android SDK (preinstalled runner SDK · licenses · API 35)
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK" ]; then SDK=/usr/local/lib/android/sdk; fi
+          export ANDROID_HOME="$SDK" ANDROID_SDK_ROOT="$SDK"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          echo "-- platforms:";   ls "$SDK/platforms" 2>/dev/null || true
+          echo "-- build-tools:"; ls "$SDK/build-tools" 2>/dev/null || true
+          SDKM="$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1 || true)"
+          if [ -n "$SDKM" ]; then
+            echo "== sdkmanager: $SDKM"
+            yes 2>/dev/null | "$SDKM" --licenses >/dev/null 2>&1 || true
+            for pkg in "platform-tools" "platforms;android-35" "build-tools;35.0.0"; do
+              yes 2>/dev/null | "$SDKM" "$pkg" >/dev/null 2>&1 || echo "-- (건너뜀) $pkg"
+            done
+          else
+            echo "-- sdkmanager 를 찾지 못했습니다. 러너 기본 SDK로 진행합니다."
+          fi
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build web bundle (dist + standalone)
+        run: python3 tools/build.py
+
+      - name: Add / sync Capacitor Android project
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > android/local.properties
+
+      - name: Configure Android (sensorLandscape · 전체화면 · 아이콘)
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 tools/android-configure.py
+
+      - name: Inject version (versionName / versionCode)
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          GRADLE=android/app/build.gradle
+          sed -i -E "s/versionName \"[0-9.]+\"/versionName \"${VER}\"/" "$GRADLE" || true
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/" "$GRADLE" || true
+          grep -nE "versionCode|versionName|applicationId" "$GRADLE" || true
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Decode keystore (optional, for signed release)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/release.keystore
+
+      - name: Build signed release APK (optional)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        run: |
+          cd android
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/android/release.keystore" \
+            -Pandroid.injected.signing.store.password="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" \
+            -Pandroid.injected.signing.key.alias="${{ secrets.ANDROID_KEY_ALIAS }}" \
+            -Pandroid.injected.signing.key.password="${{ secrets.ANDROID_KEY_PASSWORD }}"
+
+      - name: Collect APK artifacts
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/vellanor-debug-${{ github.run_number }}.apk"
+          if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
+            cp android/app/build/outputs/apk/release/app-release.apk "out/vellanor-release-${{ github.run_number }}.apk"
+          fi
+          ls -lh out
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vellanor-apk-${{ github.run_number }}
+          path: out/*.apk
+          retention-days: 30
+
+      - name: Attach APK to GitHub Release (tag push)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.apk
+          generate_release_notes: true
