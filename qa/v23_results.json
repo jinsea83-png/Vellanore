@@ -1,0 +1,308 @@
+{
+ "standalone": {
+  "title_version": "v0.2.3 · 2단계 플레이 테스트",
+  "title_v023": true,
+  "narration_line1": {
+   "screen": "dialogue",
+   "text": "해가 가장 오래 머무는 계절. 하늘언덕 마을은 한 해의 수확을 기리는 축제로 아침부터 들떠 있다.",
+   "nameHidden": true,
+   "nameText": "",
+   "boxClass": "dlg-box narration",
+   "place": "하늘언덕 마을 · 축제의 아침"
+  },
+  "narration_hidden": true,
+  "josa_aren": {
+   "text": "마을 뒤편 훈련장. 견습 기사 아렌은 오늘의 기사 시험을 앞두고 낡은 검을 고쳐 쥐었다.",
+   "nameHidden": true,
+   "nameText": "",
+   "boxClass": "dlg-box narration"
+  },
+  "josa_aren_ok": true,
+  "speaker_name": {
+   "text": "좋아. 오늘만큼은 빈틈없이 검을 휘둘러야지.",
+   "nameText": "아렌",
+   "nameHidden": false
+  },
+  "speaker_name_ok": true,
+  "battle": {
+   "screen": "battle",
+   "using2D": true,
+   "stage": "1-1",
+   "scene2d": true,
+   "canvas2d": true,
+   "objective": "승리 조건: 적 전멸",
+   "turn": "턴 1",
+   "prompt": "파란 타일을 눌러 이동하거나 명령을 선택하세요"
+  },
+  "battle_ok": true,
+  "errors": [],
+  "josa_ria": {
+   "text": "마을 뒤편 훈련장. 견습 기사 리아는 오늘의 기사 시험을 앞두고 낡은 검을 고쳐 쥐었다.",
+   "nameHidden": true
+  },
+  "josa_ria_ok": true,
+  "speaker_name_ria": "리아",
+  "speaker_name_ria_ok": true,
+  "errors_ria": [],
+  "pass": true
+ },
+ "version_i18n": {
+  "ko": {
+   "text": "v0.2.3 · 2단계 플레이 테스트",
+   "htmlLang": "ko",
+   "errors": []
+  },
+  "en": {
+   "text": "v0.2.3 · Stage 2 Playtest",
+   "htmlLang": "en",
+   "errors": []
+  },
+  "ja": {
+   "text": "v0.2.3・第2段階プレイテスト",
+   "htmlLang": "ja",
+   "errors": []
+  },
+  "pass": true
+ },
+ "josa_ui": {
+  "screen_party": "party",
+  "unequip_row": [
+   "공격+4 — 공격 +4",
+   "단궁을 벗습니다."
+  ],
+  "unequip_ok": true,
+  "class_cards": [
+   "명궁",
+   "폭풍궁사"
+  ],
+  "toast_after_class": [
+   "니아 → 명궁으로 전직! 이동력 +1"
+  ],
+  "toast_ok": true,
+  "ct_hint": "명궁으로 전직 완료 · 이동력 +1 적용",
+  "ct_hint_ok": true,
+  "errors": [],
+  "pass": true
+ },
+ "audio_retention": {
+  "tracks": {
+   "src/assets/audio/title.mp3": {
+    "bytes": 722112,
+    "same_as_v22": true
+   },
+   "dist/assets/audio/title.mp3": {
+    "bytes": 722112,
+    "same_as_v22": true
+   },
+   "src/assets/audio/journey.mp3": {
+    "bytes": 721728,
+    "same_as_v22": true
+   },
+   "dist/assets/audio/journey.mp3": {
+    "bytes": 721728,
+    "same_as_v22": true
+   },
+   "src/assets/audio/battle.mp3": {
+    "bytes": 722112,
+    "same_as_v22": true
+   },
+   "dist/assets/audio/battle.mp3": {
+    "bytes": 722112,
+    "same_as_v22": true
+   },
+   "src/assets/audio/boss.mp3": {
+    "bytes": 722112,
+    "same_as_v22": true
+   },
+   "dist/assets/audio/boss.mp3": {
+    "bytes": 722112,
+    "same_as_v22": true
+   },
+   "src/assets/audio/ending.mp3": {
+    "bytes": 792576,
+    "same_as_v22": true
+   },
+   "dist/assets/audio/ending.mp3": {
+    "bytes": 792576,
+    "same_as_v22": true
+   }
+  },
+  "files_identical": {},
+  "hash_identical": {
+   "src/js/audio.js": true,
+   "src/js/render/scene.js": true,
+   "src/js/render/fallback2d.js": true,
+   "src/js/native/bridge.js": true,
+   "src/js/ai.js": true,
+   "src/js/pathfind.js": true
+  },
+  "standalone_audio_data_uris": 5,
+  "sw_cache": "vellanor-v0.2.3",
+  "title_state": {
+   "current": "title",
+   "ctxState": "running",
+   "suspended": false,
+   "titlePaused": false,
+   "titleLoop": true,
+   "titleVolume": 0.63
+  },
+  "crossfade_180ms": {
+   "titlePaused": false,
+   "journeyPaused": false
+  },
+  "crossfade_1200ms": {
+   "current": "journey",
+   "titlePaused": true,
+   "journeyVolume": 0.63,
+   "journeyPaused": false
+  },
+  "pass": true,
+  "errors": []
+ },
+ "dialogue_overflow": {
+  "sizes": {
+   "small": {
+    "pages": 124,
+    "lines": 9,
+    "clicks": 124,
+    "maxOverflowY": 0,
+    "maxOverflowX": 0,
+    "boxOut": 0,
+    "nameTextOverlap": 0,
+    "textOutsideBox": 0,
+    "boxOutsideStage": 0,
+    "emptyPages": 0,
+    "playerName": "아렌",
+    "fontPx_css": 28.08,
+    "errors": []
+   },
+   "normal": {
+    "pages": 124,
+    "lines": 9,
+    "clicks": 124,
+    "maxOverflowY": 0,
+    "maxOverflowX": 0,
+    "boxOut": 0,
+    "nameTextOverlap": 0,
+    "textOutsideBox": 0,
+    "boxOutsideStage": 0,
+    "emptyPages": 0,
+    "playerName": "아렌",
+    "fontPx_css": 36,
+    "errors": []
+   },
+   "large": {
+    "pages": 124,
+    "lines": 9,
+    "clicks": 124,
+    "maxOverflowY": 0,
+    "maxOverflowX": 0,
+    "boxOut": 0,
+    "nameTextOverlap": 0,
+    "textOutsideBox": 0,
+    "boxOutsideStage": 0,
+    "emptyPages": 0,
+    "playerName": "아렌",
+    "fontPx_css": 42.72,
+    "errors": []
+   },
+   "large_maxname8": {
+    "pages": 124,
+    "lines": 9,
+    "clicks": 124,
+    "maxOverflowY": 0,
+    "maxOverflowX": 0,
+    "boxOut": 0,
+    "nameTextOverlap": 0,
+    "textOutsideBox": 0,
+    "boxOutsideStage": 0,
+    "emptyPages": 0,
+    "playerName": "가나다라마바사아",
+    "fontPx_css": 42.72,
+    "errors": []
+   }
+  },
+  "issues": [],
+  "total_pages": 496,
+  "total_lines_seen": 36,
+  "pass": true
+ },
+ "dist_smoke": {
+  "title_version": "v0.2.3 · 2단계 플레이 테스트",
+  "title_v023": true,
+  "title_shot": "qa/screenshots/v23_nowebgl_title_1280x720.png",
+  "narration_line1": {
+   "screen": "dialogue",
+   "text": "해가 가장 오래 머무는 계절. 하늘언덕 마을은 한 해의 수확을 기리는 축제로 아침부터 들떠 있다.",
+   "nameHidden": true,
+   "nameText": "",
+   "boxClass": "dlg-box narration",
+   "place": "하늘언덕 마을 · 축제의 아침"
+  },
+  "narration_hidden": true,
+  "josa_aren": {
+   "text": "마을 뒤편 훈련장. 견습 기사 아렌은 오늘의 기사 시험을 앞두고 낡은 검을 고쳐 쥐었다.",
+   "nameHidden": true,
+   "nameText": "",
+   "boxClass": "dlg-box narration"
+  },
+  "josa_aren_ok": true,
+  "speaker_name": {
+   "text": "좋아. 오늘만큼은 빈틈없이 검을 휘둘러야지.",
+   "nameText": "아렌",
+   "nameHidden": false
+  },
+  "speaker_name_ok": true,
+  "battle": {
+   "screen": "battle",
+   "using2D": true,
+   "stage": "1-1",
+   "scene2d": true,
+   "canvas2d": true,
+   "objective": "승리 조건: 적 전멸",
+   "turn": "턴 1",
+   "prompt": "파란 타일을 눌러 이동하거나 명령을 선택하세요"
+  },
+  "battle_ok": true,
+  "battle_shot": "qa/screenshots/v23_nowebgl_battle_1-1_1280x720.png",
+  "errors": [],
+  "josa_ria": {
+   "text": "마을 뒤편 훈련장. 견습 기사 리아는 오늘의 기사 시험을 앞두고 낡은 검을 고쳐 쥐었다.",
+   "nameHidden": true
+  },
+  "josa_ria_ok": true,
+  "speaker_name_ria": "리아",
+  "speaker_name_ria_ok": true,
+  "errors_ria": [],
+  "pass": true
+ },
+ "shots": {
+  "title_version": "v0.2.3 · 2단계 플레이 테스트",
+  "title_shot": "qa/screenshots/v23_nowebgl_title_1280x720.png",
+  "dlg": {
+   "text": "해가 가장 오래 머무는 계절. 하늘언덕 마을은 한 해의 수확을 기리는 축제로 아침부터 들떠 있다.",
+   "nameHidden": true,
+   "nameText": "",
+   "cls": "dlg-box narration",
+   "place": "하늘언덕 마을 · 축제의 아침"
+  },
+  "dialogue_shot": "qa/screenshots/v23_nowebgl_dialogue_1280x720.png",
+  "errors": [],
+  "pass": true
+ },
+ "static": {
+  "v022_remnant_scope": "src/, dist/, vellanor-playtest-standalone.html (data URI 제외)",
+  "v022_remnants": [],
+  "v022_remnant_count": 0,
+  "version_markers": {
+   "package.json": "0.2.3",
+   "src/index.html": true,
+   "dist/index.html": true,
+   "src/sw.js": true,
+   "dist/sw.js": true
+  },
+  "forbidden_hits": {},
+  "forbidden_total": 0,
+  "pass": true
+ }
+}
