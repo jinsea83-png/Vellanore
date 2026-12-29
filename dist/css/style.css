@@ -489,7 +489,10 @@ input[type=range].vol { width: 220px; height: 28px; accent-color: #C9962E; touch
   box-shadow: 0 0 0 2px #6b4612, inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 4px 8px rgba(0, 0, 0, 0.4);
   transition: transform 0.07s ease;
 }
+.cmd-btn[hidden] { display: none; }
 .cmd-btn::after { content: ''; position: absolute; inset: -12px; }
+/* v0.2.8: 이동 취소(되돌리기) 버튼 — .cmd-btn 과 같은 200×56 슬롯·스타일 계열, 금빛 강조만 더한다 */
+.cmd-btn.cmd-undo { background: linear-gradient(180deg, #FFF3D6 0%, #F7D998 55%, #E2B45E 100%); border-color: #FFD45C; color: #4A2E08; }
 .cmd-btn:active { transform: scale(0.97); }
 .cmd-btn.on { background: linear-gradient(180deg, #FBE7A8 0%, #F6D377 45%, #C98A1F 100%); color: #3A2408; box-shadow: 0 0 0 2px #FFE9A8, 0 0 14px rgba(255, 212, 92, 0.7), 0 4px 8px rgba(0, 0, 0, 0.4); }
 .cmd-btn.disabled { filter: grayscale(0.75) brightness(0.88); opacity: 0.72; }

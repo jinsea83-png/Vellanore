@@ -22,6 +22,7 @@ export class Battle {
     this.roundOrder = [];
     this.activeUnit = null;
     this.moved = false;
+    this.moveOrigin = null; // v0.2.8: 이동 취소(Undo Move)용 출발 타일·경로·방향 기록
     this.ended = false;
     this.result = null;
     this.rng = makeRng((Date.now() & 0xffff) ^ 0x5eed);
@@ -236,7 +237,7 @@ export class Battle {
     for (const u of this.roundOrder) {
       if (this.ended) return;
       if (!u.alive || u.team !== 'ally') continue;
-      this.activeUnit = u; this.moved = false;
+      this.activeUnit = u; this.moved = false; this.moveOrigin = null;
       u.acted = false;
       if (this.hasStatus(u, 'stun')) { u.acted = true; continue; }
       if (this.hooks.onFocus) await this.hooks.onFocus(u);
@@ -256,7 +257,7 @@ export class Battle {
     for (const u of this.roundOrder) {
       if (this.ended) return;
       if (!u.alive || u.team !== 'enemy') continue;
-      this.activeUnit = u; this.moved = false; u.acted = false;
+      this.activeUnit = u; this.moved = false; this.moveOrigin = null; u.acted = false;
       if (this.hooks.onFocus) await this.hooks.onFocus(u);
       await sleep(220);
       await this.aiAct(u, 'enemy');
@@ -300,6 +301,22 @@ export class Battle {
     return computeReachable(this, unit);
   }
 
+  // v0.2.8: 유닛 타일 좌표 확정의 단일 경로 — 논리 좌표(unit.x/y)와 렌더러 캐시(스프라이트·2D 레코드)를 항상 함께 확정한다.
+  //  이동 확정(doMove) · 이동 취소(undoMove) 모두 이 함수만 거쳐 v0.2.4 이동 잔상/스냅백이 재발하지 않게 한다.
+  syncUnitTile(unit, x, y) {
+    unit.x = x; unit.y = y;
+    if (this.hooks.onSyncUnit) this.hooks.onSyncUnit(unit, x, y);
+  }
+
+  // v0.2.8: 이동 취소 가능 여부 — 아군이 이번 턴에 이동만 마치고 행동(공격·스킬·도구·대기)을 아직 확정하지 않았을 때
+  canUndoMove(unit) {
+    const u = unit || this.activeUnit;
+    if (!u || !u.alive || u.team !== 'ally' || u.isNpc) return false;
+    if (this.phase !== 'ally' || u.acted) return false;
+    if (!this.moved || !this.moveOrigin) return false;
+    return !(u.x === this.moveOrigin.x && u.y === this.moveOrigin.y);
+  }
+
   async doMove(unit, tx, ty, reach) {
     const r = reach || computeReachable(this, unit);
     const tk = key(tx, ty);
@@ -307,12 +324,14 @@ export class Battle {
     const path = buildPath(r.prev, r.start, tk);
     if (!path.length) return false;
     const from = [unit.x, unit.y];
+    // v0.2.8: 이동 취소(Undo Move)를 위해 출발 타일·경로·바라보던 방향을 기록한다(행동 확정 전까지 유지).
+    this.moveOrigin = { x: from[0], y: from[1], dir: unit.dir, path: path.map(p => [p[0], p[1]]) };
     try {
       if (this.hooks.onMove) await this.hooks.onMove(unit, path, from);
     } finally {
       // v0.2.4(이동 잔상 핫픽스): 이동 연출이 끝나면(중간에 끊겨도) 유닛 좌표를 도착 타일로 확정한다.
-      //  렌더러(WebGL·2D)는 스텝마다 좌표를 확정하므로 여기서는 같은 값을 다시 쓰는 방어선이다.
-      unit.x = tx; unit.y = ty;
+      //  v0.2.8: 논리 좌표와 렌더 캐시를 함께 맞추는 syncUnitTile 하나로 통일한다.
+      this.syncUnitTile(unit, tx, ty);
     }
     // 마지막 이동 방향으로 회전
     const last = path[path.length - 1];
@@ -322,6 +341,28 @@ export class Battle {
     }
     this.moved = true;
     if (this.hooks.onAfterMove) await this.hooks.onAfterMove(unit);
+    return true;
+  }
+
+  // v0.2.8: 이동 취소(Undo Move) — 행동을 확정하기 전이라면 언제든 출발 타일로 완전히 되돌린다.
+  //  같은 이동 연출(animateMove)로 역경로를 걸어 돌아가고, 좌표 확정은 doMove와 같은 syncUnitTile로 처리한다.
+  //  턴을 소모하지 않으며(moved=false · acted=false · turn 그대로) 출발 타일·방향까지 원상 복구한다.
+  async undoMove(unit) {
+    const u = unit || this.activeUnit;
+    if (!this.canUndoMove(u)) return false;
+    const o = this.moveOrigin;
+    // 역경로: 도착 타일에서 출발 타일로 한 칸씩(첫 스텝은 도착 타일의 바로 앞 칸)
+    const backPath = o.path.slice(0, -1).reverse().concat([[o.x, o.y]]);
+    try {
+      if (this.hooks.onUndoMove) await this.hooks.onUndoMove(u, backPath, o);
+      else if (this.hooks.onMove) await this.hooks.onMove(u, backPath, [u.x, u.y]);
+    } finally {
+      this.syncUnitTile(u, o.x, o.y);
+      u.dir = o.dir;
+      u.acted = false;
+      this.moved = false;
+      this.moveOrigin = null;
+    }
     return true;
   }
 

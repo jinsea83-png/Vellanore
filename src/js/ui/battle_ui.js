@@ -222,6 +222,12 @@ export class BattleUI {
           this.updateMinimap();
         }
       },
+      // v0.2.8: 좌표 확정 단일 후크 — 이동 확정(doMove)과 이동 취소(undoMove) 모두 이 경로로 렌더 캐시를 고정한다.
+      onSyncUnit: (unit, x, y) => {
+        if (this.scene && this.scene.refreshUnit) this.scene.refreshUnit(unit);
+        this.updateMinimap();
+        this.updateStatusCard();
+      },
       onAfterMove: async (unit) => {
         if (unit.team === 'ally' && !unit.isNpc && this.battle.activeUnit === unit) {
           this.enterCmdMode(unit);
@@ -506,14 +512,56 @@ export class BattleUI {
     }
   }
 
+  // v0.2.8: 이동 취소(Undo Move) — 행동(공격·스킬·도구·대기) 확정 전이면 출발 타일로 되돌리고 이동 모드로 복귀한다.
+  //  턴을 소모하지 않고(moved=false · acted=false) 이동 범위를 다시 표시하므로 다른 타일로 재이동할 수 있다.
+  async undoMove() {
+    const u = this.active;
+    if (!u || this.busy || !this.isMyTurn()) return false;
+    if (!this.battle.canUndoMove(u)) return false;
+    this.busy = true;
+    this.scene.clearPath(); this.scene.setHover(null); this.hideSub(); this.hidePrompt();
+    let ok = false;
+    try {
+      ok = await this.battle.undoMove(u);
+    } finally { this.busy = false; }
+    if (!ok) return false;
+    this.audioSfx('ui_cancel');
+    toast(t('이동을 취소했습니다.'));
+    this.updateStatusCard(u);
+    this.updateCmds();
+    if (this.battle.ended) return true;
+    this.enterMoveMode();
+    return true;
+  }
+
+  // v0.2.8: 뒤로가기(하드웨어 back · ESC) 우선순위 — ① 대상 선택·목록 닫기 → ② 이동 취소 → ③ 그 외에는 기존 동작(일시정지)
+  handleBack() {
+    if (this.busy || !this.battle) return false;
+    if (this.mode === 'attack' || this.mode === 'skill' || this.mode === 'item' || this.mode === 'sub') {
+      this.cancelMode();
+      return true;
+    }
+    if (this.isMyTurn() && this.battle.canUndoMove(this.active)) {
+      this.undoMove();
+      return true;
+    }
+    return false;
+  }
+
   // ===================== 명령 패널 =====================
   updateCmds() {
     const u = this.active;
     const my = this.isMyTurn();
-    const btns = { move: $('#cmd-move'), attack: $('#cmd-attack'), magic: $('#cmd-magic'), item: $('#cmd-item'), wait: $('#cmd-wait') };
-    for (const k in btns) btns[k].classList.remove('disabled', 'on');
+    const btns = { move: $('#cmd-move'), attack: $('#cmd-attack'), magic: $('#cmd-magic'), item: $('#cmd-item'), wait: $('#cmd-wait'), undo: $('#cmd-undo') };
+    for (const k in btns) { if (btns[k]) btns[k].classList.remove('disabled', 'on'); }
+    // v0.2.8: 이동 직후~행동 확정 전까지는 이동 버튼 자리에 되돌리기 버튼을 표시한다(같은 슬롯·같은 크기 → 겹침 0).
+    const canUndo = !!(u && my && this.battle && this.battle.canUndoMove(u));
+    if (btns.undo) { btns.undo.hidden = !canUndo; if (!canUndo) btns.undo.classList.add('disabled'); }
+    if (btns.move) { btns.move.hidden = canUndo; if (canUndo) btns.move.classList.add('disabled'); }
     if (!u || !my) {
-      for (const k in btns) btns[k].classList.add('disabled');
+      for (const k in btns) { if (btns[k]) btns[k].classList.add('disabled'); }
+      if (btns.undo) btns.undo.hidden = true;
+      if (btns.move) btns.move.hidden = false;
       return;
     }
     const moved = this.battle.moved;
@@ -730,6 +778,10 @@ export class BattleUI {
       if (this.mode === 'sub') { this.hideSub(); this.enterCmdMode(this.active); return; }
       this.openItemList();
     }, sig);
+    $('#cmd-undo').addEventListener('click', () => {
+      if (!this.isMyTurn()) return;
+      this.undoMove();
+    }, sig);
     $('#cmd-wait').addEventListener('click', async () => {
       if (!this.isMyTurn()) return;
       const u = this.active;
@@ -804,7 +856,14 @@ export class BattleUI {
     if (!this.battle || this.busy) return;
     const pick = this.scene.pickAt(lx, ly);
     const tile = pick ? pick.tile : null;
-    if (!tile) { if (this.isMyTurn()) this.cancelMode(); return; }
+    if (!tile) {
+      if (this.isMyTurn()) {
+        // v0.2.8: 행동 메뉴(cmd)에서 빈 칸 탭 = 이동 취소 (대상 선택 중이면 기존대로 선택 취소)
+        if (this.mode === 'cmd' && this.battle.canUndoMove(this.active)) { this.undoMove(); return; }
+        this.cancelMode();
+      }
+      return;
+    }
     const [tx, ty] = tile;
     if (!this.isMyTurn()) {
       // 아군/적 정보 미리보기
@@ -853,9 +912,10 @@ export class BattleUI {
       }
       return;
     }
-    // cmd 모드에서 타일 탭: 아군 정보 표시 or 취소
+    // cmd 모드에서 타일 탭: 유닛이 있으면 정보 표시, 이동 직후 빈 칸(지형) 탭은 이동 취소
     const tu = unitAt(this.battle, tx, ty);
-    if (tu) { this.updateStatusCard(tu); this.scene.setCursor(null, tile); this.audioSfx('select'); }
+    if (tu) { this.updateStatusCard(tu); this.scene.setCursor(null, tile); this.audioSfx('select'); return; }
+    if (this.mode === 'cmd' && this.battle.canUndoMove(u)) { this.undoMove(); return; }
   }
 
   async executeAttack(u, sk, tx, ty) {

@@ -421,7 +421,12 @@ app.handleBack = function () {
   if (modalCount() > 0) { closeTopModal(); return true; }
   const dc = getDialogueController();
   if (dc) { dc.back(); return true; }
-  if (app.screen === 'battle' && app.currentBattleUI) { app.currentBattleUI.openPause(); return true; }
+  if (app.screen === 'battle' && app.currentBattleUI) {
+    // v0.2.8: 뒤로가기·ESC — 대상 선택 닫기 → 이동 취소(행동 확정 전) → 그 외에는 기존대로 일시정지
+    if (app.currentBattleUI.handleBack && app.currentBattleUI.handleBack()) return true;
+    app.currentBattleUI.openPause();
+    return true;
+  }
   if (app.screen === 'party') { app.goWorldmap(); return true; }
   if (app.screen === 'worldmap') { app.goTitle(); return true; }
   if (app.screen === 'ending') { app.goWorldmap(); return true; }
