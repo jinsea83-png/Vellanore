@@ -1,7 +1,8 @@
-# 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 빌드 (v0.2.6 · v2.6 전용 스플래시 교체)
+# 《벨라노어 연대기 (VELLANOR)》 — v0.2.7 (풀블리드 스플래시 · 스킬별 고유 VFX/SFX)
 
 > 해가 가장 오래 머무는 언덕, 하늘언덕 마을에서 시작되는 왕도 판타지 SRPG.
 > **2단계 범위**: 프롤로그 + 제1장 3스테이지(`1-1` ~ `1-3`) — 대화 9씬 · 동료 합류(니아 · 아엘 · 세라) · 보스 `카르논` · 제1장 엔딩 예고까지의 "작은 완결" 체험판.
+> **v2.7 변경**: ① **풀블리드(Edge-to-Edge) 16:9 일러스트 스플래시 재제작** — 중앙 페더 타원 스티커 + 남색(`#15233F`) 여백을 완전히 폐기하고 하늘·구름·먼 산·하늘언덕 성·초원이 네 모서리 끝까지 이어지는 `resources/splash.png`(2560×1440) 1장으로 교체. `#app-splash`를 `#stage` 밖 뷰포트 전체(`position:fixed; inset:0`, `object-fit:cover`)로 옮겨 16:9·21:9·20:9·5:4·4:3 어느 비율에서도 레터박스·남색 띠 0건이며 로고·4인·성은 안전영역(x 14.8~85.2% · y 11.9~88.1%) 안에 들어간다(`qa/v27_splash_crops.png`). Android 12+ 시스템 스플래시는 **투명 `splash_icon` + 배경 단색 `#8AA5BE` 최소 표시**(원형 마크·`windowSplashScreenIconBackgroundColor` 제거, `launchShowDuration 120ms`·`launchFadeOutDuration 120ms`)로 줄이고 곧바로 인앱 풀블리드 스플래시 → 타이틀 페이드 전환. ② **스킬 47종별 고유 VFX/SFX** — `src/js/skillfx_data.js`에 47개 스킬 각각의 전용 이펙트 레시피(다층 파티클·궤적·히트 임팩트·짧은 히트스톱·화면 셰이크)와 전용 레이어드 SFX를 1:1로 정의, `skillfx.js` 공통 러너가 WebGL(`scene.js` fx 프리미티브 14종)과 Canvas2D 폴백(`fallback2d.js` 동일 14종) 양쪽에서 실행. 속성 공용 템플릿 공유 0건. ③ **테스트 문구 제거** — `<title>`·`#title-version`(ko/en/ja)·manifest description·전직 안내 문구에서 한/영/일 테스트 관련 문구를 전부 빼고 버전 표시 `v0.2.7`만 유지 — 상세 `qa/v27_report.md`
 > **v2.6 변경**: **전용 전체화면 로고/키아트 스플래시 교체(B안)** — 앱 실행 첫 화면에 뜨던 둥근 앱 아이콘 덩어리를 없애고 전용 스플래시로 교체. ① **`resources/splash.png` (2732×2732 정사각 마스터)** — 딥네이비(`#15233F`) 별빛 배경 위에 금빛 **VELLANOR** 로고 + 4인 파티 + 하늘언덕 성을 페더 타원 키아트로 배치. 로고·캐릭터·성이 모두 **중앙 42.9% 안전 코어(1172px 정사각)** 안에 있어 가로 16:9(`1280×720`) · 21:9 가로/세로(폴드 접힘) · 폴드 펼침 5:4/4:3 · 세로 9:19 어느 크롭에서도 잘리지 않음(`qa/v26_splash_preview.png`). ② **Android 12+ 스플래시** — `styles.xml`의 `AppTheme.NoActionBarLaunch(Theme.SplashScreen)`에 `windowSplashScreenBackground #15233F` · `windowSplashScreenAnimatedIcon @drawable/splash_icon`(투명 여백 크레스트 메달리온) · `windowSplashScreenIconBackgroundColor #15233F` · `postSplashScreenTheme @style/AppTheme.NoActionBar` 설정, `tools/android-configure.py`가 `resources/splash.png` → `drawable/splash.png` + `drawable-land-*/splash.png` 5(16:9) + `drawable-port-*/splash.png` 5(9:16)와 `drawable-*/splash_icon.png` 5(288dp) 생성. ③ **인앱 전체화면 스플래시** — `#app-splash`(`src/assets/splash.webp` 1280×1280)가 부팅 동안 최소 1.15초 표시(최대 3.4초 상한) 후 타이틀 준비 완료 시 420ms 페이드 아웃(`main.js` `hideAppSplash`). `capacitor.config.ts` `launchShowDuration 800→500` · `launchFadeOutDuration 280` · `launchAutoHide true`. 기존 v2.5 UX·아이콘, v2.4 이동 잔상 수정, BGM 즉시 정지, 오디오 5곡 모두 무변경/유지 — 상세 `qa/v26_report.md`
 > **v2.5 변경**: **UX 2건 + 앱 아이콘 리디자인** — ① 스테이지 클리어 후 월드맵으로 돌아오면 방금 깬 스테이지가 아니라 **다음 해금 스테이지로 커서·포커스·선택이 자동 이동**(`worldmap.js focusNextStageAfterClear`·`battle_ui.js afterVictory`; 1-1→1-2, 1-2→1-3, 1-3 클리어→엔딩→월드맵 1-3, 모두 클리어면 마지막 노드). 첫 진입 기본 선택도 "개방 & 미클리어 첫 스테이지"로 바로잡음. ② 대화 **AUTO** — 타이핑이 끝난 뒤 글자 수와 무관하게 **짧은 호흡(보통 0.42초 · 느림 0.52초 · 빠름 0.34초, 대화 오토 속도 설정 연동)** 만 두고 다음 대사로 넘어감(기존 1.2초+글자당 40ms, 최대 2.4초 → 실측 중앙값 2,436ms → 456ms). ③ **앱 아이콘 꽉 찬 리디자인** — 바깥 여백 10.2% → 0%, 프레임이 캔버스 가장자리까지 차도록 다시 그리고 `resources/icon.png`(1024) · `icon-48/192/512` · `apple-touch-icon` · `maskable-512`(안전영역 86%) · Android mipmap 15종 일괄 적용 — 상세 `qa/v25_report.md`
 > **v2.4 변경**: **이동 잔상 핫픽스** — WebGL(three.js) 전투에서 유닛을 이동시키면 스프라이트가 출발 타일로 되돌아가 제자리에 멈추고 도착 타일에는 선택 커서·링만 남던 문제를 수정. `BattleScene.animateMove`가 스텝마다 유닛 좌표(`unit.x/y`)를 확정하고 스프라이트를 그 타일에 고정하며, 연출 종료 후 `refreshUnit`으로 한 번 더 맞춘다. Canvas2D 폴백(`FallbackScene2D.animateMove`)도 같은 규약(스텝 확정 + `onStep` 콜백 + `finally` 정리)으로 통일. `Battle.doMove`는 연출이 끊겨도 도착 좌표를 확정한다. 기능·텍스트·오디오 변경 없음 — 상세 `qa/v24_ghost_bug_report.md`.
@@ -34,7 +35,7 @@
   - **v2.1**: 본문 기본 글씨 1.5배(36px, 설정에서 작게/보통/크게) · 최대 4줄 수용 레이아웃 · 타자기 속도 느림 75ms / 보통 35ms / 빠름 12ms / 즉시 0ms · 지문(나레이션)은 이름표·배지를 숨기고 본문만 출력 · 비한국어 UI에서는 상단에 한국어 본문 안내 표시.
 - **동료 합류**: 리에나(기본) · 니아(`1-1` 후) · 아엘(`1-2` 후, **창공 기사 — 비행 샘플 아군**) · 세라(`1-3` 4턴 중 이벤트로 합류).
 - **월드맵**: `제1장 ~ 제4장` 노드(제1장만 개방, `진행 중` 한글 배지, 미개방 장은 `준비 중` 미리보기), 상단 재화는 **골드만**(보석/`+` 없음), 스테이지 목록 `프롤로그 · 1-1 · 1-2 · 1-3`, `출격`. v2.1에서 안개·구름 드리프트, 활성 장 링 글로우 펄스, 경로 점선 애니메이션 추가.
-- **동료/편성 · 전직**: 아군 최대 5인(출격 4인 편성), 스탯(HP/MP/공격/방어/민첩/이동 + 이동 형태 + 이동력 성장표), 장비 4슬롯(무기·방어구·장신구·문장) 장착/해제, 전직 트리(견습 → 1차 2직업 + 잠금 2차 미리보기), 전직 확인 모달(정식: Lv 10 + 전직의 서 / **플레이테스트 미리체험: Lv 3 이상 무료** — 전직 시 **이동력 +1** + 특전 스킬).
+- **동료/편성 · 전직**: 아군 최대 5인(출격 4인 편성), 스탯(HP/MP/공격/방어/민첩/이동 + 이동 형태 + 이동력 성장표), 장비 4슬롯(무기·방어구·장신구·문장) 장착/해제, 전직 트리(견습 → 1차 2직업 + 잠금 2차 미리보기), 전직 확인 모달(정식: Lv 10 + 전직의 서 / **전직 미리체험: Lv 3 이상 무료** — 전직 시 **이동력 +1** + 특전 스킬).
 - **전투 (쿼터뷰 아이소메트릭 · Three.js WebGL2 + Canvas2D 폴백)**:
   - 고저차 타일(초원·흙길·밀밭·숲·계단·석조 단상·시냇물·다리·민가·바위·불길) + 측면 클리프, 소품·유닛 빌보드 + 그림자, 물 반짝임·불꽃 파티클·방향광/림라이트.
   - **v2.1 맵 디테일**: Canvas2D 폴백은 정적 지형을 오프스크린 프리렌더(2240×1480)로 그려 — 잔디/흙/밀/숲/석재 타일 미세 질감(풀잎·조약돌·바퀴자국·밀 이삭·석재 줄눈·균열·이끼), 절벽 층리·잔디 이끼 띠·계단 단면 강조, 흐르는 물결(2겹)·불꽃 혀/불티·등불 글로우·흔들리는 깃발, 폴백 테마별 대기 파티클(초원 꽃잎/빛먼지 · 숲 반딧불/낙엽 · 불 에메버/연기), 보드 밖 초원·들꽃·외곽 나무, 하늘 그라데이션·구름·원경 산·지평선 숲. WebGL도 지형별 색 변주·고저차 모서리 라인·바닥 데칼(풀포기·들꽃·조약돌·바위)·외곽 나무 34그루·테마별 부유 파티클로 보강.
@@ -99,7 +100,7 @@ vellanor-v2/
 ├─ dist/                               # 실행 빌드 (PWA) — index.html, css, js/game.js, assets, manifest, sw.js
 ├─ src/                                # 소스 (js, css, data/*.json, assets, vendor/three r160, index.html, sw.js, manifest)
 │  ├─ assets/audio/                    # v2.2 오케스트라 BGM 5곡 (title·journey·battle·boss·ending.mp3, 64kbps 스테레오 48kHz)
-│  ├─ assets/splash.webp               # v2.6 인앱 전체화면 스플래시(1280×1280, resources/splash.png 파생)
+│  ├─ assets/splash.webp               # v2.7 인앱 풀블리드 스플래시(1280×720, resources/splash.png 16:9 파생)
 │  ├─ data/  balance · terrain · skills · classes · items · enemies · chapters · stages · dialogues
 │  └─ js/    main · battle · ai · pathfind · unit · save · audio · i18n(+i18n_data 번역 사전) · render/(scene WebGL, fallback2d) · ui/(dialogue·worldmap·party·battle_ui·settings·modal) · native/bridge
 ├─ tools/   build.py (esbuild 번들 + standalone) · android-configure.py (--mock-test)
@@ -149,6 +150,18 @@ BGM 5곡(3.68MB)을 소스·dist·단독 HTML(base64)에 넣으면 전체 소스
 | `vellanor-v25-SHA256SUMS.txt` | 산출물 SHA-256 |
 | `qa/v25_report.md` | 3건 수정 내역 · AUTO 텀 실측 · 아이콘 비교 · 회귀 결과 · 용량 |
 | `qa/v25_icon_compare.png` | 기존 vs 신규 아이콘 + Adaptive 원형/둥근사각 미리보기 + 축소 미리보기 |
+
+### v2.7 배포 산출물 (풀블리드 스플래시 · 스킬별 고유 VFX/SFX · 테스트 문구 제거)
+
+| 파일 | 내용 |
+|---|---|
+| `vellanor-v27-patch.patch` | v2.6 → v2.7 변경 unified/binary diff (`vellanor-v2/` 트리 루트에서 `git apply --binary -p1 vellanor-v27-patch.patch`) |
+| `vellanor-v27-SHA256SUMS.txt` | 산출물 SHA-256 |
+| `resources/splash.png` | 2560×1440 16:9 풀블리드 스플래시 마스터 (하늘·구름·먼 산·성·초원이 네 끝까지) |
+| `resources/splash_icon.png` | Android 12+ `windowSplashScreenAnimatedIcon` 원본(1024, 완전 투명 — 원형 마크 없음) |
+| `qa/v27_splash_crops.png` | 마스터 + 안전영역 가이드 + 16:9 · 21:9 · 20:9 · 5:4 · 4:3 실제 크롭 검수 시트 |
+| `qa/v27_report.md` | 스킬 47종 VFX/SFX 매핑표 · 스플래시/문구 검증 · QA 결과 · 한계 |
+| `src/js/skillfx_data.js` · `src/js/skillfx.js` | 스킬별 고유 VFX/SFX 레시피(47종) + WebGL·Canvas2D 공통 러너 |
 
 ### v2.6 배포 산출물 (전용 스플래시 교체)
 

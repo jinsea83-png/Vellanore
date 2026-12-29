@@ -78,6 +78,8 @@ export class BattleScene {
     this.cursorSprite = null;
     this.fireTiles = [];
     this.shakeAmp = 0; this.shakeUntil = 0; this.shakeSeed = 0;
+    this.hitstopUntil = 0;      // v2.7: 스킬 명중 순간 짧은 히트스톱(프레임 정지)
+    this._runeTexCache = {};
     this.shadowTex = makeCanvasTex(128, 128, (g) => {
       const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
       gr.addColorStop(0, 'rgba(10,14,26,0.62)'); gr.addColorStop(0.55, 'rgba(10,14,26,0.36)'); gr.addColorStop(1, 'rgba(10,14,26,0)');
@@ -1033,6 +1035,414 @@ export class BattleScene {
     this.shakeAmp = amp; this.shakeUntil = performance.now() + ms;
   }
 
+  // ---------- v0.2.7: 스킬별 고유 VFX 프리미티브 (WebGL) ----------
+  //  모든 스킬 레시피(src/js/skillfx_data.js)가 아래 프리미티브를 조합해 스킬마다 다른 연출을 만든다.
+  hitStop(ms = 40) { this.hitstopUntil = Math.max(this.hitstopUntil || 0, performance.now() + ms); }
+  _fxQ() { return this.fxQuality === 0 ? 0.5 : this.fxQuality === 1 ? 0.82 : 1; }
+
+  _fxAngle(from, to) {
+    const a = this.worldToScreen(from.x + 0.5, this._tileTop(from.x, from.y) + 0.7, from.y + 0.5);
+    const b = this.worldToScreen(to.x + 0.5, this._tileTop(to.x, to.y) + 0.7, to.y + 0.5);
+    return Math.atan2(b.y - a.y, b.x - a.x);
+  }
+
+  // 지연(delay) 후 dur 동안 update(q, dt) 를 매 프레임 호출하는 이펙트 등록
+  _fxAdd(dur, delay, update, dispose) {
+    const fx = { life: -(delay || 0), dur: Math.max(16, dur), update: (dt) => { if (fx.life < 0) return; const q = clamp(fx.life / fx.dur, 0, 1); update(q, dt); }, dispose: dispose || (() => {}) };
+    this.effects.push(fx);
+    return fx;
+  }
+
+  fxRing(x, y, o = {}) {
+    const topY = this._tileTop(x, y);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this.ringTex, color: new THREE.Color(o.c1 || '#FFE08A'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
+    m.rotation.x = -Math.PI / 2; m.position.set(x + 0.5, topY + (o.z ?? 0.06), y + 0.5); m.renderOrder = 4;
+    this.scene.add(m);
+    const r0 = o.r0 ?? 0.35, r1 = o.r1 ?? 1.15, dur = o.dur || 380;
+    this._fxAdd(dur, o.delay || 0, (q) => {
+      const e = 1 - Math.pow(1 - q, 2.2);
+      const s = (r0 + (r1 - r0) * e) * 1.5;
+      m.scale.set(s, s, 1);
+      m.material.opacity = 0.95 * (1 - q) * (q < 0.1 ? q / 0.1 : 1);
+    }, () => { this.scene.remove(m); m.geometry.dispose(); m.material.dispose(); });
+  }
+
+  fxFlash(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const z = o.z ?? 0.55;
+    const outer = this._makeGlowSprite(o.c1 || '#FFE08A', 0.1); const inner = this._makeGlowSprite(o.c2 || '#FFFFFF', 0.1);
+    outer.material.opacity = 0; inner.material.opacity = 0; outer.renderOrder = 26; inner.renderOrder = 27;
+    outer.position.set(x + 0.5, topY + z, y + 0.5); inner.position.copy(outer.position);
+    this.scene.add(outer); this.scene.add(inner);
+    const size = o.size ?? 2.0;
+    this._fxAdd(o.dur || 260, o.delay || 0, (q) => {
+      const e = 1 - Math.pow(1 - q, 2.5);
+      const s = size * (0.45 + 0.95 * e);
+      outer.scale.set(s, s, 1); inner.scale.set(s * 0.5, s * 0.5, 1);
+      outer.material.opacity = 0.95 * (1 - q); inner.material.opacity = 0.9 * (1 - q) * (1 - q);
+    }, () => { this.scene.remove(outer); outer.material.dispose(); this.scene.remove(inner); inner.material.dispose(); });
+  }
+
+  fxBurst(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const z = o.z ?? 0.6; const delay = o.delay || 0;
+    const n = Math.max(2, Math.round((o.n ?? 14) * this._fxQ()));
+    const mode = o.mode || 'radial';
+    const speed = o.speed ?? 2.2, up = o.up ?? 0.9, spread = o.spread ?? 0.35, size = o.size ?? 0.3, grav = o.grav ?? -3.2;
+    for (let i = 0; i < n; i++) {
+      const col = i % 2 ? (o.c2 || o.c1 || '#FFE08A') : (o.c1 || '#FFE08A');
+      const sp = this._makeGlowSprite(col, size * (0.6 + Math.random() * 0.7));
+      sp.renderOrder = 22;
+      let vx, vy, vz, px, py, pz;
+      const ang = Math.random() * Math.PI * 2, elv = Math.random() * Math.PI * 0.55;
+      if (mode === 'fountain') {
+        px = x + 0.5 + (Math.random() - 0.5) * spread * 1.6; pz = y + 0.5 + (Math.random() - 0.5) * spread * 1.6; py = topY + z;
+        vx = Math.cos(ang) * speed * 0.35 * Math.random(); vz = Math.sin(ang) * speed * 0.35 * Math.random();
+        vy = up * (0.9 + Math.random() * 0.7) + speed * 0.3;
+      } else if (mode === 'spiral') {
+        px = x + 0.5 + Math.cos(ang) * 0.18; pz = y + 0.5 + Math.sin(ang) * 0.18; py = topY + z + Math.random() * 0.3;
+        const tan = ang + Math.PI / 2, rsp = speed * (0.7 + Math.random() * 0.5);
+        vx = Math.cos(ang) * speed * 0.4 + Math.cos(tan) * rsp * 0.8; vz = Math.sin(ang) * speed * 0.4 + Math.sin(tan) * rsp * 0.8;
+        vy = up * (0.8 + Math.random() * 0.6);
+      } else if (mode === 'implode') {
+        const r0 = 0.7 + Math.random() * 0.5, a2 = Math.random() * Math.PI * 2;
+        px = x + 0.5 + Math.cos(a2) * r0; pz = y + 0.5 + Math.sin(a2) * r0; py = topY + z + 0.2 + Math.random() * 0.4;
+        vx = -Math.cos(a2) * speed * (0.9 + Math.random() * 0.5); vz = -Math.sin(a2) * speed * (0.9 + Math.random() * 0.5);
+        vy = (topY + z - py) * 1.6;
+      } else {
+        px = x + 0.5 + (Math.random() - 0.5) * spread; pz = y + 0.5 + (Math.random() - 0.5) * spread; py = topY + z;
+        vx = Math.cos(ang) * Math.cos(elv) * speed * (0.4 + Math.random() * 0.8);
+        vz = Math.sin(ang) * Math.cos(elv) * speed * (0.4 + Math.random() * 0.8);
+        vy = Math.sin(elv) * speed * (0.5 + Math.random() * 0.6) + up * 0.55;
+      }
+      sp.position.set(px, py, pz);
+      this.scene.add(sp);
+      const dur = (o.dur || 480) * (0.75 + Math.random() * 0.5);
+      const fx = { life: -delay - (o.delay ? Math.random() * 40 : 0), dur, update: (dt) => {
+        if (fx.life < 0) return;
+        const t = fx.life / 1000;
+        sp.position.x += vx * dt; sp.position.z += vz * dt; sp.position.y += (vy + grav * t) * dt;
+        sp.material.opacity = 0.95 * (1 - clamp(fx.life / dur, 0, 1));
+      }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
+      this.effects.push(fx);
+    }
+  }
+
+  fxSlash(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const z = o.z ?? 0.75; const baseAngle = o.angle || 0;
+    const mk = (color) => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.slashTex, color: new THREE.Color(color), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, opacity: 0 }));
+      sp.material.rotation = baseAngle; sp.position.set(x + 0.5, topY + z, y + 0.5); sp.renderOrder = 30;
+      this.scene.add(sp); return sp;
+    };
+    const main = mk(o.c1 || '#DCEBFF'); const core = mk(o.c2 || '#FFFFFF');
+    const scale = o.scale ?? 1.4, dur = o.dur || 220;
+    this._fxAdd(dur, o.delay || 0, (q) => {
+      const e = 1 - Math.pow(1 - q, 3);
+      const s = scale * (0.55 + 1.15 * e);
+      main.scale.set(s, s, 1); core.scale.set(s * 0.66, s * 0.66, 1);
+      main.material.rotation = baseAngle - 0.35 * (1 - e); core.material.rotation = main.material.rotation + 0.12;
+      main.material.opacity = 0.95 * (1 - q); core.material.opacity = 0.85 * (1 - q);
+    }, () => { this.scene.remove(main); main.material.dispose(); this.scene.remove(core); core.material.dispose(); });
+  }
+
+  fxStreak(from, to, o = {}) {
+    const fTop = this._tileTop(from.x, from.y), tTop = this._tileTop(to.x, to.y);
+    const sx = from.x + 0.5, sz = from.y + 0.5, sy = fTop + 0.78;
+    const ex = to.x + 0.5, ez = to.y + 0.5, ey = tTop + 0.78;
+    const ang = this._fxAngle(from, to);
+    const len = Math.hypot(ex - sx, ez - sz) + (o.len ?? 0.45);
+    const main = this._makeGlowSprite(o.c1 || '#FFFFFF', 1); const core = this._makeGlowSprite(o.c2 || '#FFFFFF', 1);
+    main.material.rotation = -ang; core.material.rotation = -ang; main.renderOrder = 28; core.renderOrder = 29;
+    const mx = (sx + ex) / 2, mz = (sz + ez) / 2, my = (sy + ey) / 2;
+    main.position.set(mx, my, mz); core.position.set(mx, my, mz);
+    main.material.opacity = 0; core.material.opacity = 0;
+    this.scene.add(main); this.scene.add(core);
+    const width = o.width ?? 0.22, dur = o.dur || 200;
+    this._fxAdd(dur, o.delay || 0, (q) => {
+      const grow = 0.35 + 0.65 * Math.min(1, q * 2.2);
+      main.scale.set(len * grow, width * 1.9, 1); core.scale.set(len * grow * 0.86, width * 0.75, 1);
+      const op = q < 0.15 ? q / 0.15 : (1 - (q - 0.15) / 0.85);
+      main.material.opacity = 0.9 * op; core.material.opacity = 0.85 * op;
+    }, () => { this.scene.remove(main); main.material.dispose(); this.scene.remove(core); core.material.dispose(); });
+  }
+
+  fxProj(from, to, o = {}) {
+    const fTop = this._tileTop(from.x, from.y), tTop = this._tileTop(to.x, to.y);
+    const sx = from.x + 0.5, sz = from.y + 0.5, sy = fTop + 0.85;
+    const ex = to.x + 0.5, ez = to.y + 0.5, ey = tTop + 0.75;
+    const kind = o.kind || 'orb'; const size = o.size ?? 0.5; const dur = o.dur || 250, delay = o.delay || 0;
+    const arc = o.arc ?? 0.45; const trailOn = o.trail !== false;
+    const ang = this._fxAngle(from, to);
+    const lead = this._makeGlowSprite(o.c1 || '#FFE08A', 1); const core = this._makeGlowSprite(o.c2 || '#FFFFFF', 1);
+    lead.renderOrder = 34; core.renderOrder = 35; lead.material.opacity = 0; core.material.opacity = 0;
+    let wMul = 1, hMul = 1, spin = 0;
+    if (kind === 'arrow') { wMul = 2.3; hMul = 0.42; }
+    else if (kind === 'bolt') { wMul = 1.25; hMul = 0.85; }
+    else if (kind === 'drop') { wMul = 0.8; hMul = 1.25; }
+    else if (kind === 'star') { wMul = 1.2; hMul = 1.2; }
+    else if (kind === 'spear') { wMul = 3.0; hMul = 0.4; }
+    else if (kind === 'chunk') { wMul = 1.3; hMul = 1.3; }
+    else if (kind === 'leaf') { wMul = 1.1; hMul = 0.7; spin = 5; }
+    else if (kind === 'rune') { wMul = 1.1; hMul = 1.1; }
+    else if (kind === 'skull') { wMul = 1.15; hMul = 1.15; }
+    if (kind === 'arrow' || kind === 'spear') { lead.material.rotation = -ang; core.material.rotation = -ang; }
+    this.scene.add(lead); this.scene.add(core);
+    let trailT = 0, ti = 0;
+    const trailCol = o.c1 || '#FFE08A', trailCol2 = o.c2 || '#FFFFFF';
+    this._fxAdd(dur, delay, (q, dt) => {
+      const bx = sx + (ex - sx) * q, bz = sz + (ez - sz) * q;
+      const by = sy + (ey - sy) * q + Math.sin(q * Math.PI) * arc;
+      lead.position.set(bx, by, bz); core.position.set(bx, by, bz);
+      lead.scale.set(size * wMul, size * hMul, 1); core.scale.set(size * wMul * 0.55, size * hMul * 0.55, 1);
+      const fade = q > 0.9 ? (1 - q) / 0.1 : 1;
+      lead.material.opacity = 0.95 * fade; core.material.opacity = 0.9 * fade;
+      if (spin) { lead.material.rotation += spin * dt; core.material.rotation = lead.material.rotation; }
+      if (trailOn) {
+        trailT += dt * 1000;
+        const stepMs = (kind === 'arrow' || kind === 'spear') ? 26 : 18;
+        while (trailT > stepMs && q < 0.95) {
+          trailT -= stepMs; ti++;
+          const ts = this._makeGlowSprite(ti % 2 ? trailCol2 : trailCol, size * (kind === 'arrow' || kind === 'spear' ? 0.28 : 0.55));
+          ts.position.set(bx + (Math.random() - 0.5) * 0.06, by + (Math.random() - 0.5) * 0.06, bz + (Math.random() - 0.5) * 0.06);
+          ts.material.opacity = 0.8; ts.renderOrder = 33; this.scene.add(ts);
+          const base = ts.scale.x;
+          const tf = { life: 0, dur: 240 + Math.random() * 120, update: () => { const p = clamp(tf.life / tf.dur, 0, 1); ts.material.opacity = 0.8 * (1 - p); ts.scale.set(base * (1 - p * 0.5), base * (1 - p * 0.5), 1); }, dispose: () => { this.scene.remove(ts); ts.material.dispose(); } };
+          this.effects.push(tf);
+        }
+      }
+    }, () => { this.scene.remove(lead); lead.material.dispose(); this.scene.remove(core); core.material.dispose(); });
+  }
+
+  fxBeam(from, to, o = {}) {
+    const fTop = this._tileTop(from.x, from.y), tTop = this._tileTop(to.x, to.y);
+    const sx = from.x + 0.5, sz = from.y + 0.5, sy = fTop + 0.75;
+    const ex = to.x + 0.5, ez = to.y + 0.5, ey = tTop + 0.75;
+    const kind = o.kind || 'beam'; const dur = o.dur || 280, delay = o.delay || 0;
+    const c1 = o.c1 || '#FFE08A', c2 = o.c2 || '#FFFFFF'; const width = o.width ?? 0.3;
+    const len = Math.hypot(ex - sx, ez - sz) || 1;
+    const n = Math.max(6, Math.round(len * 6));
+    const list = [];
+    for (let i = 0; i <= n; i++) {
+      const sp = this._makeGlowSprite(i % 3 === 0 ? c2 : c1, 0.1);
+      sp.userData.t = i / n; sp.material.opacity = 0; sp.renderOrder = 25;
+      this.scene.add(sp); list.push(sp);
+    }
+    const px = -(ez - sz) / len, pz = (ex - sx) / len;
+    this._fxAdd(dur, delay, (q) => {
+      for (let i = 0; i < list.length; i++) {
+        const sp = list[i], t = sp.userData.t;
+        let ox = 0, oz = 0, oy = 0, size = width * 1.3, op;
+        if (kind === 'zigzag') {
+          const ph = (i + 1) % 2 ? 0.36 : -0.36;
+          ox = px * ph * (0.5 + 0.5 * Math.sin(i * 1.7 + q * 18)); oz = pz * ph * (0.5 + 0.5 * Math.cos(i * 2.1 + q * 14));
+          size = width * (i % 2 ? 1.05 : 1.5); op = (0.75 + 0.25 * Math.sin(q * 24 + i * 2.2)) * (q > 0.6 ? Math.max(0, (1 - q) / 0.4) : 1);
+        } else if (kind === 'wave') {
+          const wv = Math.sin(t * len * 5.5 - q * 7) * 0.22 * Math.sin(t * Math.PI);
+          ox = px * wv; oz = pz * wv; oy = Math.abs(Math.sin(t * len * 4 - q * 6)) * 0.14;
+          size = width * (1.0 + 0.4 * Math.sin(t * 9 + q * 6)); op = Math.sin(clamp(q * 1.15 - t * 0.35, 0, 1) * Math.PI) * 0.85;
+        } else {
+          const local = clamp(q * list.length * 1.4 - i, 0, 1);
+          size = width * 1.55; op = Math.sin(local * Math.PI) * 0.95;
+        }
+        sp.position.set(sx + (ex - sx) * t + ox, sy + (ey - sy) * t + oy, sz + (ez - sz) * t + oz);
+        sp.scale.set(size, size, 1);
+        sp.material.opacity = clamp(op, 0, 1);
+      }
+    }, () => { for (const sp of list) { this.scene.remove(sp); sp.material.dispose(); } });
+  }
+
+  fxPillar(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const width = o.width ?? 0.8, height = o.height ?? 2.4, dur = o.dur || 420;
+    const outer = this._makeGlowSprite(o.c1 || '#FFE08A', 1); const inner = this._makeGlowSprite(o.c2 || '#FFFFFF', 1);
+    outer.renderOrder = 21; inner.renderOrder = 22; outer.material.opacity = 0; inner.material.opacity = 0;
+    this.scene.add(outer); this.scene.add(inner);
+    this._fxAdd(dur, o.delay || 0, (q) => {
+      const rise = Math.min(1, q / 0.22);
+      const e = 1 - Math.pow(1 - rise, 3);
+      const fade = q > 0.55 ? Math.max(0, 1 - (q - 0.55) / 0.45) : 1;
+      const h = height * (0.35 + 0.65 * rise) * (0.9 + 0.1 * Math.sin(q * 30));
+      const w = width * (0.8 + 0.25 * Math.sin(q * 22 + x));
+      outer.scale.set(w * 1.8, h, 1); inner.scale.set(w * 0.9, h * 0.86, 1);
+      outer.position.set(x + 0.5, topY + 0.1 + h * 0.5, y + 0.5); inner.position.copy(outer.position);
+      outer.material.opacity = 0.85 * fade * e; inner.material.opacity = 0.9 * fade * e;
+    }, () => { this.scene.remove(outer); outer.material.dispose(); this.scene.remove(inner); inner.material.dispose(); });
+  }
+
+  _runeTexture(glyph) {
+    const key = glyph || 'circle';
+    if (this._runeTexCache[key]) return this._runeTexCache[key];
+    const tex = makeCanvasTex(256, 256, (g) => {
+      g.clearRect(0, 0, 256, 256); g.translate(128, 128);
+      g.strokeStyle = 'rgba(255,255,255,0.95)'; g.fillStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 5; g.lineCap = 'round';
+      g.beginPath(); g.arc(0, 0, 112, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 2.5; g.beginPath(); g.arc(0, 0, 96, 0, Math.PI * 2); g.stroke();
+      for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; g.beginPath(); g.moveTo(Math.cos(a) * 100, Math.sin(a) * 100); g.lineTo(Math.cos(a) * 110, Math.sin(a) * 110); g.stroke(); }
+      const poly = (n, r, rot = -Math.PI / 2) => { g.beginPath(); for (let i = 0; i < n; i++) { const a = rot + i * Math.PI * 2 / n; if (i === 0) g.moveTo(Math.cos(a) * r, Math.sin(a) * r); else g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.stroke(); };
+      g.lineWidth = 5;
+      if (key === 'hex') { poly(6, 82); poly(6, 82, Math.PI / 6); g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 34, 0, Math.PI * 2); g.stroke(); }
+      else if (key === 'star') { poly(5, 84); g.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 4 / 5; if (i === 0) g.moveTo(Math.cos(a) * 84, Math.sin(a) * 84); else g.lineTo(Math.cos(a) * 84, Math.sin(a) * 84); } g.stroke(); }
+      else if (key === 'tri') { poly(3, 86); poly(3, 86, Math.PI); g.beginPath(); g.arc(0, 0, 24, 0, Math.PI * 2); g.stroke(); }
+      else if (key === 'cross') { g.lineWidth = 8; g.beginPath(); g.moveTo(0, -86); g.lineTo(0, 86); g.moveTo(-86, 0); g.lineTo(86, 0); g.stroke(); g.beginPath(); g.arc(0, 0, 40, 0, Math.PI * 2); g.stroke(); }
+      else if (key === 'eye') { g.beginPath(); g.ellipse(0, 0, 78, 44, 0, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.arc(0, 0, 26, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.arc(0, 0, 10, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(-40, -44); g.lineTo(-14, -14); g.moveTo(40, -44); g.lineTo(14, -14); g.moveTo(-40, 44); g.lineTo(-14, 14); g.moveTo(40, 44); g.lineTo(14, 14); g.stroke(); }
+      else { g.lineWidth = 4; poly(4, 72); g.beginPath(); g.arc(0, 0, 40, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.arc(0, 0, 12, 0, Math.PI * 2); g.fill(); }
+    });
+    this._runeTexCache[key] = tex; return tex;
+  }
+
+  fxRune(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const r = o.r ?? 0.75, dur = o.dur || 600;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this._runeTexture(o.glyph), color: new THREE.Color(o.c1 || '#FFD45C'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0, side: THREE.DoubleSide }));
+    m.rotation.x = -Math.PI / 2; m.position.set(x + 0.5, topY + 0.08, y + 0.5); m.renderOrder = 3;
+    this.scene.add(m);
+    const spin = o.spin ?? 1;
+    this._fxAdd(dur, o.delay || 0, (q) => {
+      const inQ = Math.min(1, q / 0.14), outQ = q > 0.72 ? (1 - q) / 0.28 : 1;
+      const s = r * 2.1 * (1.25 - 0.25 * inQ);
+      m.scale.set(s, s, 1); m.rotation.z = spin * q * Math.PI * 2;
+      m.material.opacity = 0.95 * inQ * outQ;
+    }, () => { this.scene.remove(m); m.geometry.dispose(); m.material.dispose(); });
+  }
+
+  fxAura(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const n = Math.max(3, Math.round((o.n ?? 14) * this._fxQ()));
+    const r = o.r ?? 0.55, height = o.height ?? 1.4, dur = o.dur || 620, delay = o.delay || 0, mode = o.mode || 'rise';
+    for (let i = 0; i < n; i++) {
+      const col = i % 2 ? (o.c2 || o.c1 || '#FFE08A') : (o.c1 || '#FFE08A');
+      const sp = this._makeGlowSprite(col, 0.16 + Math.random() * 0.14);
+      sp.renderOrder = 23; sp.material.opacity = 0; this.scene.add(sp);
+      const a0 = Math.random() * Math.PI * 2, rr = r * (0.45 + Math.random() * 0.6);
+      const life = dur * (0.65 + Math.random() * 0.4), start = delay + (i / n) * dur * 0.55 + Math.random() * 40;
+      const swirl = (mode === 'swirl' ? 2.6 : 0.4) * (Math.random() < 0.5 ? 1 : -1);
+      const hgt = height * (0.55 + Math.random() * 0.5);
+      const fx = { life: -start, dur: life, update: () => {
+        if (fx.life < 0) return;
+        const p = clamp(fx.life / life, 0, 1);
+        if (mode === 'fall') sp.position.set(x + 0.5 + Math.cos(a0) * rr, topY + hgt * (1 - p) + 0.1, y + 0.5 + Math.sin(a0) * rr);
+        else { const a = a0 + swirl * p * 1.8; sp.position.set(x + 0.5 + Math.cos(a) * rr * (1 - p * 0.25), topY + 0.15 + hgt * p, y + 0.5 + Math.sin(a) * rr * (1 - p * 0.25)); }
+        sp.material.opacity = Math.sin(p * Math.PI) * 0.95;
+      }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
+      this.effects.push(fx);
+    }
+  }
+
+  fxRain(x, y, o = {}) {
+    const n = Math.max(2, Math.round((o.n ?? 10) * this._fxQ()));
+    const r = o.r ?? 0.9, dur = o.dur || 560, delay = o.delay || 0, kind = o.kind || 'arrow';
+    const c1 = o.c1 || '#E8F2FF', c2 = o.c2 || '#FFFFFF';
+    for (let i = 0; i < n; i++) {
+      const baseTop = this._tileTop(x, y);
+      const ox = x + 0.5 + (Math.random() - 0.5) * 2 * r + (Math.random() - 0.5) * 0.5;
+      const oz = y + 0.5 + (Math.random() - 0.5) * 2 * r + (Math.random() - 0.5) * 0.5;
+      const sp = this._makeGlowSprite(i % 2 ? c1 : c2, 0.2);
+      let w = 0.26, h = 0.26, tilt = 0;
+      if (kind === 'arrow') { w = 0.13; h = 0.62; tilt = -0.42; }
+      else if (kind === 'star') { w = 0.3; h = 0.3; }
+      else if (kind === 'snow') { w = 0.22; h = 0.22; }
+      else if (kind === 'petal') { w = 0.3; h = 0.18; tilt = Math.random() * 2; }
+      else if (kind === 'shard') { w = 0.12; h = 0.52; tilt = 0.2; }
+      else if (kind === 'leaf') { w = 0.32; h = 0.18; tilt = Math.random() * 2; }
+      else if (kind === 'plus') { w = 0.28; h = 0.28; }
+      else if (kind === 'bubble') { w = 0.24; h = 0.24; }
+      else if (kind === 'rune') { w = 0.26; h = 0.26; }
+      else if (kind === 'orb') { w = 0.32; h = 0.32; }
+      sp.material.rotation = tilt; sp.renderOrder = 24; sp.material.opacity = 0; this.scene.add(sp);
+      const startH = 2.4 + r + Math.random() * 0.5;
+      const soft = kind === 'petal' || kind === 'leaf' || kind === 'rune' || kind === 'plus';
+      const fallDur = soft ? 340 : 210;
+      const st0 = delay + (i / n) * Math.max(60, dur - fallDur) + Math.random() * 40;
+      const fx = { life: -st0, dur: fallDur + 90, update: () => {
+        if (fx.life < 0) return;
+        const t = fx.life, q = clamp(t / fallDur, 0, 1);
+        const fall = soft ? q : q * q;
+        sp.position.set(ox + (kind === 'arrow' ? -0.22 * (1 - q) : 0), baseTop + startH * (1 - fall) + 0.05, oz + (kind === 'arrow' ? 0.14 * (1 - q) : 0));
+        sp.scale.set(w * 1.7, h * 1.7, 1);
+        const pre = clamp(t / 60, 0, 1);
+        sp.material.opacity = t <= fallDur ? 0.95 * pre : Math.max(0, 1 - (t - fallDur) / 90) * 0.9;
+      }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
+      this.effects.push(fx);
+    }
+  }
+
+  fxDrain(from, to, o = {}) {
+    const fTop = this._tileTop(from.x, from.y), tTop = this._tileTop(to.x, to.y);
+    const sx = from.x + 0.5, sz = from.y + 0.5, sy = fTop + 0.7;
+    const ex = to.x + 0.5, ez = to.y + 0.5, ey = tTop + 0.8;
+    const n = Math.max(1, Math.round((o.n ?? 5) * this._fxQ()));
+    const dur = o.dur || 460, delay = o.delay || 0;
+    for (let i = 0; i < n; i++) {
+      const sp = this._makeGlowSprite(i % 2 ? (o.c2 || '#FFFFFF') : (o.c1 || '#FF4D7A'), 0.34);
+      sp.renderOrder = 33; sp.material.opacity = 0; this.scene.add(sp);
+      const st0 = delay + i * Math.round(dur * 0.35 / Math.max(1, n));
+      const arc = 0.45 + Math.random() * 0.5, side = (Math.random() - 0.5) * 0.7;
+      const fx = { life: -st0, dur, update: () => {
+        if (fx.life < 0) return;
+        const q = clamp(fx.life / dur, 0, 1), e = 1 - Math.pow(1 - q, 1.7);
+        sp.position.set(sx + (ex - sx) * e + side * Math.sin(q * Math.PI), sy + (ey - sy) * e + Math.sin(q * Math.PI) * arc, sz + (ez - sz) * e + side * 0.4 * Math.sin(q * Math.PI));
+        sp.material.opacity = q < 0.1 ? q / 0.1 : (q > 0.88 ? (1 - q) / 0.12 : 0.95);
+      }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
+      this.effects.push(fx);
+    }
+  }
+
+  fxWave(x, y, o = {}, dirFrom, dirTo) {
+    const topY = this._tileTop(x, y); const kind = o.kind || 'rings'; const dur = o.dur || 380, delay = o.delay || 0;
+    const r1 = o.r1 ?? 1.5; const c1 = o.c1 || '#FFE08A', c2 = o.c2 || '#FFFFFF';
+    if (kind === 'chevron') {
+      const ang = dirFrom && dirTo ? this._fxAngle(dirFrom, dirTo) : (o.dirAngle ?? 0);
+      for (let i = 0; i < 3; i++) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.slashTex, color: new THREE.Color(i === 1 ? c2 : c1), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, opacity: 0 }));
+        sp.material.rotation = -ang + 0.45;
+        sp.position.set(x + 0.5, topY + 0.7, y + 0.5); sp.renderOrder = 29; this.scene.add(sp);
+        const sc = r1 * (0.75 + i * 0.12);
+        this._fxAdd(dur * 0.8, delay + i * 70, (q) => {
+          const e = 1 - Math.pow(1 - q, 2.2);
+          const s = sc * (0.7 + 0.8 * e);
+          sp.position.set(x + 0.5 + Math.cos(ang) * 0.7 * (0.25 + 0.65 * e * r1), topY + 0.7, y + 0.5 + Math.sin(ang) * 0.7 * (0.25 + 0.65 * e * r1));
+          sp.scale.set(s, s, 1);
+          sp.material.opacity = 0.9 * (1 - q);
+        }, () => { this.scene.remove(sp); sp.material.dispose(); });
+      }
+      return;
+    }
+    const count = kind === 'pulse' ? 1 : kind === 'swirl' ? 3 : 2;
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this.ringTex, color: new THREE.Color(i % 2 ? c2 : c1), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
+      m.rotation.x = -Math.PI / 2; m.position.set(x + 0.5, topY + 0.07 + i * 0.015, y + 0.5); m.renderOrder = 4; this.scene.add(m);
+      const d0 = i * (kind === 'swirl' ? 60 : 90), rr = r1 * (1 - i * 0.14);
+      this._fxAdd(dur * (kind === 'pulse' ? 0.7 : 1), delay + d0, (q) => {
+        const e = 1 - Math.pow(1 - q, 2.4);
+        const s = 0.5 + (rr * 1.5 - 0.5) * e;
+        m.scale.set(s, s * (kind === 'swirl' ? (0.65 + 0.35 * Math.sin(q * 6 + i)) : 1), 1);
+        m.rotation.z = (kind === 'swirl' ? 2.4 : 0.5) * q * Math.PI * (i % 2 ? -1 : 1);
+        m.material.opacity = 0.9 * (1 - q);
+      }, () => { this.scene.remove(m); m.geometry.dispose(); m.material.dispose(); });
+    }
+  }
+
+  fxBolt(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const dur = o.dur || 260, delay = o.delay || 0; const w = o.width ?? 0.3;
+    const c1 = o.c1 || '#B7F0C8', c2 = o.c2 || '#FFFFFF';
+    const segs = 7; const pts = [];
+    for (let i = 0; i <= segs; i++) {
+      const t = i / segs; const j = (i === 0 || i === segs) ? 0 : 1;
+      pts.push({ x: x + 0.5 + (Math.random() - 0.5) * 0.75 * j, y: topY + 0.15 + 3.3 * (1 - t), z: y + 0.5 + (Math.random() - 0.5) * 0.75 * j });
+    }
+    const sprites = [];
+    for (let i = 0; i <= segs * 2; i++) {
+      const fi = (i / (segs * 2)) * segs; const i0 = Math.min(segs - 1, Math.floor(fi)), f = fi - i0;
+      const a = pts[i0], b = pts[i0 + 1];
+      const sp = this._makeGlowSprite(i % 2 ? c1 : c2, w * (i % 3 === 0 ? 1.5 : 0.9));
+      sp.position.set(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f);
+      sp.renderOrder = 32; sp.material.opacity = 0; this.scene.add(sp); sprites.push(sp);
+    }
+    const core = this._makeGlowSprite(c2, w * 2.4); core.position.set(x + 0.5, topY + 0.4, y + 0.5); core.renderOrder = 31; core.material.opacity = 0; this.scene.add(core);
+    this._fxAdd(dur, delay, (q) => {
+      const fl = (q < 0.25) ? 1 : (0.55 + 0.45 * Math.sin(q * 60 + x + y)) * (1 - q);
+      for (let i = 0; i < sprites.length; i++) sprites[i].material.opacity = clamp(fl * (0.7 + 0.3 * Math.sin(q * 40 + i * 2.4)), 0, 1);
+      core.material.opacity = clamp(fl * 0.9, 0, 1);
+      const s = w * 2.4 * (0.7 + 0.6 * Math.min(1, q * 3)); core.scale.set(s, s, 1);
+    }, () => { for (const sp of sprites) { this.scene.remove(sp); sp.material.dispose(); } this.scene.remove(core); core.material.dispose(); });
+  }
+
   _initMotes() {
     this.motes = [];
     const theme = this._stageTheme(this.stage || { ground: [], mapW: 1, mapH: 1 });
@@ -1069,6 +1479,9 @@ export class BattleScene {
   _loop() {
     if (!this.running) return;
     requestAnimationFrame(this._loop);
+    // v2.7: 히트스톱(스킬 명중 순간 수십 ms 프레임 정지) — 정지 중에는 업데이트 없이 현재 프레임만 유지
+    const nowMs = performance.now();
+    if (this.hitstopUntil && nowMs < this.hitstopUntil) { this.renderer.render(this.scene, this.camera); return; }
     const dt = Math.min(0.05, this.clock.getDelta());
     this.time += dt;
     this.update(dt);

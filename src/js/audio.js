@@ -3,6 +3,7 @@
 // · SFX(타격·스킬·UI 효과음): Web Audio API 프로시저럴 합성 그대로 유지 (파일 0개)
 // · 'event'(패배) 트랙과 MP3 로드/재생 실패 시 폴백은 v2.1 프로시저럴 신스 유지
 import { assetUrl } from './util.js';
+import { SKILL_FX } from './skillfx_data.js';
 
 // ---------- 파일 BGM 트랙 (v2.2 오케스트라 5곡, src/assets/audio/*.mp3) ----------
 const FILE_TRACKS = {
@@ -592,6 +593,79 @@ export class AudioEngine {
         default: S(t => this._sfxTone('sine', 600, 0.05, 0.05, t)); break;
       }
     } catch (e) { /* ignore */ }
+  }
+
+  // ---------- v0.2.7: 스킬별 고유 SFX (레이어드 합성 · SKILL_FX[id].sfx) ----------
+  //  각 스킬은 cast(시전) / hit(명중) 레이어 배열을 따로 가지며, 스킬마다 파형·주파수·노이즈 대역·타이밍이 모두 다르다.
+  sfxSkill(id) {
+    const r = SKILL_FX[id];
+    if (!r || !r.sfx || !r.sfx.cast) return;
+    this._playLayers(r.sfx.cast, 'sk:' + id);
+  }
+
+  sfxSkillHit(id, crit) {
+    const r = SKILL_FX[id];
+    if (!r || !r.sfx || !r.sfx.hit) return;
+    this._playLayers(r.sfx.hit, 'skh:' + id, crit);
+  }
+
+  _playLayers(layers, key, crit) {
+    if (!this.ctx || this.suspended || this.ctx.state !== 'running') return;
+    const now = this.ctx.currentTime + 0.008;
+    if (key && this.lastPlay[key] && now - this.lastPlay[key] < 0.03) return;
+    if (key) this.lastPlay[key] = now;
+    try { for (const L of layers) this._skillLayer(L, now, crit); } catch (e) { /* ignore */ }
+  }
+
+  _skillLayer(L, now, crit) {
+    const k = L[0]; const gm = crit ? 1.15 : 1;
+    if (k === 'tone') {
+      const [, w, f, f2, d, g, t, a] = L;
+      const o = this.ctx.createOscillator(), gn = this.ctx.createGain();
+      o.type = w; const when = now + (t || 0);
+      if (f2) { o.frequency.setValueAtTime(Math.max(20, f), when); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), when + d); }
+      else o.frequency.setValueAtTime(f, when);
+      gn.gain.setValueAtTime(0.0001, when);
+      gn.gain.linearRampToValueAtTime(g * gm, when + (a || 0.008));
+      gn.gain.exponentialRampToValueAtTime(0.0008, when + d + 0.06);
+      o.connect(gn); gn.connect(this.sfxBus);
+      o.start(when); o.stop(when + d + 0.1);
+    } else if (k === 'noise') {
+      const [, type, f, f2, q, d, g, t] = L;
+      const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
+      const flt = this.ctx.createBiquadFilter(); flt.type = type || 'bandpass'; flt.Q.value = q || 1;
+      const when = now + (t || 0);
+      if (f2) { flt.frequency.setValueAtTime(Math.max(30, f), when); flt.frequency.exponentialRampToValueAtTime(Math.max(30, f2), when + d); }
+      else flt.frequency.setValueAtTime(Math.max(30, f), when);
+      const gn = this.ctx.createGain();
+      gn.gain.setValueAtTime(0.0001, when);
+      gn.gain.linearRampToValueAtTime(g * gm, when + 0.005);
+      gn.gain.exponentialRampToValueAtTime(0.0008, when + d + 0.04);
+      src.connect(flt); flt.connect(gn); gn.connect(this.sfxBus);
+      src.start(when, Math.random() * 0.5); src.stop(when + d + 0.08);
+    } else if (k === 'arp') {
+      const [, w, notes, step, d, g, t] = L;
+      for (let i = 0; i < notes.length; i++) this._skillLayer(['tone', w, notes[i], 0, d, g, (t || 0) + i * step, 0.006], now, crit);
+    } else if (k === 'bell') {
+      const [, f, d, g, t] = L;
+      this._skillLayer(['tone', 'sine', f, 0, d, g, t, 0.004], now, crit);
+      this._skillLayer(['tone', 'sine', f * 2.76, 0, d * 0.55, g * 0.32, t, 0.004], now, crit);
+      this._skillLayer(['tone', 'sine', f * 5.4, 0, d * 0.3, g * 0.14, t, 0.003], now, crit);
+    } else if (k === 'pluck') {
+      const [, f, d, g, t] = L;
+      this._skillLayer(['tone', 'triangle', f * 1.06, f, d, g, t, 0.003], now, crit);
+      this._skillLayer(['tone', 'sine', f * 2, f * 1.4, d * 0.7, g * 0.4, t, 0.003], now, crit);
+    } else if (k === 'thump') {
+      const [, f0, f1, d, g, t] = L;
+      this._skillLayer(['tone', 'sine', f0, f1, d, g, t, 0.002], now, crit);
+      this._skillLayer(['noise', 'lowpass', f0 * 2.4, f1 * 2, 0.8, d * 0.7, g * 0.45, t], now, crit);
+    } else if (k === 'shimmer') {
+      const [, notes, d, g, t, jitter] = L;
+      for (let i = 0; i < notes.length; i++) {
+        const j = jitter ? (1 + jitter * ((i % 3) - 1)) : 1;
+        this._skillLayer(['tone', 'sine', notes[i] * j, 0, d * 0.32, g, (t || 0) + i * (d / notes.length), 0.01], now, crit);
+      }
+    }
   }
 
   _sfxTone(wave, freq, dur, gain, when, dir) {

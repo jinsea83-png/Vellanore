@@ -67,7 +67,7 @@ public class MainActivity extends BridgeActivity {
 | `ANDROID_KEY_ALIAS` | 키 별칭 |
 | `ANDROID_KEY_PASSWORD` | 키 비밀번호 |
 
-- 위 Secrets가 없으면 워크플로우는 **debug APK만** 생성한다(직접 설치·플레이테스트용).
+- 위 Secrets가 없으면 워크플로우는 **debug APK만** 생성한다(직접 설치·시험 실행용).
 - 태그(`v0.2.0` 등) 푸시 시 생성된 APK가 GitHub Release에 자동 첨부된다.
 
 ## 6. 아이콘·스플래시

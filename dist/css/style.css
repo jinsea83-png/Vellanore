@@ -1,4 +1,4 @@
-/* 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 UI
+/* 《벨라노어 연대기 (VELLANOR)》 — v0.2.7 UI
    논리 좌표 1280×720 · 양피지/골드/네이비 클래식 SRPG 테마 */
 :root {
   --parch-1: #FBF2DE; --parch-2: #F3E2BF; --parch-3: #E2C894;
@@ -574,11 +574,12 @@ body.phone #loading-tip { font-size: 22px; }
 
 
 /* ---------- v2.6 전용 전체화면 스플래시 ---------- */
-#app-splash { position: absolute; inset: 0; z-index: 9000; background: #15233F; overflow: hidden; pointer-events: none; opacity: 1; transition: opacity 420ms ease; }
+/* v2.7: 풀블리드(Edge-to-Edge) 스플래시 — #stage(16:9) 밖에서 뷰포트 네 끝까지 덮는다. 레터박스·남색 여백 0 */
+#app-splash { position: fixed; inset: 0; z-index: 9000; background: #8AA5BE; overflow: hidden; pointer-events: none; opacity: 1; transition: opacity 420ms ease; }
 #app-splash img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; -webkit-user-drag: none; user-select: none; }
 #app-splash.enter { opacity: 0; }
 #app-splash.hiding { opacity: 0; }
 #app-splash.gone { display: none; }
-/* 스플래시 동안에는 16:9 스테이지 밖(폴드 5:4·4:3 등 레터박스)도 같은 딥네이비로 채워 전체화면으로 보이게 */
-body.splash-on #app { background: #15233F; }
+/* 세로 폰 강제 가로(90° 회전)에서도 스플래시가 화면 전체를 꽉 채우도록 같이 회전 */
+body.force-landscape #app-splash { inset: auto; left: 50%; top: 50%; width: 100vh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
 body.splash-on #screen-loading .bg-bleed { visibility: hidden; }

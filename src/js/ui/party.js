@@ -150,7 +150,7 @@ function renderRight(app) {
   }
   tree.appendChild(branches);
   const eligible = m.level >= 3;
-  tree.appendChild(h('div', { class: 'ct-hint', html: m.advancedId ? t('{cls}으로/로 전직 완료 · 이동력 +1 적용', { cls: t(className(m)) }) : (eligible ? t('전직 가능! (플레이테스트 Lv 3 미리체험)') : `${escapeHtml(t('전직 조건: Lv 3 이상 (현재 Lv {lv})', { lv: m.level }))}<br>${escapeHtml(t('하단 잠금 노드는 3단계에서 개방'))}`) }));
+  tree.appendChild(h('div', { class: 'ct-hint', html: m.advancedId ? t('{cls}으로/로 전직 완료 · 이동력 +1 적용', { cls: t(className(m)) }) : (eligible ? t('전직 가능! (Lv 3 전직 미리체험)') : `${escapeHtml(t('전직 조건: Lv 3 이상 (현재 Lv {lv})', { lv: m.level }))}<br>${escapeHtml(t('하단 잠금 노드는 3단계에서 개방'))}`) }));
   treePanel.appendChild(tree);
 
   // 장비 슬롯
@@ -246,7 +246,7 @@ export function openClassModal(app) {
         h('div', { class: 'cm-name', text: t(a.name) }),
         h('div', { class: 'cm-desc', text: t(a.desc) }),
         h('div', { class: 'cm-skill', text: t('특전 스킬: {name} (MP {mp})', { name: sk ? t(sk.name) : '—', mp: sk ? sk.mp : 0 }) }),
-        h('div', { class: 'cm-status', text: isCur ? t('현재 전직 완료') : (canPreview ? (canFormal ? t('전직 가능 — 전직의 서 1개 사용') : t('전직 가능 — 플레이테스트 미리체험 (무료)')) : t('조건 미달 — Lv 3 이상 필요 (현재 Lv {lv})', { lv: member.level })) })
+        h('div', { class: 'cm-status', text: isCur ? t('현재 전직 완료') : (canPreview ? (canFormal ? t('전직 가능 — 전직의 서 1개 사용') : t('전직 가능 — 전직 미리체험 (무료)')) : t('조건 미달 — Lv 3 이상 필요 (현재 Lv {lv})', { lv: member.level })) })
       ]);
       if (!isCur && canPreview) card.addEventListener('click', () => { pick = advId; app.audio.sfx('select'); renderChoices(); });
       cards.appendChild(card);
@@ -277,7 +277,7 @@ export function openClassModal(app) {
     h('div', { class: 'panel-header' }, [h('span', { text: t('전직 확인 — {name} ({cls} · Lv {lv})', { name: mName, cls: t(className(member)), lv: member.level }) }),
       h('button', { class: 'icon-btn modal-close', 'data-ui': 'class-close', 'data-interactive': '1', text: '✕', onclick: () => closeModal() })]),
     h('div', { class: 'modal-body' }, [
-      h('div', { class: 'cm-info', html: `${escapeHtml(t('전직 조건: 해당 직업 Lv 10 이상 + 전직의 서 1개', {}))} (${escapeHtml(t('보유 {n}개', { n: scrolls }))}) — ${escapeHtml(t('또는 플레이테스트 미리체험(Lv 3 이상, 무료)'))}<br>${escapeHtml(t('전직 시 이동력 +1과 상위 직업 특전 스킬을 얻습니다.'))}` }),
+      h('div', { class: 'cm-info', html: `${escapeHtml(t('전직 조건: 해당 직업 Lv 10 이상 + 전직의 서 1개', {}))} (${escapeHtml(t('보유 {n}개', { n: scrolls }))}) — ${escapeHtml(t('또는 전직 미리체험(Lv 3 이상, 무료)'))}<br>${escapeHtml(t('전직 시 이동력 +1과 상위 직업 특전 스킬을 얻습니다.'))}` }),
       cards,
       h('div', { class: 'modal-actions' }, [confirmBtn, h('button', { class: 'btn btn-navy', style: { width: '180px' }, text: t('닫기'), onclick: () => closeModal() })])
     ])

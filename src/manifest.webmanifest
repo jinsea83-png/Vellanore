@@ -1,7 +1,7 @@
 {
   "name": "벨라노어 연대기 (VELLANOR)",
   "short_name": "벨라노어",
-  "description": "해가 가장 오래 머무는 언덕의 왕도 판타지 SRPG — 2단계 플레이 테스트 (프롤로그 + 제1장 1-1~1-3)",
+  "description": "해가 가장 오래 머무는 언덕의 왕도 판타지 SRPG — 프롤로그 + 제1장 1-1~1-3",
   "id": "vellanor-chronicle",
   "start_url": "./index.html",
   "scope": "./",

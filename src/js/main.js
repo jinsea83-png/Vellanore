@@ -1,4 +1,4 @@
-// 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 진입점
+// 《벨라노어 연대기 (VELLANOR)》 — 진입점
 import DATA from './data_bundle.js';
 import { $, $$, h, assetUrl, clamp, sleep, formatPlayTime, formatDate, ELEMENTS, escapeHtml, clientToLogical } from './util.js';
 import { initStorage, loadSettings, saveSettings, listSlots, loadSlot, writeSlot, deleteSlot, newSave, getItem, setItem, TEXT_SIZE_MULT } from './save.js';
@@ -11,6 +11,7 @@ import { renderWorldmap, bindWorldmap } from './ui/worldmap.js';
 import { renderParty, bindParty } from './ui/party.js';
 import { BattleUI, applyJoin } from './ui/battle_ui.js';
 import { initNative, exitApp, setScreenAwake } from './native/bridge.js';
+import { SKILL_FX, playSkillFx, playSkillHitFx, SKILL_FX_IDS } from './skillfx.js';
 
 const app = {
   data: DATA,
@@ -34,6 +35,10 @@ app.showScreen = function (name) {
 };
 app.toast = (msg, kind) => toast(msg, kind);
 app.audio = audio;
+// v0.2.7: 스킬별 고유 VFX/SFX 레시피와 러너 공개(QA·디버그용)
+app.SKILL_FX = SKILL_FX; app.SKILL_FX_IDS = SKILL_FX_IDS;
+app.playSkillFx = (skillId, caster, target, info, scene, opts) => playSkillFx(scene || app.currentScene, skillId, caster, target, info, opts);
+app.playSkillHitFx = (skillId, def, res, scene) => playSkillHitFx(scene || app.currentScene, skillId, def, res);
 app.playDialogue = (sceneId) => playDialogue(app, sceneId); // QA·디버그용 공개
 app.clientToLogical = clientToLogical;
 

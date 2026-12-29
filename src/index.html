@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#1E3058" />
-<title>벨라노어 연대기 (VELLANOR) — 2단계 플레이 테스트</title>
+<title>벨라노어 연대기 (VELLANOR)</title>
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./assets/icons/icon-48.png" />
 <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
@@ -14,9 +14,6 @@
 <div id="app">
   <div id="viewport">
     <div id="stage" data-scale="1">
-
-      <!-- ================= v2.6 전용 전체화면 스플래시 (부팅 동안 표시 후 페이드 아웃) ================= -->
-      <div id="app-splash" data-ui="app-splash" aria-hidden="true"><img id="app-splash-img" alt="" draggable="false" /></div>
 
       <!-- ================= 로딩 ================= -->
       <section id="screen-loading" class="screen active" data-screen="loading">
@@ -40,7 +37,7 @@
         <button id="btn-title-new" class="btn btn-title btn-title-1" data-ui="title-new" data-anchor="BC" data-interactive data-i18n="새로 시작">새로 시작</button>
         <button id="btn-title-continue" class="btn btn-title btn-title-2" data-ui="title-continue" data-anchor="BC" data-interactive data-i18n="이어하기">이어하기</button>
         <button id="btn-title-settings" class="btn btn-title btn-title-3" data-ui="title-settings" data-anchor="BC" data-interactive data-i18n="설정">설정</button>
-        <div id="title-version" data-ui="title-version" data-anchor="BR" data-i18n="v0.2.6 · 2단계 플레이 테스트">v0.2.6 · 2단계 플레이 테스트</div>
+        <div id="title-version" data-ui="title-version" data-anchor="BR" data-i18n="v0.2.7">v0.2.7</div>
         <div id="title-copy" data-ui="title-copy" data-anchor="BL">© 2026 VELLANOR Project</div>
       </section>
 
@@ -189,6 +186,8 @@
     </div>
   </div>
 </div>
+<!-- ================= v2.7: 풀블리드(Edge-to-Edge) 스플래시 — #stage(16:9) 밖에서 뷰포트 전체를 덮는다 ================= -->
+<div id="app-splash" data-ui="app-splash" aria-hidden="true"><img id="app-splash-img" alt="" draggable="false" /></div>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) { window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
 <script type="module" src="./js/main.js"></script>
 </body>

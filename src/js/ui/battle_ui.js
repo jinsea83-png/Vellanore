@@ -10,6 +10,7 @@ import { computeStats, characterOf, expNeed } from '../unit.js';
 import { t, applyI18n } from '../i18n.js';
 import { TEXT_SIZE_MULT } from '../save.js';
 import { focusNextStageAfterClear } from './worldmap.js';
+import { playSkillFx, playSkillHitFx, triggerSkillHitstop, hasSkillFx } from '../skillfx.js';
 
 const SIDE_COLOR = { side: '#FFD45C', rear: '#FF9A4A', frontal: null };
 
@@ -232,7 +233,11 @@ export class BattleUI {
         const col = (ELEMENTS[el] || ELEMENTS.none).color;
         const anim = sk.anim || 'slash';
         this.scene.setCursor(null);
+        const hasFx = hasSkillFx(sk.id);
+        // v0.2.7: 각 스킬 이름·컨셉에 맞는 고유 SFX(cast) — 스킬마다 레이어드 합성 레시피가 다르다
+        if (hasFx) this.audioSfx('sk:' + sk.id);
         if (info && info.kind === 'buff') {
+          if (hasFx) { await playSkillFx(this.scene, sk.id, unit, target, info); this.floatText(target, t(sk.name), '#FFE08A', 20); return; }
           this.audioSfx('magic_light');
           this.scene.ringBurst(target.x, target.y, col, 1.1);
           this.floatText(target, t(sk.name), '#FFE08A', 20);
@@ -240,11 +245,14 @@ export class BattleUI {
           return;
         }
         if (info && info.kind === 'heal') {
+          if (hasFx) { await playSkillFx(this.scene, sk.id, unit, target, info); return; }
           this.audioSfx('heal');
           for (const hh of info.hits) await this.scene.healBurst(hh.target.x, hh.target.y, el === 'water' ? '#7FD3FF' : '#FFE08A');
           return;
         }
-        // 공격 연출
+        // 공격 연출 — v0.2.7: 스킬별 고유 VFX 레시피(SKILL_FX[sk.id])를 WebGL·Canvas2D 공통 러너로 재생
+        if (hasFx) { await playSkillFx(this.scene, sk.id, unit, target, info); return; }
+        // ↓ 레시피가 없는 경우(안전 폴백) — 기존 속성 공용 연출
         if (anim === 'arrow') {
           this.audioSfx('arrow');
           await this.scene.animateLunge(unit, target);
@@ -290,9 +298,12 @@ export class BattleUI {
           await sleep(80);
           return;
         }
-        this.audioSfx(res.crit ? 'crit' : (sk.anim === 'arrow' ? 'hit' : 'hit'));
+        const hasFx = hasSkillFx(sk.id);
+        // v0.2.7: 스킬별 고유 명중음 + 고유 임팩트 + 짧은 히트스톱
+        if (hasFx) { this.app.audio.sfxSkillHit(sk.id, !!res.crit); playSkillHitFx(this.scene, sk.id, def, res); triggerSkillHitstop(this.scene, sk.id); if (res.crit) this.audioSfx('crit'); }
+        else this.audioSfx(res.crit ? 'crit' : 'hit');
         const topY = this.scene._tileTop(def.x, def.y);
-        this.scene.spawnParticles(def.x + 0.5, topY + 0.8, def.y + 0.5, res.element && res.element !== 'none' ? ELEMENTS[res.element].color : '#FFD45C', res.crit ? 16 : 10, 0.6, res.crit ? 2.2 : 1.6, 0.26);
+        if (!hasFx) this.scene.spawnParticles(def.x + 0.5, topY + 0.8, def.y + 0.5, res.element && res.element !== 'none' ? ELEMENTS[res.element].color : '#FFD45C', res.crit ? 16 : 10, 0.6, res.crit ? 2.2 : 1.6, 0.26);
         if (res.crit) this.scene.shake(0.09, 220);
         const isAllyTarget = def.team === 'ally';
         this.floatText(def, String(res.dmg), isAllyTarget ? '#8FD0FF' : (res.crit ? '#FFD45C' : '#FF8A6A'), res.crit ? 34 : 27, res.crit);
@@ -314,6 +325,7 @@ export class BattleUI {
         await sleep(60);
       },
       onStatFx: async (target, sk) => {
+        if (hasSkillFx(sk.id)) return; // v0.2.7: 능력치 변동 이펙트도 스킬별 레시피가 담당
         const col = (ELEMENTS[sk.element] || ELEMENTS.light).color;
         this.scene.ringBurst(target.x, target.y, col, 1.0);
         await sleep(160);
@@ -368,7 +380,10 @@ export class BattleUI {
     };
   }
 
-  audioSfx(n) { this.app.audio.sfx(n); }
+  audioSfx(n) {
+    if (typeof n === 'string' && n.startsWith('sk:')) { this.app.audio.sfxSkill(n.slice(3)); return; }
+    this.app.audio.sfx(n);
+  }
 
   // ===================== 모드 전환 =====================
   get active() { return this.battle ? this.battle.activeUnit : null; }
