@@ -1,7 +1,17 @@
-# 《벨라노어 연대기 (VELLANOR)》 — v0.2.7 (풀블리드 스플래시 · 스킬별 고유 VFX/SFX)
+# 《벨라노어 연대기 (VELLANOR)》 — v0.2.9 (유닛 칸 중복 수정 · 미니맵 제거 · 맵 회전 · 제자리 공격/스킬 · 스킬 메뉴 · VFX 화려화)
 
 > 해가 가장 오래 머무는 언덕, 하늘언덕 마을에서 시작되는 왕도 판타지 SRPG.
 > **2단계 범위**: 프롤로그 + 제1장 3스테이지(`1-1` ~ `1-3`) — 대화 9씬 · 동료 합류(니아 · 아엘 · 세라) · 보스 `카르논` · 제1장 엔딩 예고까지의 "작은 완결" 체험판.
+> **v0.2.9 변경 (6개 항목 + UI 기준)**:
+> ① **유닛 칸 중복 이동·대기 버그 수정** — 경로 탐색(이동 범위 `reach.set` = 착지 가능 칸)과 이동 실행(`doMove`)·대기(`waitUnit`)·적 AI(`aiAct`/`chooseAction`)·아군 스폰(`spawnAlly`) 모두에서 다른 유닛(아군·적)이 서 있는 칸을 최종 목적지로 거부한다. 아군 칸은 "통과"는 가능하되(비행 포함) 착지 불가 — 범위 하이라이트에서 제외하고, 탭 시 `이미 다른 유닛이 서 있는 칸입니다.` 안내. 시작 배치도 빈 칸 탐색(`findFreeTileNear`)으로 겹침 0건 보장.
+> ② **우상단 미니맵 제거** — `#hud-minimap` DOM·캔버스·CSS·`updateMinimap` 갱신 루프·리스너를 모두 제거하고, 그 자리에 **맵 회전 컨트롤**(↺ 0°/90°/180°/270° ↻)을 배치. 미니맵 잔여 참조·빈 박스 0건.
+> ③ **맵 각도 회전 (0°·90°·180°·270°)** — 우상단 `↺`/`↻` 90° 회전, 각도 배지 탭으로 0° 초기화. WebGL 은 월드 그룹 피벗 회전, Canvas2D 는 보드 중심 피벗 회전. 4방향 모두 **타일 픽킹(스크린→타일 역변환)·깊이 정렬(유닛/소품 painter 순서 = `_rotDepth`)·이동/공격/스킬 범위 하이라이트·경로·호버·커서·월드→스크린 오버레이(VFX·숫자·말풍선)·팬 리셋**이 정확히 동작함을 108타일 전수 픽킹QA로 검증. 회전 시 팬은 초기화되고 줌은 유지.
+> ④ **이동 없이 제자리 공격·스킬** — 턴 시작(이동 전)부터 기본 공격 범위를 오버레이로 표시하고 `공격`/`스킬` 버튼을 바로 사용 가능(이동 0). 이동 모드에서 사거리 내 적을 탭해도 곧장 공격 대상 선택으로 진입. **v0.2.8 이동 취소 불변식 유지** — 이동 후에만 `되돌리기` 버튼·ESC/뒤로(`handleBack`)·명령 모드 빈 칸 탭으로 이동을 취소한다.
+> ⑤ **메뉴명 `마법` → `스킬`** — 액션 메뉴·스킬 목록 머리말·프롬프트·버튼 접근성 라벨을 ko `스킬` / en `Skill` / ja `スキル` 로 통일(스킬 고유명·설명 등 로어는 유지).
+> ⑥ **스킬 VFX 전면 화려화** — 47개 스킬 레시피 전부를 이름·계열에 맞는 다층 이펙트로 재구성: 근접(검기 파동 `swordwave`·연타 `combo`·초승달 참격·히트스톱/셰이크), 화염(폭발 `fireball`·불티 `embers`·충격파 고리·그을림 `scorch`·연기), 빙결(결정 가시 `shards`·서리 마법진 `frost`·눈결정·안개), 번개(갈라지는 낙뢰 `lightning`·전격 아크 `arc`·지면 섬광·그을림), 마법진/광역(회전 룬 `circle`·상승 기둥 `pillar`), 치유·버프(상승 빛기둥 `pulse`·별가루 `sparkle`·낙엽 `leaves`·오라). **WebGL(scene.js)과 Canvas2D 폴백(fallback2d.js) 양쪽에 동일 프리미티브 구현**. `prefers-reduced-motion` 시 파티클 밀도 0.4배·셰이크 0.25배·히트스톱 ≤16ms·회전 즉시 전환. 이펙트 상한(WebGL 640 / 2D 1000)으로 폭주 시 오래된 것부터 정리(dispose)해 메모리 누수 0.
+> **UI 기준 (v0.2.9)**: ① **메뉴/액션 타일 버튼은 풀블리드 아트(100% 채움) + 라벨 텍스트를 이미지 아트에 직접 내장**(상단 타이틀 메뉴 3종·전투 커맨드 6종, ko/en/ja 3개 언어별 27장 — 고해상도 슈퍼샘플링에 둥근 획 외곽선·그라데이션·그림자를 구워 WebP 로 축소. DOM 텍스트는 시각적으로만 숨기고 `aria-label`/`title` 제공, **CSS `-webkit-text-stroke` 미사용**으로 Android WebView 한글 각짐 방지). ② 작은 기능 버튼(⚙·줌·회전 ↺↻)·좁은 하단 보조 버튼(월드맵/편성)·목록/모달 버튼은 가독성을 위해 기본 UI 유지.
+> **오디오 기준 (v0.2.9)**: **신스/오실레이터/비프 BGM 완전 제거** — BGM 은 오케스트라 실악기 MP3 5곡(`title`·`journey`·`battle`·`boss`·`ending`)만 재생한다. 기존에 신스였던 패배(`event`) 트랙은 `ending` MP3 로 교체, MP3 실패 시 폴백도 무음(신스 폴백 없음). 배경 전환(`visibilitychange hidden`)·`blur`·뒤로가기·`pagehide` 시 즉시 정지(모든 BGM 요소 pause·fade 취소·volume 0·컨텍스트 suspend) 불변식 유지. SFX(타격·스킬·UI)는 v0.2.0 부터의 프로시저럴 Web Audio 합성 그대로이며(비프/신스 BGM 아님) 상세 감사 결과는 `deliverables/REPORT.md` 참조.
+> **검증**: `deliverables/REPORT.md` · `deliverables/after/` (HUD·회전 4방향·제자리 공격·스킬 메뉴 ko/en/ja·VFX WebGL/Canvas2D) · `deliverables/vellanore-v0.2.9.patch` · `deliverables/SHA256SUMS.txt`
 > **v2.7 변경**: ① **풀블리드(Edge-to-Edge) 16:9 일러스트 스플래시 재제작** — 중앙 페더 타원 스티커 + 남색(`#15233F`) 여백을 완전히 폐기하고 하늘·구름·먼 산·하늘언덕 성·초원이 네 모서리 끝까지 이어지는 `resources/splash.png`(2560×1440) 1장으로 교체. `#app-splash`를 `#stage` 밖 뷰포트 전체(`position:fixed; inset:0`, `object-fit:cover`)로 옮겨 16:9·21:9·20:9·5:4·4:3 어느 비율에서도 레터박스·남색 띠 0건이며 로고·4인·성은 안전영역(x 14.8~85.2% · y 11.9~88.1%) 안에 들어간다(`qa/v27_splash_crops.png`). Android 12+ 시스템 스플래시는 **투명 `splash_icon` + 배경 단색 `#8AA5BE` 최소 표시**(원형 마크·`windowSplashScreenIconBackgroundColor` 제거, `launchShowDuration 120ms`·`launchFadeOutDuration 120ms`)로 줄이고 곧바로 인앱 풀블리드 스플래시 → 타이틀 페이드 전환. ② **스킬 47종별 고유 VFX/SFX** — `src/js/skillfx_data.js`에 47개 스킬 각각의 전용 이펙트 레시피(다층 파티클·궤적·히트 임팩트·짧은 히트스톱·화면 셰이크)와 전용 레이어드 SFX를 1:1로 정의, `skillfx.js` 공통 러너가 WebGL(`scene.js` fx 프리미티브 14종)과 Canvas2D 폴백(`fallback2d.js` 동일 14종) 양쪽에서 실행. 속성 공용 템플릿 공유 0건. ③ **테스트 문구 제거** — `<title>`·`#title-version`(ko/en/ja)·manifest description·전직 안내 문구에서 한/영/일 테스트 관련 문구를 전부 빼고 버전 표시 `v0.2.7`만 유지 — 상세 `qa/v27_report.md`
 > **v2.6 변경**: **전용 전체화면 로고/키아트 스플래시 교체(B안)** — 앱 실행 첫 화면에 뜨던 둥근 앱 아이콘 덩어리를 없애고 전용 스플래시로 교체. ① **`resources/splash.png` (2732×2732 정사각 마스터)** — 딥네이비(`#15233F`) 별빛 배경 위에 금빛 **VELLANOR** 로고 + 4인 파티 + 하늘언덕 성을 페더 타원 키아트로 배치. 로고·캐릭터·성이 모두 **중앙 42.9% 안전 코어(1172px 정사각)** 안에 있어 가로 16:9(`1280×720`) · 21:9 가로/세로(폴드 접힘) · 폴드 펼침 5:4/4:3 · 세로 9:19 어느 크롭에서도 잘리지 않음(`qa/v26_splash_preview.png`). ② **Android 12+ 스플래시** — `styles.xml`의 `AppTheme.NoActionBarLaunch(Theme.SplashScreen)`에 `windowSplashScreenBackground #15233F` · `windowSplashScreenAnimatedIcon @drawable/splash_icon`(투명 여백 크레스트 메달리온) · `windowSplashScreenIconBackgroundColor #15233F` · `postSplashScreenTheme @style/AppTheme.NoActionBar` 설정, `tools/android-configure.py`가 `resources/splash.png` → `drawable/splash.png` + `drawable-land-*/splash.png` 5(16:9) + `drawable-port-*/splash.png` 5(9:16)와 `drawable-*/splash_icon.png` 5(288dp) 생성. ③ **인앱 전체화면 스플래시** — `#app-splash`(`src/assets/splash.webp` 1280×1280)가 부팅 동안 최소 1.15초 표시(최대 3.4초 상한) 후 타이틀 준비 완료 시 420ms 페이드 아웃(`main.js` `hideAppSplash`). `capacitor.config.ts` `launchShowDuration 800→500` · `launchFadeOutDuration 280` · `launchAutoHide true`. 기존 v2.5 UX·아이콘, v2.4 이동 잔상 수정, BGM 즉시 정지, 오디오 5곡 모두 무변경/유지 — 상세 `qa/v26_report.md`
 > **v2.5 변경**: **UX 2건 + 앱 아이콘 리디자인** — ① 스테이지 클리어 후 월드맵으로 돌아오면 방금 깬 스테이지가 아니라 **다음 해금 스테이지로 커서·포커스·선택이 자동 이동**(`worldmap.js focusNextStageAfterClear`·`battle_ui.js afterVictory`; 1-1→1-2, 1-2→1-3, 1-3 클리어→엔딩→월드맵 1-3, 모두 클리어면 마지막 노드). 첫 진입 기본 선택도 "개방 & 미클리어 첫 스테이지"로 바로잡음. ② 대화 **AUTO** — 타이핑이 끝난 뒤 글자 수와 무관하게 **짧은 호흡(보통 0.42초 · 느림 0.52초 · 빠름 0.34초, 대화 오토 속도 설정 연동)** 만 두고 다음 대사로 넘어감(기존 1.2초+글자당 40ms, 최대 2.4초 → 실측 중앙값 2,436ms → 456ms). ③ **앱 아이콘 꽉 찬 리디자인** — 바깥 여백 10.2% → 0%, 프레임이 캔버스 가장자리까지 차도록 다시 그리고 `resources/icon.png`(1024) · `icon-48/192/512` · `apple-touch-icon` · `maskable-512`(안전영역 86%) · Android mipmap 15종 일괄 적용 — 상세 `qa/v25_report.md`
@@ -51,9 +61,9 @@
   - **BGM 5곡 — 오케스트라 MP3** (`src/assets/audio/`, 64kbps 스테레오 48kHz, 총 3.51MiB): `title`(타이틀) · `journey`(마을·대화·월드맵·편성) · `battle`(일반 전투) · `boss`(보스 전투 `1-3`) · `ending`(엔딩·에필로그·승리 결과). `HTMLAudioElement`(요소는 첫 재생 시 지연 생성, `loop=true`)로 재생하며 트랙 전환은 **0.65초 페이드아웃 + 0.7초 페이드인 크로스페이드**(30ms 스텝).
   - **볼륨**: 요소 실효 음량 = `마스터(0..10)/10 × BGM(0..10)/10 × 0.9` — 설정의 마스터/BGM 슬라이더를 움직이면 재생 중에도 즉시 반영되고 0이면 `volume=0` + `muted=true`.
   - **자동재생 잠금**: 첫 터치/클릭/키 입력 전에는 `play()`가 `NotAllowedError`로 보류되고(`needsGesture`), 첫 제스처에서 `unlock()`이 SFX용 `AudioContext` 생성과 함께 BGM을 시작·재개.
-  - **안전 폴백**: MP3 디코딩/로드/재생 실패 시 콘솔 에러 없이 v2.1 프로시저럴 신스 트랙으로 자동 폴백(패배 `event` 트랙은 항상 신스).
+  - **안전 폴백 (v0.2.9)**: MP3 디코딩/로드/재생 실패 시 콘솔 에러 없이 **무음**으로 정지한다(신스/오실레이터 폴백 없음 — v0.2.9 에서 신스 BGM 완전 제거; 패배 트랙도 `ending` MP3 사용).
   - **SFX**: Web Audio API 프로시저럴 합성 그대로 유지 — 타격(5단 분리)·스킬·UI·승리/패배·레벨업 등 20여 종.
-  - **라이프사이클 정지**: `visibilitychange(hidden)` · `blur` · `pagehide` · `beforeunload` · `freeze` 및 Capacitor `appStateChange(isActive:false)` · `backButton` · 종료 시 **즉시** 모든 BGM 요소 `pause` + 페이드 취소 + `volume/gain=0` + `AudioContext.suspend()`(신스 타이머 정지). 복귀(`visible`/`focus`/`resume`/`appStateChange(true)`) 시 설정이 ON일 때만 **일시정지 지점에서 이어서** 페이드인 재개합니다(설정 OFF면 계속 정지).
+  - **라이프사이클 정지**: `visibilitychange(hidden)` · `blur` · `pagehide` · `beforeunload` · `freeze` 및 Capacitor `appStateChange(isActive:false)` · `backButton` · 종료 시 **즉시** 모든 BGM 요소 `pause` + 페이드 취소 + `volume/gain=0` + `AudioContext.suspend()`(v0.2.9: 신스 타이머 자체가 없음). 복귀(`visible`/`focus`/`resume`/`appStateChange(true)`) 시 설정이 ON일 때만 **일시정지 지점에서 이어서** 페이드인 재개합니다(설정 OFF면 계속 정지).
 - **저장**: 3슬롯(오프라인) — Capacitor Preferences + 웹 `localStorage` 폴백, 슬롯 덮어쓰기/삭제 2회 확인, 대화 종료·스테이지 클리어·결과 시 자동 저장.
 
 ### 조작
@@ -185,3 +195,13 @@ BGM 5곡(3.68MB)을 소스·dist·단독 HTML(base64)에 넣으면 전체 소스
 
 ## 7. 라이선스
 UNLICENSED — 오리지널 IP 프로젝트. 아트·음악·코드 모두 이 프로젝트를 위해 새로 제작되었습니다.
+
+### v0.2.9 배포 산출물
+
+| 파일 | 내용 |
+|---|---|
+| `deliverables/vellanore-v0.2.9.patch` | 기준 `2f5f1fc`(v0.2.8) → v0.2.9 변경 diff. 깨끗한 v0.2.8 트리에서 `git apply --check deliverables/vellanore-v0.2.9.patch` 통과 |
+| `deliverables/REPORT.md` | 6개 항목 상세 변경 · 불변식 체크리스트 · 회전 픽킹 검증 · VFX 카탈로그 · UI 풀블리드/기본 적용 범위 · 오디오 감사 · 테스트 결과 · 한계 |
+| `deliverables/SHA256SUMS.txt` | 패치·리포트·스크린샷 SHA-256 (`sha256sum -c` 검증) |
+| `deliverables/after/` | 검증 스크린샷 (HUD 미니맵 제거, 회전 0/90/180/270°, 제자리 공격/스킬, 스킬 메뉴 ko/en/ja, VFX WebGL & Canvas2D) |
+| `src/assets/ui/{ko,en,ja}/*.webp` | 풀블리드 버튼 아트 27장 (타이틀 3 + 커맨드 6 × 3개 언어, 라벨 텍스트 아트 내장) |

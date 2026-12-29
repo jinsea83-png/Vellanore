@@ -87,8 +87,6 @@ def main():
 
 def build_standalone(html: str):
     out = html
-    css = (DIST / 'css' / 'style.css').read_text(encoding='utf-8')
-    out = re.sub(r'<link rel="stylesheet" href="\./css/style\.css"\s*/?>', lambda m: f'<style>\n{css}\n</style>', out)
     out = re.sub(r'\s*<link rel="manifest"[^>]*>', '', out)
     out = re.sub(r'\s*<link rel="icon"[^>]*>', '', out)
     out = re.sub(r'\s*<link rel="apple-touch-icon"[^>]*>', '', out)
@@ -103,6 +101,17 @@ def build_standalone(html: str):
             rel = 'assets/' + str(p.relative_to(DIST / 'assets')).replace(os.sep, '/')
             amap[rel] = data_uri(p)
     amap_js = json.dumps(amap, ensure_ascii=False)
+
+    # v0.2.9: CSS url(../assets/...) 참조(풀블리드 버튼 아트 등)도 단독 HTML용으로 data URI 인라인
+    css = (DIST / 'css' / 'style.css').read_text(encoding='utf-8')
+    def repl_css_url(m):
+        rel = m.group(1)
+        if rel in amap:
+            return f'url({amap[rel]})'
+        print('  [warn] missing CSS asset for standalone:', rel)
+        return m.group(0)
+    css = re.sub(r'url\(["\']?\.\./(assets/[A-Za-z0-9_\-/\.]+\.(?:webp|png|jpg|svg))["\']?\)', repl_css_url, css)
+    out = re.sub(r'<link rel="stylesheet" href="\./css/style\.css"\s*/?>', lambda m: f'<style>\n{css}\n</style>', out)
 
     # 정적 HTML 안의 ./assets/... 경로 → data URI
     def repl_attr(m):

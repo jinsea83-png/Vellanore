@@ -1,7 +1,7 @@
 // 적군/아군 NPC 유틸리티 AI — 이동·공격·회복·고지 선점·보스 패턴
 import DATA from './data_bundle.js';
 import {
-  computeReachable, candidateTiles, areaFor, unitAt, elevAt, terrainAt, basicAttack, key
+  computeReachable, candidateTiles, areaFor, unitAt, elevAt, terrainAt, basicAttack, key, canLandAt
 } from './pathfind.js';
 
 function skillListFor(battle, unit) {
@@ -20,7 +20,8 @@ function skillListFor(battle, unit) {
 
 export function chooseAction(battle, unit) {
   const reach = computeReachable(battle, unit);
-  const tiles = [[unit.x, unit.y]].concat(reach.tiles.map(t => [t[0], t[1]]));
+  // v0.2.9: AI 이동 후보도 "실제로 착지 가능한 빈 칸"만 사용한다(통과 가능한 아군/비유닛 점유 칸 제외).
+  const tiles = [[unit.x, unit.y]].concat(reach.tiles.filter(t2 => t2[0] === unit.x && t2[1] === unit.y || canLandAt(battle, unit, t2[0], t2[1])).map(t => [t[0], t[1]]));
   const skills = skillListFor(battle, unit);
   const myTeam = unit.team;
   const enemies = battle.units.filter(u => u.alive && u.team !== myTeam);

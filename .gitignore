@@ -8,3 +8,6 @@ vellanor-playtest-standalone.html
 __pycache__/
 *.pyc
 .DS_Store
+
+# v0.2.9 로컬 배포 산출물 (패치·리포트·스크린샷 — 저장소 커밋 대상 아님)
+deliverables/

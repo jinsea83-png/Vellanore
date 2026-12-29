@@ -1,7 +1,8 @@
 // 《벨라노어 연대기 (VELLANOR)》 오디오 엔진 — v2.2
 // · BGM 5곡: 오케스트라 MP3 (title · journey · battle · boss · ending) — HTMLAudioElement · loop · 0.65~0.7초 크로스페이드
 // · SFX(타격·스킬·UI 효과음): Web Audio API 프로시저럴 합성 그대로 유지 (파일 0개)
-// · 'event'(패배) 트랙과 MP3 로드/재생 실패 시 폴백은 v2.1 프로시저럴 신스 유지
+// · v0.2.9: 신스(오실레이터) BGM 전면 폐지 — 패배 결과도 실제 악기 MP3(ending)로 재생하고, MP3 실패 시에는 신스 대체 없이 무음 유지
+//   (BGM 은 오직 오케스트라 MP3 5곡만 사용 · SFX 는 기존 프로시저럴 합성 유지)
 import { assetUrl } from './util.js';
 import { SKILL_FX } from './skillfx_data.js';
 
@@ -18,114 +19,6 @@ const FADE_IN_MS = 700;        // 트랙 페이드인 0.7초
 const FADE_OUT_MS = 650;       // 트랙 페이드아웃 0.65초 (전환 시 겹치는 크로스페이드)
 const FADE_STEP_MS = 30;
 
-const NOTE = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };
-const midi = (name) => {
-  const m = /^([A-G]#?)(-?\d)$/.exec(name);
-  if (!m) return 60;
-  return 12 * (Number(m[2]) + 1) + NOTE[m[1]];
-};
-const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
-
-function chordNotes(rootName, type) {
-  const r = midi(rootName + '4');
-  const iv = type === 'm' ? [0, 3, 7] : type === 'm7' ? [0, 3, 7, 10] : type === 'maj7' ? [0, 4, 7, 11] : type === 'sus' ? [0, 5, 7] : [0, 4, 7];
-  return iv.map(i => r + i);
-}
-
-// ---------- 프로시저럴 신스 트랙 (v2.1 유지: 'event' 패배 전용 + MP3 실패 시 폴백) ----------
-const SYNTH_TRACKS = {
-  title: {
-    bpm: 92, wave: 'triangle', padWave: 'sine', leadGain: 0.16, padGain: 0.075, bassGain: 0.11, drum: false,
-    chords: [['D', 'maj'], ['B', 'm'], ['G', 'maj'], ['A', 'maj'], ['D', 'maj'], ['F#', 'm'], ['G', 'maj'], ['A', 'sus']],
-    lead: [
-      ['A4', 0, 'D5', 0, 'E5', 'F#5', 0, 'A5'],
-      ['F#5', 0, 'D5', 0, 'E5', 0, 'D5', 0],
-      ['B4', 0, 'D5', 0, 'G5', 'F#5', 0, 'D5'],
-      ['E5', 0, 'A4', 0, 'C#5', 0, 'E5', 0],
-      ['F#5', 0, 'A5', 0, 'D6', 0, 'A5', 'F#5'],
-      ['A5', 0, 'F#5', 0, 'E5', 0, 'F#5', 0],
-      ['G5', 0, 'B5', 0, 'A5', 'G5', 0, 'D5'],
-      ['E5', 0, 0, 'E5', 'A5', 0, 0, 0]
-    ],
-    arp: true
-  },
-  journey: {
-    bpm: 84, wave: 'sine', padWave: 'triangle', leadGain: 0.15, padGain: 0.06, bassGain: 0.1, drum: false,
-    chords: [['G', 'maj'], ['D', 'maj'], ['E', 'm'], ['C', 'maj'], ['G', 'maj'], ['D', 'maj'], ['C', 'maj'], ['D', 'maj']],
-    lead: [
-      ['D5', 0, 'G5', 'F#5', 'E5', 0, 'D5', 0],
-      ['B4', 0, 'D5', 'E5', 'D5', 0, 0, 0],
-      ['E5', 0, 'G5', 'F#5', 'E5', 'B4', 0, 0],
-      ['C5', 0, 'E5', 'G5', 'E5', 0, 'D5', 0],
-      ['D5', 0, 'G5', 'A5', 'B5', 0, 'A5', 0],
-      ['F#5', 0, 'E5', 'D5', 'A4', 0, 0, 0],
-      ['G5', 0, 'E5', 'C5', 'E5', 0, 'D5', 0],
-      ['E5', 0, 'D5', 'C5', 'D5', 0, 0, 0]
-    ],
-    arp: true
-  },
-  battle: {
-    bpm: 126, wave: 'square', padWave: 'triangle', leadGain: 0.085, padGain: 0.055, bassGain: 0.14, drum: true,
-    chords: [['A', 'm'], ['A', 'm'], ['F', 'maj'], ['G', 'maj'], ['A', 'm'], ['C', 'maj'], ['D', 'm'], ['E', 'maj']],
-    lead: [
-      ['A4', 0, 'A4', 'C5', 'E5', 0, 'D5', 'C5'],
-      ['B4', 0, 'C5', 'B4', 'A4', 0, 0, 0],
-      ['F5', 0, 'E5', 'C5', 'A4', 0, 'C5', 0],
-      ['G5', 0, 'F5', 'D5', 'B4', 0, 'D5', 0],
-      ['A5', 0, 'E5', 'C5', 'E5', 'A4', 0, 0],
-      ['G5', 0, 'E5', 'C5', 'G4', 0, 'C5', 0],
-      ['F5', 0, 'D5', 'A4', 'D5', 'F5', 0, 0],
-      ['E5', 0, 'D5', 'B4', 'G#4', 0, 'B4', 0]
-    ],
-    arp: false
-  },
-  boss: {
-    bpm: 146, wave: 'sawtooth', padWave: 'triangle', leadGain: 0.07, padGain: 0.06, bassGain: 0.16, drum: true,
-    chords: [['E', 'm'], ['C', 'maj'], ['D', 'maj'], ['B', 'maj'], ['E', 'm'], ['C', 'maj'], ['A', 'm'], ['B', 'maj']],
-    lead: [
-      ['E5', 0, 'E5', 'G5', 'F#5', 0, 'E5', 0],
-      ['C5', 0, 'E5', 'G5', 'E5', 0, 'D5', 0],
-      ['F#5', 0, 'A5', 'G5', 'F#5', 0, 'D5', 0],
-      ['B4', 0, 'D#5', 'F#5', 'B5', 0, 0, 0],
-      ['B5', 0, 'G5', 'E5', 'B4', 0, 'E5', 0],
-      ['G5', 0, 'E5', 'C5', 'G5', 0, 'A5', 0],
-      ['A5', 0, 'G5', 'E5', 'C5', 'A4', 0, 0],
-      ['B4', 0, 'D#5', 'F#5', 'B5', 0, 'A5', 0]
-    ],
-    arp: false
-  },
-  ending: {
-    bpm: 76, wave: 'sine', padWave: 'sine', leadGain: 0.17, padGain: 0.085, bassGain: 0.1, drum: false,
-    chords: [['C', 'maj'], ['A', 'm'], ['F', 'maj'], ['G', 'maj'], ['C', 'maj'], ['E', 'm'], ['F', 'maj'], ['G', 'sus']],
-    lead: [
-      ['E5', 0, 'G5', 0, 'C6', 0, 'B5', 'G5'],
-      ['A5', 0, 'E5', 0, 'C5', 0, 'E5', 0],
-      ['F5', 0, 'A5', 0, 'G5', 'F5', 0, 'C5'],
-      ['D5', 0, 'E5', 0, 'D5', 0, 0, 0],
-      ['E5', 0, 'G5', 0, 'C6', 0, 'D6', 0],
-      ['B5', 0, 'G5', 0, 'E5', 0, 0, 0],
-      ['F5', 0, 'A5', 0, 'C6', 0, 'A5', 0],
-      ['G5', 0, 'D5', 0, 'G5', 0, 0, 0]
-    ],
-    arp: true
-  },
-  event: {
-    bpm: 80, wave: 'triangle', padWave: 'sine', leadGain: 0.16, padGain: 0.09, bassGain: 0.1, drum: false,
-    chords: [['F', 'maj'], ['C', 'maj'], ['D', 'm'], ['A#', 'maj'], ['F', 'maj'], ['C', 'maj'], ['A#', 'maj'], ['C', 'sus']],
-    lead: [
-      ['C5', 0, 'F5', 0, 'A5', 'G5', 0, 'F5'],
-      ['E5', 0, 'G5', 0, 'C5', 0, 0, 0],
-      ['D5', 0, 'F5', 0, 'A5', 0, 'F5', 0],
-      ['D5', 0, 'F5', 'G5', 'A5', 0, 0, 0],
-      ['C6', 0, 'A5', 0, 'F5', 0, 'G5', 0],
-      ['E5', 0, 'G5', 0, 'C5', 0, 'E5', 0],
-      ['F5', 0, 'D5', 0, 'A#4', 0, 'D5', 0],
-      ['C5', 0, 'E5', 0, 'G5', 0, 0, 0]
-    ],
-    arp: true
-  }
-};
-
 const nowMs = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
 
 export class AudioEngine {
@@ -139,11 +32,9 @@ export class AudioEngine {
     this.suspended = false;
     this.noiseBuf = null;
     this.lastPlay = {};
-    this.timer = null;          // 프로시저럴 신스('event'·폴백) 스케줄러
-    this.step = 0;
-    this.nextTime = 0;
+    this.timer = null;          // (v0.2.9) 신스 BGM 제거 — 항상 null 유지(getState 호환)
     // 파일 BGM(HTMLAudioElement) 상태
-    this.mode = null;           // 'file' | 'synth' | null
+    this.mode = null;           // 'file' | null  (v0.2.9: 신스 BGM 제거)
     this.activeName = null;     // 현재 재생/페이드인 중인 파일 트랙
     this._elMap = {};           // name → HTMLAudioElement (첫 재생 시 지연 생성)
     this._fade = new Map();     // el → 페이드 계수(0..1)
@@ -191,8 +82,6 @@ export class AudioEngine {
       const el = this._elMap[want];
       if (!el) { this.current = want; this._startFile(want); }
       else if (el.paused) { this.current = want; this._resumeEl(want, el); }
-    } else if (!this.timer) {
-      this.current = want; this._startSynth(want);
     }
   }
 
@@ -271,7 +160,7 @@ export class AudioEngine {
     this._markFailed(name);                                // 디코딩·파일 오류 → 프로시저럴 폴백
   }
 
-  // MP3 로드/재생 실패 → v2.1 프로시저럴 트랙으로 안전 폴백 (콘솔 에러 없이 계속)
+  // MP3 로드/재생 실패 → v0.2.9: 신스 BGM 대체 없이 무음 유지 (콘솔 에러 없이 계속)
   _markFailed(name) {
     if (this.failed.has(name)) return;
     this.failed.add(name);
@@ -282,7 +171,7 @@ export class AudioEngine {
       try { el.pause(); } catch (e) { /* ignore */ }
     }
     if (this.activeName === name) this.activeName = null;
-    if (!this.suspended) this._startSynth(name);
+    this.mode = null;
   }
 
   // ---------- 페이드 ----------
@@ -326,24 +215,23 @@ export class AudioEngine {
   }
 
   // ---------- BGM 제어 ----------
+  //  v0.2.9: BGM 은 실제 악기 오케스트라 MP3 5곡(FILE_TRACKS)만 재생한다. 신스/오실레이터 BGM 경로는 없다.
+  //  'event'(패배) 는 호출부에서 'ending' 으로 연결하며, MP3 실패 시에는 무음 유지(신스 대체 없음).
   playBgm(name) {
-    const isFile = this._isFile(name);
-    if (!isFile && !SYNTH_TRACKS[name]) { this.stopBgm(); return; }
+    if (!FILE_TRACKS[name]) { this.stopBgm(); return; }
     this.lastBgm = name;
+    if (this.failed.has(name)) { this.current = name; this.mode = null; return; }
     if (this.current === name && !this.suspended) {
-      if (isFile) {
-        const el = this._elMap[name];
-        if (el && !el.paused) return; // 이미 재생 중
-        if (el && this.needsGesture && this.activeName === name) return; // 첫 제스처 대기 중
-      } else if (this.timer) return;
+      const el = this._elMap[name];
+      if (el && !el.paused) return; // 이미 재생 중
+      if (el && this.needsGesture && this.activeName === name) return; // 첫 제스처 대기 중
     }
     this.current = name;
     if (this.suspended) return; // 백그라운드/정지 중에는 시작하지 않음 — resume()이 시작
-    if (isFile) this._startFile(name); else this._startSynth(name);
+    this._startFile(name);
   }
 
   _startFile(name) {
-    this._stopSynth();
     // 다른 파일 트랙은 0.65초 페이드아웃 후 정지 (겹치는 크로스페이드)
     for (const n in this._elMap) {
       const e = this._elMap[n];
@@ -372,29 +260,9 @@ export class AudioEngine {
     this._fadeIn(el, 0);
   }
 
-  _stopSynth() {
-    if (this.timer) { clearInterval(this.timer); this.timer = null; }
-  }
-
-  _startSynth(name) {
-    // 재생 중인 파일 트랙은 페이드아웃 후 정지
-    for (const n in this._elMap) {
-      const e = this._elMap[n];
-      if (!e.paused) this._fadeOutAndPause(e);
-    }
-    this.activeName = null;
-    this.mode = 'synth';
-    this._stopSynth();
-    const tr = SYNTH_TRACKS[name];
-    if (!tr || !this.ctx || this.suspended) return;
-    this.step = 0;
-    this.nextTime = this.ctx.currentTime + 0.08;
-    this.timer = setInterval(() => this._schedule(tr), 40);
-  }
-
   stopBgm() {
     this.current = null;
-    this._stopSynth();
+    this.timer = null;
     for (const n in this._elMap) {
       const e = this._elMap[n];
       this._cancelFade(e); this._setFade(e, 0);
@@ -409,7 +277,7 @@ export class AudioEngine {
   // full=false(백그라운드·포커스 아웃): 재생 위치·lastBgm을 기억해 복귀 시 이어서 재개 / full=true(종료·pagehide): current=null
   hardStop(full = false) {
     this.suspended = true;
-    this._stopSynth();
+    this.timer = null;
     if (this.current) this.lastBgm = this.current;
     for (const n in this._elMap) {
       const e = this._elMap[n];
@@ -448,8 +316,6 @@ export class AudioEngine {
       if (el && !el.paused && this.activeName === want) return; // 이미 재생 중
       if (el && this.activeName === want) this._resumeEl(want, el); // 일시정지 지점에서 이어서
       else this._startFile(want);
-    } else if (!this.timer) {
-      this._startSynth(want);
     }
   }
 
@@ -472,87 +338,13 @@ export class AudioEngine {
     return {
       current: this.current, lastBgm: this.lastBgm, mode: this.mode, activeName: this.activeName,
       suspended: this.suspended, needsGesture: !!this.needsGesture, failed: Array.from(this.failed),
-      timer: !!this.timer, ctxState: this.ctx ? this.ctx.state : null,
+      timer: false, ctxState: this.ctx ? this.ctx.state : null,
       masterGain: this.master ? +Number(this.master.gain.value).toFixed(2) : null,
       effectiveVolume: +Number(this._bgmVolume()).toFixed(3),
       fadesActive: this._fadeTimer.size,
       settings: { ...this.settings },
       elements
     };
-  }
-
-  // ---------- 프로시저럴 신스 스케줄러 ('event' 전용 · 폴백) ----------
-  _schedule(tr) {
-    if (!this.ctx) return;
-    const stepDur = (60 / tr.bpm) / 2; // 8분음표
-    while (this.nextTime < this.ctx.currentTime + 0.28) {
-      this._playStep(tr, this.step, this.nextTime, stepDur);
-      this.step++;
-      this.nextTime += stepDur;
-    }
-  }
-
-  _playStep(tr, step, t, stepDur) {
-    const inLoop = step % 64;
-    const bar = Math.floor(inLoop / 8) % 8;
-    const s8 = inLoop % 8;
-    const chord = chordNotes(tr.chords[bar][0], tr.chords[bar][1]);
-    // 리드 멜로디
-    const n = tr.lead[bar][s8];
-    if (n) this._tone(tr.wave, hz(midi(n)), stepDur * 1.7, tr.leadGain, t, 0.012, 0.18);
-    // 패드 (마디 시작마다)
-    if (s8 === 0) {
-      for (const c of chord) this._tone(tr.padWave, hz(c), stepDur * 7.6, tr.padGain, t, 0.12, 0.5);
-    }
-    // 베이스
-    if (s8 === 0 || s8 === 4) {
-      this._tone('triangle', hz(chord[0] - 12), stepDur * (s8 === 0 ? 3.4 : 2.2), tr.bassGain, t, 0.01, 0.2);
-    }
-    // 아르페지오 (하프/첼레스타)
-    if (tr.arp) {
-      const arpIdx = [0, 1, 2, 1, 0, 1, 2, 1][s8];
-      this._tone('sine', hz(chord[arpIdx] + 12), stepDur * 0.9, 0.045, t, 0.005, 0.25);
-    }
-    // 드럼
-    if (tr.drum) {
-      if (s8 === 0 || s8 === 4) this._drum('kick', t, 0.2);
-      if (s8 === 2 || s8 === 6) this._drum('snare', t, 0.11);
-      if (s8 % 2 === 1) this._drum('hat', t, 0.03);
-    }
-  }
-
-  _tone(wave, freq, dur, gain, when, attack = 0.01, release = 0.15) {
-    try {
-      const o = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      o.type = wave; o.frequency.value = freq;
-      const a = when, d = Math.max(0.05, dur);
-      g.gain.setValueAtTime(0.0001, a);
-      g.gain.linearRampToValueAtTime(gain, a + attack);
-      g.gain.exponentialRampToValueAtTime(0.0008, a + d + release * 0.3);
-      o.connect(g); g.connect(this.bgmBus);
-      o.start(a); o.stop(a + d + release);
-    } catch (e) { /* ignore */ }
-  }
-
-  _drum(kind, when, gain) {
-    try {
-      if (kind === 'kick') {
-        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(120, when); o.frequency.exponentialRampToValueAtTime(45, when + 0.12);
-        g.gain.setValueAtTime(gain, when); g.gain.exponentialRampToValueAtTime(0.001, when + 0.16);
-        o.connect(g); g.connect(this.bgmBus); o.start(when); o.stop(when + 0.2);
-      } else {
-        const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
-        const f = this.ctx.createBiquadFilter(); f.type = kind === 'snare' ? 'bandpass' : 'highpass';
-        f.frequency.value = kind === 'snare' ? 1800 : 6000;
-        const g = this.ctx.createGain();
-        const d = kind === 'snare' ? 0.12 : 0.04;
-        g.gain.setValueAtTime(gain, when); g.gain.exponentialRampToValueAtTime(0.001, when + d);
-        src.connect(f); f.connect(g); g.connect(this.bgmBus);
-        src.start(when); src.stop(when + d + 0.02);
-      }
-    } catch (e) { /* ignore */ }
   }
 
   // ---------- SFX (v2.1 프로시저럴 합성 그대로 유지) ----------

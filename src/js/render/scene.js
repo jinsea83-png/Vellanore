@@ -101,6 +101,73 @@ export class BattleScene {
       g.lineWidth = 26; g.beginPath(); g.arc(128, 128, 86, -1.15, 0.25); g.stroke();
       g.lineWidth = 10; g.strokeStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.arc(128, 128, 58, -1.0, 0.1); g.stroke();
     });
+    // v0.2.9: 강화 VFX용 텍스처 — 검기(초승달)·얼음 결정·별 반짝임·서리·스코치·나뭇잎
+    this.bladeTex = makeCanvasTex(256, 256, (g) => {
+      g.clearRect(0, 0, 256, 256); g.translate(128, 128);
+      const band = (r0, r1, a0, a1, alpha) => {
+        g.beginPath();
+        g.arc(0, 0, r1, a0, a1, false);
+        g.arc(0, 0, r0, a1, a0, true);
+        g.closePath();
+        g.fillStyle = `rgba(255,255,255,${alpha})`; g.fill();
+      };
+      band(74, 118, -1.18, 1.18, 0.55);
+      band(82, 112, -1.10, 1.10, 0.9);
+      band(92, 104, -1.0, 1.0, 1);
+      // 끝단을 뾰족하게 깎는 보정: 양끝 삼각 테이퍼
+      g.fillStyle = 'rgba(255,255,255,0.95)';
+      g.beginPath(); g.moveTo(Math.cos(-1.18) * 118, Math.sin(-1.18) * 118); g.lineTo(Math.cos(-1.18) * 70, Math.sin(-1.18) * 70); g.lineTo(Math.cos(-0.93) * 118, Math.sin(-0.93) * 118); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(Math.cos(1.18) * 118, Math.sin(1.18) * 118); g.lineTo(Math.cos(1.18) * 70, Math.sin(1.18) * 70); g.lineTo(Math.cos(0.93) * 118, Math.sin(0.93) * 118); g.closePath(); g.fill();
+    });
+    this.shardTex = makeCanvasTex(128, 256, (g) => {
+      g.clearRect(0, 0, 128, 256);
+      g.beginPath(); g.moveTo(64, 6); g.lineTo(104, 92); g.lineTo(78, 250); g.lineTo(50, 250); g.lineTo(24, 92); g.closePath();
+      const lg = g.createLinearGradient(0, 0, 128, 256);
+      lg.addColorStop(0, 'rgba(255,255,255,0.98)'); lg.addColorStop(0.45, 'rgba(220,246,255,0.9)'); lg.addColorStop(1, 'rgba(140,206,255,0.55)');
+      g.fillStyle = lg; g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 4; g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(64, 6); g.lineTo(64, 250); g.stroke();
+      g.beginPath(); g.moveTo(64, 92); g.lineTo(104, 92); g.moveTo(64, 92); g.lineTo(24, 92); g.stroke();
+    });
+    this.starTex = makeCanvasTex(128, 128, (g) => {
+      g.clearRect(0, 0, 128, 128); g.translate(64, 64);
+      const ray = (len, w, rot, a) => {
+        g.save(); g.rotate(rot); g.fillStyle = `rgba(255,255,255,${a})`;
+        g.beginPath(); g.moveTo(0, -len); g.quadraticCurveTo(w, -w, len, 0); g.quadraticCurveTo(w, w, 0, len); g.quadraticCurveTo(-w, w, -len, 0); g.quadraticCurveTo(-w, -w, 0, -len); g.closePath(); g.fill(); g.restore();
+      };
+      ray(60, 9, 0, 0.95); ray(42, 7, Math.PI / 4, 0.6); ray(24, 4, Math.PI / 8, 0.45);
+    });
+    this.frostTex = makeCanvasTex(256, 256, (g) => {
+      g.clearRect(0, 0, 256, 256); g.translate(128, 128);
+      const rg = g.createRadialGradient(0, 0, 8, 0, 0, 120);
+      rg.addColorStop(0, 'rgba(235,252,255,0.82)'); rg.addColorStop(0.55, 'rgba(160,225,255,0.5)'); rg.addColorStop(1, 'rgba(120,200,255,0)');
+      g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 120, 0, 6.28); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 3; g.lineCap = 'round';
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3 + 0.26;
+        g.save(); g.rotate(a);
+        g.beginPath(); g.moveTo(16, 0); g.lineTo(108, 0); g.stroke();
+        for (const d of [42, 70, 92]) { g.beginPath(); g.moveTo(d, 0); g.lineTo(d + 16, -12); g.moveTo(d, 0); g.lineTo(d + 16, 12); g.stroke(); }
+        g.restore();
+      }
+      g.beginPath(); g.arc(0, 0, 112, 0, 6.28); g.lineWidth = 4; g.stroke();
+      g.beginPath(); g.arc(0, 0, 92, 0, 6.28); g.lineWidth = 2; g.stroke();
+    });
+    this.scorchTex = makeCanvasTex(256, 256, (g) => {
+      g.clearRect(0, 0, 256, 256); g.translate(128, 128);
+      const rg = g.createRadialGradient(0, 0, 8, 0, 0, 110);
+      rg.addColorStop(0, 'rgba(14,8,4,0.86)'); rg.addColorStop(0.55, 'rgba(34,18,8,0.66)'); rg.addColorStop(0.82, 'rgba(150,60,18,0.42)'); rg.addColorStop(1, 'rgba(80,30,10,0)');
+      g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 110, 0, 6.28); g.fill();
+      g.strokeStyle = 'rgba(255,140,50,0.6)'; g.lineWidth = 3;
+      for (let i = 0; i < 10; i++) { const a = i * 0.628 + 0.3; const r0 = 52 + (i % 3) * 8; g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); g.lineTo(Math.cos(a + 0.2) * (r0 + 26), Math.sin(a + 0.2) * (r0 + 26)); g.stroke(); }
+    });
+    this.leafTex = makeCanvasTex(128, 128, (g) => {
+      g.clearRect(0, 0, 128, 128); g.translate(64, 64); g.rotate(-0.6);
+      g.beginPath(); g.moveTo(-52, 0); g.quadraticCurveTo(-8, -34, 52, 0); g.quadraticCurveTo(-8, 34, -52, 0); g.closePath();
+      g.fillStyle = 'rgba(255,255,255,0.95)'; g.fill();
+      g.strokeStyle = 'rgba(220,255,210,0.9)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-46, 0); g.lineTo(44, 0); g.stroke();
+    });
     this.cursorTex = makeCanvasTex(128, 160, (g) => {
       // 떠 있는 황금 검 커서
       g.clearRect(0, 0, 128, 160);
@@ -122,6 +189,11 @@ export class BattleScene {
     this.unitAnims = new Map();
     this.time = 0;
     this.fxQuality = 1;
+    // v0.2.9: 맵 회전(0/1/2/3 = 0°·90°·180°·270° 시계 방향) · prefers-reduced-motion · 이펙트 상한
+    this.rot = 0; this.rotAngle = 0; this._rotTween = null; this.world = null;
+    this._reducedMotion = false;
+    try { this._reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { this._reducedMotion = false; }
+    this.maxEffects = 640;
     // v2.1: 맵 줌/팬 (논리 1280×720 화면 기준 픽셀 단위)
     this.zoom = 1; this.panX = 0; this.panY = 0;
     this.minZoom = 0.7; this.maxZoom = 1.8;
@@ -208,6 +280,10 @@ export class BattleScene {
     this.stage = stage;
     this._disposeWorld();
     const scene = this.scene;
+    // v0.2.9: 맵 회전용 월드 그룹 — 타일·소품·유닛·오버레이·이펙트를 모두 이 그룹 아래 두고 지도 중심으로 회전시킨다.
+    this.world = new THREE.Group();
+    this.world.name = 'vellanor-world';
+    scene.add(this.world);
     // 조명: 따뜻한 태양 방향광 + 하늘/땅 반구광
     this.hemi = new THREE.HemisphereLight(0xFFF6DC, 0x56704A, 1.0);
     scene.add(this.hemi);
@@ -234,7 +310,7 @@ export class BattleScene {
       const ground = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshLambertMaterial({ map: gt, color: 0xD3E3B9 }));
       ground.rotation.x = -Math.PI / 2; ground.position.set(cx, -0.36, cz);
       ground.receiveShadow = true;
-      scene.add(ground); this.ground = ground;
+      this.world.add(ground); this.ground = ground;
     }
 
     // 타일 재질 캐시 (지형별 3가지 미세 색 변주)
@@ -304,7 +380,7 @@ export class BattleScene {
         mesh.position.set(x + 0.5, topY - h / 2, y + 0.5);
         mesh.castShadow = !isWater; mesh.receiveShadow = true;
         mesh.userData.tile = [x, y];
-        scene.add(mesh);
+        this.world.add(mesh);
         this.tileMeshes.push(mesh);
 
         // 안개/그림자용 타일 상면 기준점 기록
@@ -336,7 +412,7 @@ export class BattleScene {
     const gGeo = new THREE.BufferGeometry();
     gGeo.setAttribute('position', new THREE.Float32BufferAttribute(gridPositions, 3));
     this.gridLines = new THREE.LineSegments(gGeo, new THREE.LineBasicMaterial({ color: 0x1E3058, transparent: true, opacity: 0.22, depthWrite: false }));
-    scene.add(this.gridLines);
+    this.world.add(this.gridLines);
 
     // 수면 흐름 애니메이션: 물 타일 중 랜덤 uv 오프셋은 공유 재질이므로 텍스처 offset 사용
     if (this.waterMat && this.waterMat.map) {
@@ -358,7 +434,7 @@ export class BattleScene {
       fx /= this.fireTiles.length; fz /= this.fireTiles.length;
       this.fireLight = new THREE.PointLight(0xFF8A3C, 2.2, 7.5, 1.6);
       this.fireLight.position.set(fx, 1.4, fz);
-      scene.add(this.fireLight);
+      this.world.add(this.fireLight);
     }
 
     // 하이라이트 재질/풀
@@ -368,13 +444,15 @@ export class BattleScene {
       map: this._highlightTex('hover'), transparent: true, depthWrite: false, opacity: 0.9
     }));
     this.hoverMesh.rotation.x = -Math.PI / 2; this.hoverMesh.visible = false; this.hoverMesh.renderOrder = 8;
-    scene.add(this.hoverMesh);
+    this.world.add(this.hoverMesh);
 
     this.cursorSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.cursorTex, transparent: true, depthTest: false }));
     this.cursorSprite.scale.set(0.78, 0.98, 1); this.cursorSprite.visible = false; this.cursorSprite.renderOrder = 40;
-    scene.add(this.cursorSprite);
+    this.world.add(this.cursorSprite);
 
     this._fitCamera(stage);
+    this._applyRotationTransform(this._rotAngleFor(this.rot || 0));
+    this._refreshDepthOrder();
     // 부유 먼지/꽃잎
     this._initMotes();
   }
@@ -448,7 +526,7 @@ export class BattleScene {
       const topY = (Number(stage.elev[y][x]) || 0) * STEP;
       m.position.set(x + 0.5 + ox2, topY + 0.014, y + 0.5 + oz2);
       m.renderOrder = 2;
-      this.scene.add(m);
+      this.world.add(m);
       this.tileDecals.push(m);
     }
   }
@@ -474,14 +552,15 @@ export class BattleScene {
       sp.center.set(0.5, 0.05);
       sp.scale.set(h * aspect, h, 1);
       sp.position.set(x + 0.5 + (rnd() - 0.5) * 0.6, 0.0, y + 0.5 + (rnd() - 0.5) * 0.6);
-      sp.renderOrder = 1;
-      this.scene.add(sp);
+      sp.userData.tile = [sp.position.x, sp.position.z];
+      sp.renderOrder = 9 + this._rotDepth(sp.position.x, sp.position.z) * 0.1;
+      this.world.add(sp);
       this.propSprites.push(sp);
       const sh = new THREE.Mesh(new THREE.CircleGeometry((PROP_SHADOW[name] || 0.8) * 0.5 * (h / (PROP_HEIGHT[name] || 1.5)), 16), new THREE.MeshBasicMaterial({ map: this.shadowTex, transparent: true, depthWrite: false, opacity: 0.6, color: 0x0a0e1a }));
       sh.rotation.x = -Math.PI / 2;
       sh.position.set(sp.position.x + 0.08 * (h / 1.5), 0.012, sp.position.z + 0.06 * (h / 1.5));
       sh.renderOrder = 0;
-      this.scene.add(sh);
+      this.world.add(sh);
       this.propSprites.push(sh);
       placed++;
     }
@@ -515,7 +594,7 @@ export class BattleScene {
       const cz = dir[1] !== 0 ? y + posAlongZ : y + 0.5;
       m.position.set(cx, stepTop - (stepTop - lowY + BASE_H * 0.4) / 2, cz);
       m.castShadow = true; m.receiveShadow = true;
-      this.scene.add(m);
+      this.world.add(m);
     }
   }
 
@@ -533,8 +612,9 @@ export class BattleScene {
     sp.scale.set(h * aspect, h, 1);
     sp.position.set(x + 0.5, topY + (isDeco ? 0.02 : 0.0), y + 0.5);
     sp.userData.prop = true;
-    sp.renderOrder = 5 + (x + y) * 0.01;
-    this.scene.add(sp);
+    sp.userData.tile = [x, y];
+    sp.renderOrder = 9 + this._rotDepth(x, y) * 0.1;
+    this.world.add(sp);
     this.propSprites.push(sp);
     // 그림자
     const sh = new THREE.Mesh(new THREE.CircleGeometry((PROP_SHADOW[name] || 0.8) * 0.52, 20), new THREE.MeshBasicMaterial({
@@ -544,7 +624,7 @@ export class BattleScene {
     sh.position.set(x + 0.5 + 0.08, topY + 0.015, y + 0.5 + 0.06);
     sh.scale.set(1, 1, 1);
     sh.renderOrder = 2;
-    this.scene.add(sh);
+    this.world.add(sh);
     this.propSprites.push(sh);
   }
 
@@ -586,7 +666,7 @@ export class BattleScene {
       for (let i = 0; i < 160; i++) {
         const m = new THREE.Mesh(this.planeGeo, mat);
         m.rotation.x = -Math.PI / 2; m.visible = false; m.renderOrder = 6;
-        this.scene.add(m);
+        this.world.add(m);
         this.overlayGroups[kind].push(m);
       }
     }
@@ -595,7 +675,7 @@ export class BattleScene {
     for (let i = 0; i < 48; i++) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), this.pathDotMat);
       m.rotation.x = -Math.PI / 2; m.visible = false; m.renderOrder = 7;
-      this.scene.add(m); this.pathDots.push(m);
+      this.world.add(m); this.pathDots.push(m);
     }
   }
 
@@ -610,6 +690,8 @@ export class BattleScene {
       const m = pool[i++];
       const topY = this.tileTops[y * this.stage.mapW + x] ?? 0;
       m.position.set(x + 0.5, topY + 0.022 + (kind === 'area' ? 0.006 : 0), y + 0.5);
+      m.userData.tile = [x, y];
+      m.renderOrder = 5 + this._rotDepth(x, y) * 0.1; // v0.2.9: 회전 후에도 깊이 정렬이 맞도록 타일별 순서 부여
       m.visible = true;
     }
   }
@@ -627,6 +709,8 @@ export class BattleScene {
       const d = this.pathDots[i++];
       const topY = this.tileTops[y * this.stage.mapW + x] ?? 0;
       d.position.set(x + 0.5, topY + 0.03, y + 0.5);
+      d.userData.tile = [x, y];
+      d.renderOrder = 7.3 + this._rotDepth(x, y) * 0.01;
       d.visible = true;
     }
   }
@@ -637,6 +721,8 @@ export class BattleScene {
     const [x, y] = tile;
     const topY = this.tileTops[y * this.stage.mapW + x] ?? 0;
     this.hoverMesh.position.set(x + 0.5, topY + 0.028, y + 0.5);
+    this.hoverMesh.userData.tile = tile;
+    this.hoverMesh.renderOrder = 7.4 + this._rotDepth(x, y) * 0.01;
     this.hoverMesh.visible = true;
   }
 
@@ -684,8 +770,75 @@ export class BattleScene {
     this._applyView();
   }
 
+  // ---------- v0.2.9: 맵 회전 (0/1/2/3 = 0°·90°·180°·270° 시계 방향) ----------
+  _rotAngleFor(rot) { return -(((rot % 4) + 4) % 4) * Math.PI / 2; }
+  // 피벗(지도 중심) 기준 y축 회전을 월드 그룹에 적용 — 모든 자식(타일·유닛·오버레이·이펙트)이 함께 회전한다.
+  _applyRotationTransform(angle) {
+    this.rotAngle = angle;
+    if (!this.world || !this.stage) return;
+    const cx = this.stage.mapW / 2, cz = this.stage.mapH / 2;
+    const c = Math.cos(angle), s = Math.sin(angle);
+    this.world.rotation.y = angle;
+    this.world.position.set(cx - (cx * c + cz * s), 0, cz - (-cx * s + cz * c));
+    this.world.updateMatrixWorld(true);
+  }
+  setRotation(rot, snap) {
+    const r = ((Math.round(rot) % 4) + 4) % 4;
+    this.rot = r;
+    const target = this._rotAngleFor(r);
+    if (this._rotTween) { cancelAnimationFrame(this._rotTween); this._rotTween = null; }
+    this.panX = 0; this.panY = 0;
+    if (snap || this._reducedMotion) { this._applyRotationTransform(target); this._refreshDepthOrder(); this._applyView(); return; }
+    const from = this.rotAngle || 0, delta = target - from, t0 = performance.now(), dur = 180;
+    const step = () => {
+      if (!this.running && !this.world) { this._rotTween = null; return; }
+      const p = clamp((performance.now() - t0) / dur, 0, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      this._applyRotationTransform(from + delta * e);
+      if (p < 1) this._rotTween = requestAnimationFrame(step);
+      else { this._rotTween = null; this._applyRotationTransform(target); this._refreshDepthOrder(); this._applyView(); }
+    };
+    this._rotTween = requestAnimationFrame(step);
+  }
+  // 회전 깊이 키 — 화면(카메라)에 가까운 타일일수록 큰 값 (로컬 x+y → 회전 후 x'+z'의 단조 증가 함수)
+  _rotDepth(x, y) {
+    if (!this.stage) return x + y;
+    const W = this.stage.mapW, H = this.stage.mapH;
+    switch (this.rot || 0) {
+      case 1: return (H - 1 - y) + x;
+      case 2: return (W - 1 - x) + (H - 1 - y);
+      case 3: return y + (W - 1 - x);
+      default: return x + y;
+    }
+  }
+  _refreshDepthOrder() {
+    if (!this.stage) return;
+    for (const p of (this.propSprites || [])) {
+      const xy = p.userData && p.userData.tile;
+      if (xy && p.isSprite) p.renderOrder = 9 + this._rotDepth(xy[0], xy[1]) * 0.1;
+    }
+    for (const [, rec] of this.unitSprites) {
+      const u = rec.unit;
+      if (u) rec.sprite.renderOrder = 9.05 + this._rotDepth(u.x, u.y) * 0.1;
+    }
+    if (this.overlayGroups) for (const kind in this.overlayGroups) for (const m of this.overlayGroups[kind]) {
+      if (m.visible && m.userData && m.userData.tile) m.renderOrder = 5 + this._rotDepth(m.userData.tile[0], m.userData.tile[1]) * 0.1;
+    }
+    for (const d of (this.pathDots || [])) if (d.visible && d.userData && d.userData.tile) d.renderOrder = 7.3 + this._rotDepth(d.userData.tile[0], d.userData.tile[1]) * 0.01;
+    if (this.hoverMesh && this.hoverMesh.visible && this.hoverMesh.userData.tile) this.hoverMesh.renderOrder = 7.4 + this._rotDepth(this.hoverMesh.userData.tile[0], this.hoverMesh.userData.tile[1]) * 0.01;
+  }
+  // 논리 월드 좌표 → 회전 반영 씬 좌표
+  _rotatedPoint(wx, wy, wz, out) {
+    const v = out || this._tempV;
+    const cx = this.stage ? this.stage.mapW / 2 : 0, cz = this.stage ? this.stage.mapH / 2 : 0;
+    const a = this.rotAngle || 0, c = Math.cos(a), s = Math.sin(a);
+    const dx = wx - cx, dz = wz - cz;
+    v.set(cx + dx * c + dz * s, wy, cz - dx * s + dz * c);
+    return v;
+  }
+
   worldToScreen(wx, wy, wz) {
-    const v = this._tempV.set(wx, wy, wz).project(this.camera);
+    const v = this._rotatedPoint(wx, wy, wz, this._tempV).project(this.camera);
     return { x: (v.x * 0.5 + 0.5) * 1280, y: (-v.y * 0.5 + 0.5) * 720 };
   }
 
@@ -742,13 +895,13 @@ export class BattleScene {
     const aspect = tex && tex.image ? tex.image.width / tex.image.height : 0.75;
     sp.scale.set(h * aspect, h, 1);
     sp.renderOrder = 10;
-    this.scene.add(sp);
+    this.world.add(sp);
     // 그림자(발밑) — 비행 유닛은 고도에 따라 오프셋·확대
     const sh = new THREE.Mesh(new THREE.CircleGeometry(0.40, 22), new THREE.MeshBasicMaterial({
       map: this.shadowTex, transparent: true, depthWrite: false, opacity: 0.85, color: 0x0a0e1a
     }));
     sh.rotation.x = -Math.PI / 2; sh.renderOrder = 3;
-    this.scene.add(sh);
+    this.world.add(sh);
     const rec = { sprite: sp, shadow: sh, unit, baseH: h, aspect, flash: 0, dead: false, offset: new THREE.Vector3() };
     this.unitSprites.set(unit.uid, rec);
     this._placeUnit(unit.uid);
@@ -765,6 +918,7 @@ export class BattleScene {
     const fly = u.moveType === 'flying';
     const hover = this._hoverOffset(u);
     rec.sprite.position.set(u.x + 0.5 + rec.offset.x, topY + 0.02 + (fly ? hover : 0) + rec.offset.y, u.y + 0.5 + rec.offset.z);
+    rec.sprite.renderOrder = 9.05 + this._rotDepth(u.x, u.y) * 0.1; // v0.2.9: 회전 깊이 정렬(유닛/소품 교차 가림)
     // 그림자: 비행 고도에 따라 오프셋(태양 반대 방향) + 확대 + 옅어짐
     const f = fly ? clamp(hover / 0.55, 0, 1.2) : 0;
     rec.shadow.position.set(u.x + 0.5 + f * 0.16, topY + 0.018, u.y + 0.5 + f * 0.12);
@@ -780,7 +934,7 @@ export class BattleScene {
   removeUnit(unit) {
     const rec = this.unitSprites.get(unit.uid);
     if (!rec) return;
-    this.scene.remove(rec.sprite); this.scene.remove(rec.shadow);
+    this.world.remove(rec.sprite); this.world.remove(rec.shadow);
     rec.sprite.material.dispose();
     this.unitSprites.delete(unit.uid);
   }
@@ -907,6 +1061,7 @@ export class BattleScene {
     const mat = new THREE.SpriteMaterial({ map: this.glowTex, color: new THREE.Color(color), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.95 });
     const sp = new THREE.Sprite(mat);
     sp.scale.set(size, size, 1);
+    sp.renderOrder = 20;
     return sp;
   }
 
@@ -917,12 +1072,12 @@ export class BattleScene {
     m.rotation.x = -Math.PI / 2;
     const topY = this._tileTop(x, y);
     m.position.set(x + 0.5, topY + 0.05, y + 0.5);
-    this.scene.add(m);
+    this.world.add(m);
     const fx = { mesh: m, life: 0, dur: 420, update: (dt, p) => {
       const s = 0.45 + radius * p; m.scale.set(s, s, 1);
       m.material.opacity = 0.9 * (1 - p);
-    }, dispose: () => { this.scene.remove(m); m.geometry.dispose(); m.material.dispose(); } };
-    this.effects.push(fx);
+    }, dispose: () => { this.world.remove(m); m.geometry.dispose(); m.material.dispose(); } };
+    this._pushFx(fx);
   }
 
   spawnParticles(x, y, z, color, count = 18, spread = 1.0, speed = 2.2, size = 0.34, gravity = -3.2) {
@@ -934,14 +1089,14 @@ export class BattleScene {
       const vz = Math.sin(ang) * Math.cos(el) * speed * (0.4 + Math.random() * 0.8);
       const vy = Math.sin(el) * speed * (0.5 + Math.random() * 0.6) + 0.6;
       sp.position.set(x + (Math.random() - 0.5) * spread * 0.4, y, z + (Math.random() - 0.5) * spread * 0.4);
-      this.scene.add(sp);
+      this.world.add(sp);
       const fx = { sprite: sp, life: 0, dur: 420 + Math.random() * 260, vx, vy, vz, gravity, update: (dt, p) => {
         const t = fx.life / 1000;
         sp.position.x += vx * dt; sp.position.z += vz * dt;
         sp.position.y += (vy + gravity * t) * dt;
         sp.material.opacity = 0.95 * (1 - p);
-      }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
-      this.effects.push(fx);
+      }, dispose: () => { this.world.remove(sp); sp.material.dispose(); } };
+      this._pushFx(fx);
     }
   }
 
@@ -949,13 +1104,13 @@ export class BattleScene {
     const topY = this._tileTop(x, y);
     const sp = this._makeGlowSprite(color, size);
     sp.position.set(x + 0.5, topY + 0.55, y + 0.5);
-    this.scene.add(sp);
+    this.world.add(sp);
     await tween(dur, (t) => {
       const s = size * (0.5 + 0.9 * t);
       sp.scale.set(s, s, 1);
       sp.material.opacity = 0.95 * (1 - t);
     });
-    this.scene.remove(sp); sp.material.dispose();
+    this.world.remove(sp); sp.material.dispose();
   }
 
   async slashAt(x, y, color, angle = 0, dur = 220) {
@@ -965,13 +1120,13 @@ export class BattleScene {
     m.material.rotation = angle;
     m.scale.set(1.5, 1.5, 1);
     m.renderOrder = 30;
-    this.scene.add(m);
+    this.world.add(m);
     await tween(dur, (t) => {
       const s = 0.6 + 1.15 * easeOut(t);
       m.scale.set(s, s, 1);
       m.material.opacity = 1 - t;
     });
-    this.scene.remove(m); m.material.dispose();
+    this.world.remove(m); m.material.dispose();
   }
 
   async projectile(fromX, fromY, toX, toY, color, size = 0.55, dur = 240) {
@@ -980,14 +1135,14 @@ export class BattleScene {
     const sx = fromX + 0.5, sz = fromY + 0.5, sy = fTop + 0.85;
     const ex = toX + 0.5, ez = toY + 0.5, ey = tTop + 0.75;
     sp.position.set(sx, sy, sz);
-    this.scene.add(sp);
+    this.world.add(sp);
     // 궤적 잔상
     const trail = [];
     await tween(dur, (t) => {
       const arc = Math.sin(t * Math.PI) * 0.45;
       sp.position.set(lerp(sx, ex, t), lerp(sy, ey, t) + arc, lerp(sz, ez, t));
     }, easeInOut);
-    this.scene.remove(sp); sp.material.dispose();
+    this.world.remove(sp); sp.material.dispose();
   }
 
   async beam(fromX, fromY, toX, toY, color, dur = 260) {
@@ -1001,7 +1156,7 @@ export class BattleScene {
       const sp = this._makeGlowSprite(color, 0.5);
       sp.position.set(fromX + 0.5 + dx * t, lerp(fTop, tTop, t) + 0.7, fromY + 0.5 + dz * t);
       sp.material.opacity = 0;
-      this.scene.add(sp); parts.push(sp);
+      this.world.add(sp); parts.push(sp);
     }
     await tween(dur, (t) => {
       for (let i = 0; i < parts.length; i++) {
@@ -1009,7 +1164,7 @@ export class BattleScene {
         parts[i].material.opacity = Math.sin(local * Math.PI) * 0.95;
       }
     });
-    for (const p of parts) { this.scene.remove(p); p.material.dispose(); }
+    for (const p of parts) { this.world.remove(p); p.material.dispose(); }
   }
 
   async healBurst(x, y, color = '#FFE08A') {
@@ -1018,27 +1173,44 @@ export class BattleScene {
     for (let i = 0; i < 12 * Math.max(0.4, this.fxQuality === 0 ? 0.5 : 1); i++) {
       const sp = this._makeGlowSprite(i % 2 ? color : '#7CF2A8', 0.2 + Math.random() * 0.16);
       sp.position.set(x + 0.5 + (Math.random() - 0.5) * 0.7, topY + 0.1 + Math.random() * 0.2, y + 0.5 + (Math.random() - 0.5) * 0.7);
-      this.scene.add(sp);
+      this.world.add(sp);
       const delay = Math.random() * 260, rise = 0.9 + Math.random() * 0.5;
       const fx = { sprite: sp, life: 0, dur: 620, update: (dt, p) => {
         fx.life += dt * 1000;
         const tt = clamp((fx.life - delay) / 500, 0, 1);
         sp.position.y += rise * dt;
         sp.material.opacity = tt > 0 ? Math.sin(tt * Math.PI) * 0.95 : 0;
-      }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
-      this.effects.push(fx);
+      }, dispose: () => { this.world.remove(sp); sp.material.dispose(); } };
+      this._pushFx(fx);
     }
     await sleep(180);
   }
 
   shake(amp = 0.08, ms = 240) {
+    // prefers-reduced-motion: 화면 흔들림을 최소화(0.25배·짧게)
+    if (this._reducedMotion) { amp *= 0.25; ms = Math.min(ms, 120); }
     this.shakeAmp = amp; this.shakeUntil = performance.now() + ms;
   }
 
   // ---------- v0.2.7: 스킬별 고유 VFX 프리미티브 (WebGL) ----------
   //  모든 스킬 레시피(src/js/skillfx_data.js)가 아래 프리미티브를 조합해 스킬마다 다른 연출을 만든다.
-  hitStop(ms = 40) { this.hitstopUntil = Math.max(this.hitstopUntil || 0, performance.now() + ms); }
-  _fxQ() { return this.fxQuality === 0 ? 0.5 : this.fxQuality === 1 ? 0.82 : 1; }
+  hitStop(ms = 40) {
+    // prefers-reduced-motion: 히트스톱 최소화
+    this.hitstopUntil = Math.max(this.hitstopUntil || 0, performance.now() + (this._reducedMotion ? Math.min(ms, 16) : ms));
+  }
+  _fxQ() {
+    const q = this.fxQuality === 0 ? 0.5 : this.fxQuality === 1 ? 0.82 : 1;
+    return this._reducedMotion ? q * 0.4 : q; // prefers-reduced-motion: 파티클 밀도 축소
+  }
+  // v0.2.9: 이펙트 상한 — 폭주 시 가장 오래된 이펙트부터 정리(dispose)해 메모리·성능을 보호한다.
+  _pushFx(fx) {
+    this.effects.push(fx);
+    while (this.effects.length > this.maxEffects) {
+      const old = this.effects.shift();
+      try { if (old && old.dispose) old.dispose(); } catch (e) { /* ignore */ }
+    }
+    return fx;
+  }
 
   _fxAngle(from, to) {
     const a = this.worldToScreen(from.x + 0.5, this._tileTop(from.x, from.y) + 0.7, from.y + 0.5);
@@ -1049,7 +1221,7 @@ export class BattleScene {
   // 지연(delay) 후 dur 동안 update(q, dt) 를 매 프레임 호출하는 이펙트 등록
   _fxAdd(dur, delay, update, dispose) {
     const fx = { life: -(delay || 0), dur: Math.max(16, dur), update: (dt) => { if (fx.life < 0) return; const q = clamp(fx.life / fx.dur, 0, 1); update(q, dt); }, dispose: dispose || (() => {}) };
-    this.effects.push(fx);
+    this._pushFx(fx);
     return fx;
   }
 
@@ -1057,30 +1229,18 @@ export class BattleScene {
     const topY = this._tileTop(x, y);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this.ringTex, color: new THREE.Color(o.c1 || '#FFE08A'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
     m.rotation.x = -Math.PI / 2; m.position.set(x + 0.5, topY + (o.z ?? 0.06), y + 0.5); m.renderOrder = 4;
-    this.scene.add(m);
+    this.world.add(m);
     const r0 = o.r0 ?? 0.35, r1 = o.r1 ?? 1.15, dur = o.dur || 380;
     this._fxAdd(dur, o.delay || 0, (q) => {
       const e = 1 - Math.pow(1 - q, 2.2);
       const s = (r0 + (r1 - r0) * e) * 1.5;
       m.scale.set(s, s, 1);
       m.material.opacity = 0.95 * (1 - q) * (q < 0.1 ? q / 0.1 : 1);
-    }, () => { this.scene.remove(m); m.geometry.dispose(); m.material.dispose(); });
+    }, () => { this.world.remove(m); m.geometry.dispose(); m.material.dispose(); });
+    // v0.2.9: 고리 아래 은은한 지면 글로우를 깔아 입체감 강화
+    if (o.glow !== false) this._fxGroundGlow(x, y, { c1: o.c1 || '#FFE08A', r: Math.max(0.8, r1 * 1.05), dur: dur + 60, delay: o.delay || 0, alpha: 0.3 });
   }
 
-  fxFlash(x, y, o = {}) {
-    const topY = this._tileTop(x, y); const z = o.z ?? 0.55;
-    const outer = this._makeGlowSprite(o.c1 || '#FFE08A', 0.1); const inner = this._makeGlowSprite(o.c2 || '#FFFFFF', 0.1);
-    outer.material.opacity = 0; inner.material.opacity = 0; outer.renderOrder = 26; inner.renderOrder = 27;
-    outer.position.set(x + 0.5, topY + z, y + 0.5); inner.position.copy(outer.position);
-    this.scene.add(outer); this.scene.add(inner);
-    const size = o.size ?? 2.0;
-    this._fxAdd(o.dur || 260, o.delay || 0, (q) => {
-      const e = 1 - Math.pow(1 - q, 2.5);
-      const s = size * (0.45 + 0.95 * e);
-      outer.scale.set(s, s, 1); inner.scale.set(s * 0.5, s * 0.5, 1);
-      outer.material.opacity = 0.95 * (1 - q); inner.material.opacity = 0.9 * (1 - q) * (1 - q);
-    }, () => { this.scene.remove(outer); outer.material.dispose(); this.scene.remove(inner); inner.material.dispose(); });
-  }
 
   fxBurst(x, y, o = {}) {
     const topY = this._tileTop(x, y); const z = o.z ?? 0.6; const delay = o.delay || 0;
@@ -1114,35 +1274,18 @@ export class BattleScene {
         vy = Math.sin(elv) * speed * (0.5 + Math.random() * 0.6) + up * 0.55;
       }
       sp.position.set(px, py, pz);
-      this.scene.add(sp);
+      this.world.add(sp);
       const dur = (o.dur || 480) * (0.75 + Math.random() * 0.5);
       const fx = { life: -delay - (o.delay ? Math.random() * 40 : 0), dur, update: (dt) => {
         if (fx.life < 0) return;
         const t = fx.life / 1000;
         sp.position.x += vx * dt; sp.position.z += vz * dt; sp.position.y += (vy + grav * t) * dt;
         sp.material.opacity = 0.95 * (1 - clamp(fx.life / dur, 0, 1));
-      }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
-      this.effects.push(fx);
+      }, dispose: () => { this.world.remove(sp); sp.material.dispose(); } };
+      this._pushFx(fx);
     }
   }
 
-  fxSlash(x, y, o = {}) {
-    const topY = this._tileTop(x, y); const z = o.z ?? 0.75; const baseAngle = o.angle || 0;
-    const mk = (color) => {
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.slashTex, color: new THREE.Color(color), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, opacity: 0 }));
-      sp.material.rotation = baseAngle; sp.position.set(x + 0.5, topY + z, y + 0.5); sp.renderOrder = 30;
-      this.scene.add(sp); return sp;
-    };
-    const main = mk(o.c1 || '#DCEBFF'); const core = mk(o.c2 || '#FFFFFF');
-    const scale = o.scale ?? 1.4, dur = o.dur || 220;
-    this._fxAdd(dur, o.delay || 0, (q) => {
-      const e = 1 - Math.pow(1 - q, 3);
-      const s = scale * (0.55 + 1.15 * e);
-      main.scale.set(s, s, 1); core.scale.set(s * 0.66, s * 0.66, 1);
-      main.material.rotation = baseAngle - 0.35 * (1 - e); core.material.rotation = main.material.rotation + 0.12;
-      main.material.opacity = 0.95 * (1 - q); core.material.opacity = 0.85 * (1 - q);
-    }, () => { this.scene.remove(main); main.material.dispose(); this.scene.remove(core); core.material.dispose(); });
-  }
 
   fxStreak(from, to, o = {}) {
     const fTop = this._tileTop(from.x, from.y), tTop = this._tileTop(to.x, to.y);
@@ -1155,14 +1298,14 @@ export class BattleScene {
     const mx = (sx + ex) / 2, mz = (sz + ez) / 2, my = (sy + ey) / 2;
     main.position.set(mx, my, mz); core.position.set(mx, my, mz);
     main.material.opacity = 0; core.material.opacity = 0;
-    this.scene.add(main); this.scene.add(core);
+    this.world.add(main); this.world.add(core);
     const width = o.width ?? 0.22, dur = o.dur || 200;
     this._fxAdd(dur, o.delay || 0, (q) => {
       const grow = 0.35 + 0.65 * Math.min(1, q * 2.2);
       main.scale.set(len * grow, width * 1.9, 1); core.scale.set(len * grow * 0.86, width * 0.75, 1);
       const op = q < 0.15 ? q / 0.15 : (1 - (q - 0.15) / 0.85);
       main.material.opacity = 0.9 * op; core.material.opacity = 0.85 * op;
-    }, () => { this.scene.remove(main); main.material.dispose(); this.scene.remove(core); core.material.dispose(); });
+    }, () => { this.world.remove(main); main.material.dispose(); this.world.remove(core); core.material.dispose(); });
   }
 
   fxProj(from, to, o = {}) {
@@ -1184,8 +1327,11 @@ export class BattleScene {
     else if (kind === 'leaf') { wMul = 1.1; hMul = 0.7; spin = 5; }
     else if (kind === 'rune') { wMul = 1.1; hMul = 1.1; }
     else if (kind === 'skull') { wMul = 1.15; hMul = 1.15; }
+    else if (kind === 'fireball') { wMul = 1.5; hMul = 1.5; }
+    else if (kind === 'ice') { wMul = 0.85; hMul = 1.55; }
+    else if (kind === 'light') { wMul = 1.35; hMul = 1.35; }
     if (kind === 'arrow' || kind === 'spear') { lead.material.rotation = -ang; core.material.rotation = -ang; }
-    this.scene.add(lead); this.scene.add(core);
+    this.world.add(lead); this.world.add(core);
     let trailT = 0, ti = 0;
     const trailCol = o.c1 || '#FFE08A', trailCol2 = o.c2 || '#FFFFFF';
     this._fxAdd(dur, delay, (q, dt) => {
@@ -1203,13 +1349,13 @@ export class BattleScene {
           trailT -= stepMs; ti++;
           const ts = this._makeGlowSprite(ti % 2 ? trailCol2 : trailCol, size * (kind === 'arrow' || kind === 'spear' ? 0.28 : 0.55));
           ts.position.set(bx + (Math.random() - 0.5) * 0.06, by + (Math.random() - 0.5) * 0.06, bz + (Math.random() - 0.5) * 0.06);
-          ts.material.opacity = 0.8; ts.renderOrder = 33; this.scene.add(ts);
+          ts.material.opacity = 0.8; ts.renderOrder = 33; this.world.add(ts);
           const base = ts.scale.x;
-          const tf = { life: 0, dur: 240 + Math.random() * 120, update: () => { const p = clamp(tf.life / tf.dur, 0, 1); ts.material.opacity = 0.8 * (1 - p); ts.scale.set(base * (1 - p * 0.5), base * (1 - p * 0.5), 1); }, dispose: () => { this.scene.remove(ts); ts.material.dispose(); } };
-          this.effects.push(tf);
+          const tf = { life: 0, dur: 240 + Math.random() * 120, update: () => { const p = clamp(tf.life / tf.dur, 0, 1); ts.material.opacity = 0.8 * (1 - p); ts.scale.set(base * (1 - p * 0.5), base * (1 - p * 0.5), 1); }, dispose: () => { this.world.remove(ts); ts.material.dispose(); } };
+          this._pushFx(tf);
         }
       }
-    }, () => { this.scene.remove(lead); lead.material.dispose(); this.scene.remove(core); core.material.dispose(); });
+    }, () => { this.world.remove(lead); lead.material.dispose(); this.world.remove(core); core.material.dispose(); });
   }
 
   fxBeam(from, to, o = {}) {
@@ -1224,7 +1370,7 @@ export class BattleScene {
     for (let i = 0; i <= n; i++) {
       const sp = this._makeGlowSprite(i % 3 === 0 ? c2 : c1, 0.1);
       sp.userData.t = i / n; sp.material.opacity = 0; sp.renderOrder = 25;
-      this.scene.add(sp); list.push(sp);
+      this.world.add(sp); list.push(sp);
     }
     const px = -(ez - sz) / len, pz = (ex - sx) / len;
     this._fxAdd(dur, delay, (q) => {
@@ -1247,25 +1393,9 @@ export class BattleScene {
         sp.scale.set(size, size, 1);
         sp.material.opacity = clamp(op, 0, 1);
       }
-    }, () => { for (const sp of list) { this.scene.remove(sp); sp.material.dispose(); } });
+    }, () => { for (const sp of list) { this.world.remove(sp); sp.material.dispose(); } });
   }
 
-  fxPillar(x, y, o = {}) {
-    const topY = this._tileTop(x, y); const width = o.width ?? 0.8, height = o.height ?? 2.4, dur = o.dur || 420;
-    const outer = this._makeGlowSprite(o.c1 || '#FFE08A', 1); const inner = this._makeGlowSprite(o.c2 || '#FFFFFF', 1);
-    outer.renderOrder = 21; inner.renderOrder = 22; outer.material.opacity = 0; inner.material.opacity = 0;
-    this.scene.add(outer); this.scene.add(inner);
-    this._fxAdd(dur, o.delay || 0, (q) => {
-      const rise = Math.min(1, q / 0.22);
-      const e = 1 - Math.pow(1 - rise, 3);
-      const fade = q > 0.55 ? Math.max(0, 1 - (q - 0.55) / 0.45) : 1;
-      const h = height * (0.35 + 0.65 * rise) * (0.9 + 0.1 * Math.sin(q * 30));
-      const w = width * (0.8 + 0.25 * Math.sin(q * 22 + x));
-      outer.scale.set(w * 1.8, h, 1); inner.scale.set(w * 0.9, h * 0.86, 1);
-      outer.position.set(x + 0.5, topY + 0.1 + h * 0.5, y + 0.5); inner.position.copy(outer.position);
-      outer.material.opacity = 0.85 * fade * e; inner.material.opacity = 0.9 * fade * e;
-    }, () => { this.scene.remove(outer); outer.material.dispose(); this.scene.remove(inner); inner.material.dispose(); });
-  }
 
   _runeTexture(glyph) {
     const key = glyph || 'circle';
@@ -1288,19 +1418,6 @@ export class BattleScene {
     this._runeTexCache[key] = tex; return tex;
   }
 
-  fxRune(x, y, o = {}) {
-    const topY = this._tileTop(x, y); const r = o.r ?? 0.75, dur = o.dur || 600;
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this._runeTexture(o.glyph), color: new THREE.Color(o.c1 || '#FFD45C'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0, side: THREE.DoubleSide }));
-    m.rotation.x = -Math.PI / 2; m.position.set(x + 0.5, topY + 0.08, y + 0.5); m.renderOrder = 3;
-    this.scene.add(m);
-    const spin = o.spin ?? 1;
-    this._fxAdd(dur, o.delay || 0, (q) => {
-      const inQ = Math.min(1, q / 0.14), outQ = q > 0.72 ? (1 - q) / 0.28 : 1;
-      const s = r * 2.1 * (1.25 - 0.25 * inQ);
-      m.scale.set(s, s, 1); m.rotation.z = spin * q * Math.PI * 2;
-      m.material.opacity = 0.95 * inQ * outQ;
-    }, () => { this.scene.remove(m); m.geometry.dispose(); m.material.dispose(); });
-  }
 
   fxAura(x, y, o = {}) {
     const topY = this._tileTop(x, y); const n = Math.max(3, Math.round((o.n ?? 14) * this._fxQ()));
@@ -1308,7 +1425,7 @@ export class BattleScene {
     for (let i = 0; i < n; i++) {
       const col = i % 2 ? (o.c2 || o.c1 || '#FFE08A') : (o.c1 || '#FFE08A');
       const sp = this._makeGlowSprite(col, 0.16 + Math.random() * 0.14);
-      sp.renderOrder = 23; sp.material.opacity = 0; this.scene.add(sp);
+      sp.renderOrder = 23; sp.material.opacity = 0; this.world.add(sp);
       const a0 = Math.random() * Math.PI * 2, rr = r * (0.45 + Math.random() * 0.6);
       const life = dur * (0.65 + Math.random() * 0.4), start = delay + (i / n) * dur * 0.55 + Math.random() * 40;
       const swirl = (mode === 'swirl' ? 2.6 : 0.4) * (Math.random() < 0.5 ? 1 : -1);
@@ -1319,8 +1436,8 @@ export class BattleScene {
         if (mode === 'fall') sp.position.set(x + 0.5 + Math.cos(a0) * rr, topY + hgt * (1 - p) + 0.1, y + 0.5 + Math.sin(a0) * rr);
         else { const a = a0 + swirl * p * 1.8; sp.position.set(x + 0.5 + Math.cos(a) * rr * (1 - p * 0.25), topY + 0.15 + hgt * p, y + 0.5 + Math.sin(a) * rr * (1 - p * 0.25)); }
         sp.material.opacity = Math.sin(p * Math.PI) * 0.95;
-      }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
-      this.effects.push(fx);
+      }, dispose: () => { this.world.remove(sp); sp.material.dispose(); } };
+      this._pushFx(fx);
     }
   }
 
@@ -1344,7 +1461,7 @@ export class BattleScene {
       else if (kind === 'bubble') { w = 0.24; h = 0.24; }
       else if (kind === 'rune') { w = 0.26; h = 0.26; }
       else if (kind === 'orb') { w = 0.32; h = 0.32; }
-      sp.material.rotation = tilt; sp.renderOrder = 24; sp.material.opacity = 0; this.scene.add(sp);
+      sp.material.rotation = tilt; sp.renderOrder = 24; sp.material.opacity = 0; this.world.add(sp);
       const startH = 2.4 + r + Math.random() * 0.5;
       const soft = kind === 'petal' || kind === 'leaf' || kind === 'rune' || kind === 'plus';
       const fallDur = soft ? 340 : 210;
@@ -1357,8 +1474,8 @@ export class BattleScene {
         sp.scale.set(w * 1.7, h * 1.7, 1);
         const pre = clamp(t / 60, 0, 1);
         sp.material.opacity = t <= fallDur ? 0.95 * pre : Math.max(0, 1 - (t - fallDur) / 90) * 0.9;
-      }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
-      this.effects.push(fx);
+      }, dispose: () => { this.world.remove(sp); sp.material.dispose(); } };
+      this._pushFx(fx);
     }
   }
 
@@ -1370,7 +1487,7 @@ export class BattleScene {
     const dur = o.dur || 460, delay = o.delay || 0;
     for (let i = 0; i < n; i++) {
       const sp = this._makeGlowSprite(i % 2 ? (o.c2 || '#FFFFFF') : (o.c1 || '#FF4D7A'), 0.34);
-      sp.renderOrder = 33; sp.material.opacity = 0; this.scene.add(sp);
+      sp.renderOrder = 33; sp.material.opacity = 0; this.world.add(sp);
       const st0 = delay + i * Math.round(dur * 0.35 / Math.max(1, n));
       const arc = 0.45 + Math.random() * 0.5, side = (Math.random() - 0.5) * 0.7;
       const fx = { life: -st0, dur, update: () => {
@@ -1378,8 +1495,8 @@ export class BattleScene {
         const q = clamp(fx.life / dur, 0, 1), e = 1 - Math.pow(1 - q, 1.7);
         sp.position.set(sx + (ex - sx) * e + side * Math.sin(q * Math.PI), sy + (ey - sy) * e + Math.sin(q * Math.PI) * arc, sz + (ez - sz) * e + side * 0.4 * Math.sin(q * Math.PI));
         sp.material.opacity = q < 0.1 ? q / 0.1 : (q > 0.88 ? (1 - q) / 0.12 : 0.95);
-      }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
-      this.effects.push(fx);
+      }, dispose: () => { this.world.remove(sp); sp.material.dispose(); } };
+      this._pushFx(fx);
     }
   }
 
@@ -1391,7 +1508,7 @@ export class BattleScene {
       for (let i = 0; i < 3; i++) {
         const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.slashTex, color: new THREE.Color(i === 1 ? c2 : c1), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, opacity: 0 }));
         sp.material.rotation = -ang + 0.45;
-        sp.position.set(x + 0.5, topY + 0.7, y + 0.5); sp.renderOrder = 29; this.scene.add(sp);
+        sp.position.set(x + 0.5, topY + 0.7, y + 0.5); sp.renderOrder = 29; this.world.add(sp);
         const sc = r1 * (0.75 + i * 0.12);
         this._fxAdd(dur * 0.8, delay + i * 70, (q) => {
           const e = 1 - Math.pow(1 - q, 2.2);
@@ -1399,14 +1516,14 @@ export class BattleScene {
           sp.position.set(x + 0.5 + Math.cos(ang) * 0.7 * (0.25 + 0.65 * e * r1), topY + 0.7, y + 0.5 + Math.sin(ang) * 0.7 * (0.25 + 0.65 * e * r1));
           sp.scale.set(s, s, 1);
           sp.material.opacity = 0.9 * (1 - q);
-        }, () => { this.scene.remove(sp); sp.material.dispose(); });
+        }, () => { this.world.remove(sp); sp.material.dispose(); });
       }
       return;
     }
     const count = kind === 'pulse' ? 1 : kind === 'swirl' ? 3 : 2;
     for (let i = 0; i < count; i++) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this.ringTex, color: new THREE.Color(i % 2 ? c2 : c1), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
-      m.rotation.x = -Math.PI / 2; m.position.set(x + 0.5, topY + 0.07 + i * 0.015, y + 0.5); m.renderOrder = 4; this.scene.add(m);
+      m.rotation.x = -Math.PI / 2; m.position.set(x + 0.5, topY + 0.07 + i * 0.015, y + 0.5); m.renderOrder = 4; this.world.add(m);
       const d0 = i * (kind === 'swirl' ? 60 : 90), rr = r1 * (1 - i * 0.14);
       this._fxAdd(dur * (kind === 'pulse' ? 0.7 : 1), delay + d0, (q) => {
         const e = 1 - Math.pow(1 - q, 2.4);
@@ -1414,34 +1531,508 @@ export class BattleScene {
         m.scale.set(s, s * (kind === 'swirl' ? (0.65 + 0.35 * Math.sin(q * 6 + i)) : 1), 1);
         m.rotation.z = (kind === 'swirl' ? 2.4 : 0.5) * q * Math.PI * (i % 2 ? -1 : 1);
         m.material.opacity = 0.9 * (1 - q);
-      }, () => { this.scene.remove(m); m.geometry.dispose(); m.material.dispose(); });
+      }, () => { this.world.remove(m); m.geometry.dispose(); m.material.dispose(); });
     }
   }
 
-  fxBolt(x, y, o = {}) {
-    const topY = this._tileTop(x, y); const dur = o.dur || 260, delay = o.delay || 0; const w = o.width ?? 0.3;
-    const c1 = o.c1 || '#B7F0C8', c2 = o.c2 || '#FFFFFF';
-    const segs = 7; const pts = [];
-    for (let i = 0; i <= segs; i++) {
-      const t = i / segs; const j = (i === 0 || i === segs) ? 0 : 1;
-      pts.push({ x: x + 0.5 + (Math.random() - 0.5) * 0.75 * j, y: topY + 0.15 + 3.3 * (1 - t), z: y + 0.5 + (Math.random() - 0.5) * 0.75 * j });
+
+  // ---------- v0.2.9: 화려화된 스킬 VFX 프리미티브 (WebGL) ----------
+  _fxSpriteTex(tex, color, size, blending) {
+    const mat = new THREE.SpriteMaterial({ map: tex, color: new THREE.Color(color), transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: blending === false ? THREE.NormalBlending : THREE.AdditiveBlending });
+    const sp = new THREE.Sprite(mat);
+    sp.scale.set(size, size, 1); sp.renderOrder = 24;
+    this.world.add(sp);
+    return sp;
+  }
+  _fxGroundPlane(tex, color, x, y, z, size, order, opacity, blending) {
+    const mat = new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(color || '#FFFFFF'), transparent: true, depthWrite: false, opacity: opacity ?? 0, blending: blending === false ? THREE.NormalBlending : THREE.AdditiveBlending });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(x + 0.5, this._tileTop(x, y) + z, y + 0.5);
+    m.scale.set(size, size, 1);
+    m.renderOrder = order ?? 4;
+    this.world.add(m);
+    return m;
+  }
+  _fxGroundGlow(x, y, o = {}) {
+    const p = this._fxGroundPlane(this.glowTex, o.c1 || '#FFE08A', x, y, o.z ?? 0.05, 0.1, 4.5, 0);
+    const r = o.r ?? 1.3, dur = o.dur || 600, delay = o.delay || 0;
+    this._fxAdd(dur, delay, (q) => {
+      const e = Math.sin(Math.min(1, q * 1.15) * Math.PI);
+      const s = r * (0.8 + 0.35 * e);
+      p.scale.set(s, s, 1);
+      p.material.opacity = (o.alpha ?? 0.6) * e;
+    }, () => { this.world.remove(p); p.geometry.dispose(); p.material.dispose(); });
+    return p;
+  }
+
+  fxSlash(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const z = o.z ?? 0.75; const baseAngle = o.angle || 0;
+    const mk = (tex, color, rotOff, order) => {
+      const sp = this._fxSpriteTex(tex, color, 0.1, true);
+      sp.material.rotation = baseAngle + rotOff; sp.position.set(x + 0.5, topY + z, y + 0.5); sp.renderOrder = order;
+      return sp;
+    };
+    const soft = mk(this.slashTex, o.c1 || '#DCEBFF', -0.18, 29);
+    const main = mk(this.bladeTex, o.c1 || '#DCEBFF', 0, 30);
+    const core = mk(this.bladeTex, o.c2 || '#FFFFFF', 0, 31);
+    const scale = o.scale ?? 1.4, dur = o.dur || 220;
+    const sparks = [];
+    for (let i = 0; i < 4; i++) {
+      const sp = this._fxSpriteTex(this.starTex, o.c2 || '#FFFFFF', 0.1, true);
+      sp.renderOrder = 32; sp.position.set(x + 0.5, topY + z, y + 0.5); sparks.push(sp);
+    }
+    this._fxAdd(dur, o.delay || 0, (q) => {
+      const e = 1 - Math.pow(1 - q, 3);
+      const s = scale * (0.55 + 1.15 * e);
+      soft.scale.set(s * 1.5, s * 1.5, 1); main.scale.set(s * 1.75, s * 1.75, 1); core.scale.set(s * 1.15, s * 1.15, 1);
+      soft.material.rotation = baseAngle - 0.5 * (1 - e) - 0.15; main.material.rotation = baseAngle - 0.4 * (1 - e); core.material.rotation = main.material.rotation + 0.05;
+      soft.material.opacity = 0.5 * (1 - q); main.material.opacity = 0.95 * (1 - q); core.material.opacity = 0.95 * (1 - q);
+      for (let i = 0; i < sparks.length; i++) {
+        const a = baseAngle + (i - 1.5) * 0.5;
+        const rr = scale * 0.55 * e * (0.7 + 0.15 * i);
+        sparks[i].position.set(x + 0.5 + Math.cos(a) * rr, topY + z + Math.sin(a) * rr * 0.7, y + 0.5 + 0.18 * Math.sin(a));
+        const ss = scale * (0.28 + 0.25 * Math.sin(Math.min(1, q * 2) * Math.PI)) * (0.8 + 0.1 * i);
+        sparks[i].scale.set(ss, ss, 1);
+        sparks[i].material.opacity = Math.max(0, 1 - q * 1.15);
+        sparks[i].material.rotation = q * 2 + i;
+      }
+    }, () => { for (const sp of [soft, main, core, ...sparks]) { this.world.remove(sp); sp.material.dispose(); } });
+  }
+
+  fxCombo(x, y, o = {}) {
+    const hits = o.hits ?? 3, dur = o.dur || 240, baseDelay = o.delay || 0;
+    const c1 = o.c1 || '#DCEBFF', c2 = o.c2 || '#FFFFFF';
+    const scale = o.scale ?? 1.35;
+    const topY = this._tileTop(x, y);
+    for (let i = 0; i < hits; i++) {
+      const ang = (o.angle || 0) + (i % 2 ? 0.9 : -0.7) + i * 0.35;
+      this.fxSlash(x, y, { angle: ang, scale: scale * (0.92 + (i === hits - 1 ? 0.3 : 0)), c1, c2, dur: dur * 0.9, delay: baseDelay + i * 70, z: 0.72 + i * 0.03 });
+      this.fxBurst(x, y, { n: 6, speed: 2.6, up: 0.7, size: 0.2, dur: 300, c1, c2, delay: baseDelay + i * 70 + 20, mode: 'radial' });
+    }
+    const star = this._fxSpriteTex(this.starTex, c2, 0.1, true); star.position.set(x + 0.5, topY + 0.78, y + 0.5); star.renderOrder = 33;
+    this._fxAdd(300, baseDelay + (hits - 1) * 70, (q) => {
+      const s = scale * 1.9 * (0.4 + 0.8 * Math.sin(Math.min(1, q * 1.4) * Math.PI));
+      star.scale.set(s, s, 1); star.material.opacity = Math.sin(q * Math.PI) * 0.95; star.material.rotation = q * 1.6;
+    }, () => { this.world.remove(star); star.material.dispose(); });
+  }
+
+  fxSwordWave(from, to, o = {}) {
+    if (!from || !to) return;
+    const fTop = this._tileTop(from.x, from.y), tTop = this._tileTop(to.x, to.y);
+    const sx = from.x + 0.5, sz = from.y + 0.5, sy = fTop + (o.z ?? 0.8);
+    const ex = to.x + 0.5, ez = to.y + 0.5, ey = tTop + (o.z ?? 0.8);
+    const ang = o.angle ?? this._fxAngle(from, to);
+    const dur = o.dur || 300, delay = o.delay || 0, size = o.size ?? 1.35;
+    const c1 = o.c1 || '#DCEBFF', c2 = o.c2 || '#FFFFFF';
+    const blades = [];
+    for (let i = 0; i < 3; i++) {
+      const sp = this._fxSpriteTex(this.bladeTex, i === 1 ? c2 : c1, 0.1, true);
+      sp.material.rotation = -ang + 0.9; sp.renderOrder = 30 + i;
+      blades.push(sp);
+    }
+    const trail = [];
+    for (let i = 0; i < 8; i++) { const sp = this._fxSpriteTex(this.starTex, i % 2 ? c2 : c1, 0.1, true); sp.renderOrder = 29; trail.push(sp); }
+    this._fxAdd(dur, delay, (q) => {
+      const e = 1 - Math.pow(1 - q, 1.6);
+      for (let i = 0; i < blades.length; i++) {
+        const tq = Math.max(0, e - i * 0.09);
+        blades[i].position.set(sx + (ex - sx) * tq, sy + (ey - sy) * tq + Math.sin(q * Math.PI) * 0.22 + (1 - i) * 0.06, sz + (ez - sz) * tq);
+        const ss = size * (1.55 - i * 0.28) * (0.6 + 0.6 * Math.sin(Math.min(1, q * 1.4) * Math.PI));
+        blades[i].scale.set(ss * 1.35, ss, 1);
+        blades[i].material.opacity = (i === 0 ? 0.55 : 0.95) * Math.sin(Math.min(1, q * 1.08) * Math.PI);
+        blades[i].material.rotation = -ang + 0.75 + (i - 1) * 0.15;
+      }
+      for (let i = 0; i < trail.length; i++) {
+        const tq = Math.max(0, e - (i + 1) * 0.055);
+        trail[i].position.set(sx + (ex - sx) * tq + (Math.random() - 0.5) * 0.16, sy + (ey - sy) * tq + Math.sin(tq * Math.PI) * 0.22 + (Math.random() - 0.5) * 0.2, sz + (ez - sz) * tq + (Math.random() - 0.5) * 0.16);
+        const ss = size * 0.24 * (1 - i / trail.length) * (0.7 + 0.5 * Math.sin(q * Math.PI));
+        trail[i].scale.set(ss, ss, 1); trail[i].material.opacity = Math.sin(Math.min(1, q * 1.1) * Math.PI) * 0.8 * (1 - i / trail.length);
+        trail[i].material.rotation = q * 4 + i;
+      }
+    }, () => { for (const sp of [...blades, ...trail]) { this.world.remove(sp); sp.material.dispose(); } });
+  }
+
+  fxFireball(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const size = o.size ?? 1.6, dur = o.dur || 560, delay = o.delay || 0;
+    const c1 = o.c1 || '#FF6B2C', c2 = o.c2 || '#FFD45C', c3 = o.c3 || '#FFF3C4';
+    const core = this._makeGlowSprite(c3, 0.1), mid = this._makeGlowSprite(c2, 0.1), outerGlow = this._makeGlowSprite(c1, 0.1);
+    core.renderOrder = 30; mid.renderOrder = 29; outerGlow.renderOrder = 28;
+    for (const sp of [core, mid, outerGlow]) { sp.position.set(x + 0.5, topY + 0.65, y + 0.5); this.world.add(sp); }
+    this.fxRing(x, y, { c1: c2, c2: c3, r0: 0.3, r1: size * 1.35, dur: dur * 0.8, delay });
+    this.fxRing(x, y, { c1, r0: 0.55, r1: size * 1.75, dur: dur * 0.95, delay: delay + 50 });
+    this.fxBurst(x, y, { n: 16, speed: 2.6, up: 1.5, size: 0.26, dur: dur * 0.85, c1, c2, mode: 'fountain', delay });
+    this.fxBurst(x, y, { n: 12, speed: 3.0, up: 0.7, size: 0.22, dur: dur * 0.7, c1: c2, c2: c3, mode: 'radial', delay: delay + 40 });
+    this.fxEmbers(x, y, { n: 12, r: size * 0.55, height: 1.8, dur: dur + 300, c1, c2, delay: delay + 60 });
+    this.fxMist(x, y, { n: 5, c1: '#6A5148', r: size * 0.5, dur: dur + 260, delay: delay + 120, rise: 0.7, size: 0.9 });
+    this._fxGroundGlow(x, y, { c1, r: size * 1.35, dur, delay, alpha: 0.55 });
+    this._fxAdd(dur, delay, (q) => {
+      const e2 = 1 - Math.pow(1 - Math.min(1, q * 1.6), 2.2);
+      const s1 = size * (0.4 + 1.15 * e2);
+      core.scale.set(s1 * 0.55, s1 * 0.55, 1); core.material.opacity = 0.98 * Math.pow(1 - q, 1.6);
+      mid.scale.set(s1 * 0.95, s1 * 0.95, 1); mid.material.opacity = 0.9 * (1 - q) * (0.7 + 0.3 * Math.sin(q * 30));
+      outerGlow.scale.set(s1 * 1.5, s1 * 1.5, 1); outerGlow.material.opacity = 0.75 * (1 - q) * e2;
+    }, () => { for (const sp of [core, mid, outerGlow]) { this.world.remove(sp); sp.material.dispose(); } });
+  }
+
+  fxShards(x, y, o = {}) {
+    const topY = this._tileTop(x, y);
+    const n = Math.max(3, Math.round((o.n ?? 7) * this._fxQ() * 1.3));
+    const dur = o.dur || 620, delay = o.delay || 0, size = o.size ?? 1.0;
+    const c1 = o.c1 || '#DFF8FF', c2 = o.c2 || '#7FD3FF';
+    this.fxRing(x, y, { c1: c2, c2: c1, r0: 0.3, r1: 1.15 * size, dur: 420, delay });
+    this._fxGroundGlow(x, y, { c1: c2, r: 1.2 * size, dur: dur * 0.9, delay, alpha: 0.38 });
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.6;
+      const rr = 0.10 + Math.random() * 0.34;
+      const px = x + 0.5 + Math.cos(a) * rr, pz = y + 0.5 + Math.sin(a) * rr;
+      const hgt = (0.75 + Math.random() * 0.65) * size;
+      const wid = (0.26 + Math.random() * 0.12) * size;
+      const sp = this._fxSpriteTex(this.shardTex, i % 3 === 0 ? c1 : c2, 0.1, true);
+      sp.renderOrder = 26; sp.material.rotation = (Math.random() - 0.5) * 0.5;
+      sp.position.set(px, topY + 0.02, pz);
+      const st0 = delay + i * 26 + Math.random() * 40;
+      const life = dur * (0.8 + Math.random() * 0.35);
+      this._fxAdd(life, st0, (q) => {
+        const rise = Math.min(1, q / 0.22);
+        const e = 1 - Math.pow(1 - rise, 3);
+        const out = q > 0.62 ? Math.max(0, 1 - (q - 0.62) / 0.38) : 1;
+        const sh = hgt * (0.2 + 0.8 * e) * (0.9 + 0.1 * Math.sin(q * 26 + i));
+        sp.scale.set(wid * (0.9 + 0.1 * e), sh, 1);
+        sp.position.set(px, topY + 0.02 + sh * 0.48, pz);
+        sp.material.opacity = (0.85 + 0.15 * Math.sin(q * 30 + i)) * Math.min(1, q / 0.08) * out;
+      }, () => { this.world.remove(sp); sp.material.dispose(); });
+      if (i % 2 === 0) this.fxBurst(x, y, { n: 4, speed: 2.0, up: 0.9, size: 0.14, dur: 340, c1, c2: '#FFFFFF', delay: st0 + Math.round(life * 0.55) });
+    }
+    this.fxSparkle(x, y, { n: 6, r: 0.5 * size, c1, c2: '#FFFFFF', dur: dur * 0.9, delay: delay + 60 });
+  }
+
+  fxFrost(x, y, o = {}) {
+    const dur = o.dur || 560, delay = o.delay || 0, r = o.r ?? 1.0;
+    const c1 = o.c1 || '#CFF4FF', c2 = o.c2 || '#7FD3FF';
+    const disc = this._fxGroundPlane(this.frostTex, c1, x, y, 0.07, 1, 3.0, 0);
+    this._fxAdd(dur, delay, (q) => {
+      const inQ = Math.min(1, q / 0.2), outQ = q > 0.66 ? (1 - q) / 0.34 : 1;
+      const s = r * 2.1 * (0.75 + 0.45 * inQ);
+      disc.scale.set(s, s, 1); disc.rotation.z = q * 0.8;
+      disc.material.opacity = 0.9 * inQ * outQ;
+    }, () => { this.world.remove(disc); disc.geometry.dispose(); disc.material.dispose(); });
+    this.fxRing(x, y, { c1, c2: '#FFFFFF', r0: 0.35, r1: 1.15 * r, dur: dur * 0.85, delay });
+    this.fxRing(x, y, { c1: c2, r0: 0.5, r1: 1.5 * r, dur: dur, delay: delay + 70 });
+    this.fxRain(x, y, { n: 10, r: r * 0.75, dur: dur * 0.9, kind: 'snow', c1, c2: '#FFFFFF', delay: delay + 40 });
+    this.fxSparkle(x, y, { n: 6, r: r * 0.6, c1, c2: '#FFFFFF', dur: dur, delay: delay + 48 });
+    this.fxMist(x, y, { n: 4, c1, c2: '#FFFFFF', r: r * 0.6, dur: dur + 200, delay: delay + 60, alpha: 0.24, rise: 0.5 });
+  }
+
+  fxMist(x, y, o = {}) {
+    const topY = this._tileTop(x, y);
+    const n = Math.max(2, Math.round((o.n ?? 6) * this._fxQ() * 1.2));
+    const dur = o.dur || 620, delay = o.delay || 0, r = o.r ?? 0.55, rise = o.rise ?? 0.9;
+    const c1 = o.c1 || '#BFE9FF', c2 = o.c2 || '#FFFFFF';
+    for (let i = 0; i < n; i++) {
+      const sp = this._fxSpriteTex(this.glowTex, i % 2 ? c2 : c1, 0.1, false);
+      sp.renderOrder = 23;
+      const a = Math.random() * Math.PI * 2, rr = r * (0.3 + Math.random() * 0.7);
+      const px = x + 0.5 + Math.cos(a) * rr, pz = y + 0.5 + Math.sin(a) * rr;
+      const sz = (o.size ?? 0.8) * (0.7 + Math.random() * 0.6);
+      const life = dur * (0.75 + Math.random() * 0.35);
+      const dx = Math.cos(a) * rr * 0.4, dz = Math.sin(a) * rr * 0.4;
+      this._fxAdd(life, delay + Math.random() * 80, (q) => {
+        const e = 1 - Math.pow(1 - q, 1.8);
+        sp.position.set(px + dx * e, topY + 0.15 + rise * e, pz + dz * e);
+        const s = sz * (0.7 + 0.9 * e);
+        sp.scale.set(s, s * 0.8, 1);
+        sp.material.opacity = Math.sin(q * Math.PI) * (o.alpha ?? 0.32);
+      }, () => { this.world.remove(sp); sp.material.dispose(); });
+    }
+  }
+
+  fxLightning(x, y, o = {}) {
+    const topY = this._tileTop(x, y);
+    const dur = o.dur || 300, delay = o.delay || 0, width = o.width ?? 0.24;
+    const c1 = o.c1 || '#BFE4FF', c2 = o.c2 || '#FFFFFF';
+    const branches = o.branches ?? 3, skyH = o.height ?? 4.2;
+    const rnd = (a) => (Math.random() - 0.5) * a;
+    const buildBolt = (startX, startZ, startY, endX, endY, endZ, segs, jit) => {
+      const pts = [];
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs; const taper = Math.sin(t * Math.PI);
+        pts.push({ x: startX + (endX - startX) * t + rnd(jit) * taper, y: startY + (endY - startY) * t, z: startZ + (endZ - startZ) * t + rnd(jit) * taper });
+      }
+      return pts;
+    };
+    const bolts = [];
+    const mainPts = buildBolt(x + 0.5 + rnd(0.5), y + 0.5 + rnd(0.5), topY + skyH, x + 0.5, topY + 0.05, y + 0.5, 10, 0.7);
+    bolts.push({ pts: mainPts, w: width });
+    for (let b = 0; b < branches; b++) {
+      const anchor = 2 + Math.floor(Math.random() * 5);
+      const a = mainPts[anchor];
+      const dir = Math.random() < 0.5 ? -1 : 1;
+      const bp = []; const len = 3 + Math.floor(Math.random() * 2);
+      for (let i = 0; i <= len; i++) {
+        const t = i / len;
+        bp.push({ x: a.x + dir * t * (0.7 + Math.random() * 0.5), y: a.y - t * (0.55 + Math.random() * 0.4), z: a.z + rnd(0.8) });
+      }
+      bolts.push({ pts: bp, w: width * 0.55 });
     }
     const sprites = [];
-    for (let i = 0; i <= segs * 2; i++) {
-      const fi = (i / (segs * 2)) * segs; const i0 = Math.min(segs - 1, Math.floor(fi)), f = fi - i0;
-      const a = pts[i0], b = pts[i0 + 1];
-      const sp = this._makeGlowSprite(i % 2 ? c1 : c2, w * (i % 3 === 0 ? 1.5 : 0.9));
-      sp.position.set(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f);
-      sp.renderOrder = 32; sp.material.opacity = 0; this.scene.add(sp); sprites.push(sp);
+    for (const b of bolts) {
+      const per = 4;
+      for (let i = 0; i < b.pts.length - 1; i++) {
+        const p0 = b.pts[i], p1 = b.pts[i + 1];
+        for (let k = 0; k < per; k++) {
+          const t = k / per;
+          const outer = this._fxSpriteTex(this.glowTex, c1, b.w * 2.4, true); outer.renderOrder = 31;
+          const core = this._fxSpriteTex(this.glowTex, c2, b.w * 1.05, true); core.renderOrder = 32;
+          outer.position.set(p0.x + (p1.x - p0.x) * t, p0.y + (p1.y - p0.y) * t, p0.z + (p1.z - p0.z) * t);
+          core.position.copy(outer.position);
+          sprites.push({ outer, core, ph: Math.random() * 6.28 });
+        }
+      }
     }
-    const core = this._makeGlowSprite(c2, w * 2.4); core.position.set(x + 0.5, topY + 0.4, y + 0.5); core.renderOrder = 31; core.material.opacity = 0; this.scene.add(core);
+    const groundFlash = this._makeGlowSprite(c2, 0.1); groundFlash.renderOrder = 33; groundFlash.position.set(x + 0.5, topY + 0.35, y + 0.5); this.world.add(groundFlash);
+    this.fxRing(x, y, { c1: c2, c2: c1, r0: 0.35, r1: 1.5, dur: 420, delay: delay + 20 });
+    this.fxBurst(x, y, { n: 10, speed: 2.8, up: 1.2, size: 0.2, dur: 380, c1, c2, delay: delay + 30, mode: 'radial' });
+    if (o.scorch !== false) this.fxScorch(x, y, { dur: Math.max(dur * 2.2, 520), delay: delay + 30 });
     this._fxAdd(dur, delay, (q) => {
-      const fl = (q < 0.25) ? 1 : (0.55 + 0.45 * Math.sin(q * 60 + x + y)) * (1 - q);
-      for (let i = 0; i < sprites.length; i++) sprites[i].material.opacity = clamp(fl * (0.7 + 0.3 * Math.sin(q * 40 + i * 2.4)), 0, 1);
-      core.material.opacity = clamp(fl * 0.9, 0, 1);
-      const s = w * 2.4 * (0.7 + 0.6 * Math.min(1, q * 3)); core.scale.set(s, s, 1);
-    }, () => { for (const sp of sprites) { this.scene.remove(sp); sp.material.dispose(); } this.scene.remove(core); core.material.dispose(); });
+      const fl = (q < 0.18) ? 1 : (0.55 + 0.45 * Math.sin(q * 70 + x + y)) * (1 - q);
+      for (const s of sprites) {
+        const f = clamp(fl * (0.72 + 0.28 * Math.sin(q * 46 + s.ph)), 0, 1);
+        s.outer.material.opacity = f * 0.75; s.core.material.opacity = f;
+      }
+      const gs = 1.6 * (0.6 + 0.7 * Math.min(1, q * 4));
+      groundFlash.scale.set(gs, gs * 0.6, 1); groundFlash.material.opacity = clamp(fl * 0.9, 0, 1) * 0.85;
+    }, () => {
+      for (const s of sprites) { this.world.remove(s.outer); s.outer.material.dispose(); this.world.remove(s.core); s.core.material.dispose(); }
+      this.world.remove(groundFlash); groundFlash.material.dispose();
+    });
   }
+
+  fxArc(from, to, o = {}) {
+    if (!from || !to) return;
+    const fTop = this._tileTop(from.x, from.y), tTop = this._tileTop(to.x, to.y);
+    const sx = from.x + 0.5, sz = from.y + 0.5, sy = fTop + (o.z ?? 0.8);
+    const ex = to.x + 0.5, ez = to.y + 0.5, ey = tTop + (o.z ?? 0.8);
+    const n = o.n ?? 3, dur = o.dur || 240, delay = o.delay || 0, width = o.width ?? 0.18;
+    const c1 = o.c1 || '#BFE4FF', c2 = o.c2 || '#FFFFFF';
+    for (let a = 0; a < n; a++) {
+      const sprites = [];
+      const segs = 7; const pts = [];
+      const side = (Math.random() - 0.5) * 0.9;
+      const arc = 0.3 + Math.random() * 0.5;
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs; const bump = Math.sin(t * Math.PI);
+        pts.push({ x: sx + (ex - sx) * t + (Math.random() - 0.5) * 0.35 * bump + side * bump * 0.3, y: sy + (ey - sy) * t + arc * bump + (Math.random() - 0.5) * 0.3 * bump, z: sz + (ez - sz) * t + (Math.random() - 0.5) * 0.35 * bump });
+      }
+      for (let i = 0; i < segs; i++) {
+        for (let k = 0; k < 4; k++) {
+          const t = k / 4; const p0 = pts[i], p1 = pts[i + 1];
+          const outer = this._fxSpriteTex(this.glowTex, c1, width * 2.6, true); outer.renderOrder = 31;
+          const core = this._fxSpriteTex(this.glowTex, c2, width * 1.1, true); core.renderOrder = 32;
+          outer.position.set(p0.x + (p1.x - p0.x) * t, p0.y + (p1.y - p0.y) * t, p0.z + (p1.z - p0.z) * t);
+          core.position.copy(outer.position);
+          sprites.push({ outer, core, ph: Math.random() * 6.28 });
+        }
+      }
+      this._fxAdd(dur, delay + a * 35, (q) => {
+        const fl = clamp((q < 0.25 ? 1 : (0.5 + 0.5 * Math.sin(q * 60))) * (1 - q), 0, 1);
+        for (const s of sprites) { const f = clamp(fl * (0.7 + 0.3 * Math.sin(q * 44 + s.ph)), 0, 1); s.outer.material.opacity = f * 0.75; s.core.material.opacity = f; }
+      }, () => { for (const s of sprites) { this.world.remove(s.outer); s.outer.material.dispose(); this.world.remove(s.core); s.core.material.dispose(); } });
+    }
+  }
+
+  fxScorch(x, y, o = {}) {
+    const dur = o.dur || 700, delay = o.delay || 0;
+    const m = this._fxGroundPlane(this.scorchTex, '#FFFFFF', x, y, 0.065, 1, 3.1, 0);
+    this._fxAdd(dur, delay, (q) => {
+      const inQ = Math.min(1, q / 0.12), outQ = q > 0.55 ? Math.max(0, 1 - (q - 0.55) / 0.45) : 1;
+      const s = 1.25 + 0.25 * (1 - Math.pow(1 - q, 2));
+      m.scale.set(s, s, 1); m.material.opacity = 0.9 * inQ * outQ;
+    }, () => { this.world.remove(m); m.geometry.dispose(); m.material.dispose(); });
+    this.fxBurst(x, y, { n: 5, speed: 1.1, up: 1.2, size: 0.16, dur: dur * 0.8, c1: o.c1 || '#FF8A3C', c2: '#FFD45C', delay: delay + 40, mode: 'fountain' });
+  }
+
+  fxCircle(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const r = o.r ?? 0.75, dur = o.dur || 600, delay = o.delay || 0, spin = o.spin ?? 1;
+    const c1 = o.c1 || '#FFD45C', c2 = o.c2 || '#FFFFFF';
+    this._fxGroundGlow(x, y, { c1, r: r * 1.75, dur, delay, alpha: 0.5 });
+    const outerPlane = this._fxGroundPlane(this._runeTexture(o.glyph), c1, x, y, 0.08, 1, 3.2, 0);
+    const innerPlane = this._fxGroundPlane(this._runeTexture(o.glyph), c2, x, y, 0.085, 1, 3.4, 0);
+    const motes = [];
+    for (let i = 0; i < 8; i++) { const sp = this._fxSpriteTex(this.starTex, i % 2 ? c2 : c1, 0.1, true); sp.renderOrder = 12; motes.push(sp); }
+    this._fxAdd(dur, delay, (q) => {
+      const inQ = Math.min(1, q / 0.16), outQ = q > 0.70 ? (1 - q) / 0.30 : 1;
+      const s = r * 2.0 * (1.28 - 0.28 * inQ);
+      outerPlane.scale.set(s * 1.08, s * 1.08, 1); outerPlane.rotation.z = spin * q * Math.PI * 2;
+      innerPlane.scale.set(s * 0.78, s * 0.78, 1); innerPlane.rotation.z = -spin * q * Math.PI * 2 * 0.7 + 0.4;
+      outerPlane.material.opacity = 0.95 * inQ * outQ; innerPlane.material.opacity = 0.85 * inQ * outQ * (0.75 + 0.25 * Math.sin(q * 24));
+      for (let i = 0; i < motes.length; i++) {
+        const a = i * 0.785 + q * 2.4 * spin;
+        const rr = r * (0.75 + 0.25 * Math.sin(q * 9 + i));
+        motes[i].position.set(x + 0.5 + Math.cos(a) * rr, topY + 0.12 + q * 0.9 + 0.15 * Math.sin(q * 6 + i), y + 0.5 + Math.sin(a) * rr);
+        const ss = 0.2 * (0.6 + 0.4 * Math.sin(q * 10 + i));
+        motes[i].scale.set(ss, ss, 1); motes[i].material.opacity = Math.sin(Math.min(1, q * 1.2) * Math.PI) * outQ * 0.9;
+        motes[i].material.rotation = q * 2 + i;
+      }
+    }, () => {
+      this.world.remove(outerPlane); outerPlane.geometry.dispose(); outerPlane.material.dispose();
+      this.world.remove(innerPlane); innerPlane.geometry.dispose(); innerPlane.material.dispose();
+      for (const sp of motes) { this.world.remove(sp); sp.material.dispose(); }
+    });
+  }
+  fxRune(x, y, o = {}) { return this.fxCircle(x, y, o); }
+
+  fxPillar(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const width = o.width ?? 0.8, height = o.height ?? 2.4, dur = o.dur || 420, delay = o.delay || 0;
+    const c1 = o.c1 || '#FFE08A', c2 = o.c2 || '#FFFFFF';
+    const layers = [
+      { sp: this._makeGlowSprite(c1, 1), w: 2.1, h: 1.0, op: 0.55, order: 21 },
+      { sp: this._makeGlowSprite(c1, 1), w: 1.35, h: 1.0, op: 0.78, order: 22 },
+      { sp: this._makeGlowSprite(c2, 1), w: 0.7, h: 0.94, op: 0.95, order: 23 },
+    ];
+    for (const L of layers) { L.sp.renderOrder = L.order; L.sp.material.opacity = 0; this.world.add(L.sp); }
+    const streaks = [];
+    for (let i = 0; i < 6; i++) { const sp = this._fxSpriteTex(this.starTex, c2, 0.1, true); sp.renderOrder = 24; streaks.push(sp); }
+    this._fxGroundGlow(x, y, { c1, r: width * 1.5, dur: dur + 120, delay, alpha: 0.5 });
+    this._fxAdd(dur, delay, (q) => {
+      const rise = Math.min(1, q / 0.22);
+      const e = 1 - Math.pow(1 - rise, 3);
+      const fade = q > 0.55 ? Math.max(0, 1 - (q - 0.55) / 0.45) : 1;
+      const h = height * (0.35 + 0.65 * rise) * (0.92 + 0.08 * Math.sin(q * 30));
+      for (const L of layers) {
+        const w = width * L.w * (0.85 + 0.2 * Math.sin(q * 22 + x + L.w));
+        L.sp.scale.set(w * 1.38, h * L.h * 1.25, 1);
+        L.sp.position.set(x + 0.5, topY + 0.1 + h * (L.h * 0.5), y + 0.5);
+        L.sp.material.opacity = L.op * fade * e;
+      }
+      for (let i = 0; i < streaks.length; i++) {
+        const ph = ((i / streaks.length) + q * 0.9) % 1;
+        const a = i * 1.3 + x;
+        const rr = width * 0.42 * (0.5 + 0.5 * Math.sin(q * 12 + i));
+        streaks[i].position.set(x + 0.5 + Math.cos(a) * rr, topY + 0.15 + h * ph, y + 0.5 + Math.sin(a) * rr);
+        const ss = 0.22 * (0.6 + 0.4 * Math.sin(ph * Math.PI));
+        streaks[i].scale.set(ss, ss, 1); streaks[i].material.opacity = Math.sin(ph * Math.PI) * 0.9 * fade * e;
+        streaks[i].material.rotation = q * 3 + i;
+      }
+    }, () => {
+      for (const L of layers) { this.world.remove(L.sp); L.sp.material.dispose(); }
+      for (const sp of streaks) { this.world.remove(sp); sp.material.dispose(); }
+    });
+  }
+
+  fxFlash(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const z = o.z ?? 0.55;
+    const outer = this._makeGlowSprite(o.c1 || '#FFE08A', 0.1); const inner = this._makeGlowSprite(o.c2 || '#FFFFFF', 0.1);
+    const star = this._fxSpriteTex(this.starTex, o.c2 || '#FFFFFF', 0.1, true);
+    outer.renderOrder = 26; inner.renderOrder = 27; star.renderOrder = 28;
+    outer.material.opacity = 0; inner.material.opacity = 0;
+    outer.position.set(x + 0.5, topY + z, y + 0.5); inner.position.copy(outer.position); star.position.copy(outer.position);
+    this.world.add(outer); this.world.add(inner);
+    const size = o.size ?? 2.0, dur = o.dur || 260, delay = o.delay || 0;
+    this._fxAdd(dur, delay, (q) => {
+      const e = 1 - Math.pow(1 - q, 2.5);
+      const s = size * (0.45 + 0.95 * e);
+      outer.scale.set(s, s, 1); inner.scale.set(s * 0.5, s * 0.5, 1); star.scale.set(s * 1.25, s * 1.25, 1);
+      outer.material.opacity = 0.95 * (1 - q); inner.material.opacity = 0.9 * (1 - q) * (1 - q); star.material.opacity = 0.9 * (1 - q) * (1 - q * 0.5);
+      star.material.rotation = q * 0.9;
+    }, () => { this.world.remove(outer); outer.material.dispose(); this.world.remove(inner); inner.material.dispose(); this.world.remove(star); star.material.dispose(); });
+    this.fxRing(x, y, { c1: o.c1 || '#FFE08A', r0: 0.25, r1: Math.max(0.9, size * 0.5), dur: Math.min(dur, 320), delay });
+  }
+
+  fxAuraPulse(x, y, o = {}) {
+    const topY = this._tileTop(x, y); const dur = o.dur || 700, delay = o.delay || 0, r = o.r ?? 0.9, height = o.height ?? 2.2;
+    const c1 = o.c1 || '#FFE9A8', c2 = o.c2 || '#7BF29A';
+    const pillarA = this._makeGlowSprite(c1, 0.1), pillarB = this._makeGlowSprite(c2, 0.1);
+    pillarA.renderOrder = 21; pillarB.renderOrder = 22;
+    for (const sp of [pillarA, pillarB]) { sp.material.opacity = 0; sp.position.set(x + 0.5, topY + height * 0.45, y + 0.5); this.world.add(sp); }
+    this.fxRing(x, y, { c1, c2, r0: 0.3, r1: r * 1.3, dur: dur * 0.8, delay });
+    this.fxRing(x, y, { c1: c2, c2: '#FFFFFF', r0: 0.45, r1: r * 1.65, dur: dur * 0.95, delay: delay + 90 });
+    this._fxGroundGlow(x, y, { c1, r: r * 1.5, dur, delay, alpha: 0.55 });
+    this.fxSparkle(x, y, { n: 10, r: r * 0.55, c1, c2: '#FFFFFF', dur: dur * 1.05, delay: delay + 40, rise: height * 0.75 });
+    if (o.leaves) this.fxLeaves(x, y, { n: 8, r: r * 0.7, c1: '#7BD86A', c2, dur: dur * 1.1, delay: delay + 20 });
+    this._fxAdd(dur, delay, (q) => {
+      const rise = Math.min(1, q / 0.25), e = 1 - Math.pow(1 - rise, 3);
+      const fade = q > 0.52 ? Math.max(0, 1 - (q - 0.52) / 0.48) : 1;
+      const h = height * (0.45 + 0.55 * e) * (0.95 + 0.05 * Math.sin(q * 26));
+      const w = r * (1.1 + 0.2 * Math.sin(q * 18));
+      pillarA.scale.set(w * 1.5, h, 1); pillarB.scale.set(w * 0.7, h * 0.92, 1);
+      pillarA.position.y = topY + 0.1 + h * 0.5; pillarB.position.y = pillarA.position.y;
+      pillarA.material.opacity = 0.5 * fade * e; pillarB.material.opacity = 0.7 * fade * e;
+    }, () => { for (const sp of [pillarA, pillarB]) { this.world.remove(sp); sp.material.dispose(); } });
+  }
+
+  fxSparkle(x, y, o = {}) {
+    const topY = this._tileTop(x, y);
+    const n = Math.max(2, Math.round((o.n ?? 8) * this._fxQ() * 1.3));
+    const dur = o.dur || 700, delay = o.delay || 0, r = o.r ?? 0.5, rise = o.rise ?? 1.0;
+    const c1 = o.c1 || '#FFE27A', c2 = o.c2 || '#FFFFFF';
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, rr = r * (0.2 + Math.random() * 0.8);
+      const px = x + 0.5 + Math.cos(a) * rr, pz = y + 0.5 + Math.sin(a) * rr;
+      const sp = this._fxSpriteTex(this.starTex, i % 2 ? c1 : c2, 0.1, true);
+      sp.renderOrder = 27;
+      const sz = (o.size ?? 0.32) * (0.6 + Math.random() * 0.7);
+      const life = dur * (0.7 + Math.random() * 0.4);
+      const st0 = delay + Math.random() * 120;
+      this._fxAdd(life, st0, (q) => {
+        sp.position.set(px, topY + 0.35 + rise * q + 0.12 * Math.sin(q * 8 + i), pz);
+        const tw = 0.55 + 0.45 * Math.sin(q * 26 + i * 1.7);
+        sp.scale.set(sz * (0.6 + 0.6 * tw), sz * (0.6 + 0.6 * tw), 1);
+        sp.material.opacity = Math.sin(q * Math.PI) * (0.55 + 0.45 * tw);
+        sp.material.rotation = q * 2.4 + i;
+      }, () => { this.world.remove(sp); sp.material.dispose(); });
+    }
+  }
+
+  fxEmbers(x, y, o = {}) {
+    const topY = this._tileTop(x, y);
+    const n = Math.max(3, Math.round((o.n ?? 12) * this._fxQ() * 1.3));
+    const dur = o.dur || 900, delay = o.delay || 0, r = o.r ?? 0.5, height = o.height ?? 1.8;
+    const c1 = o.c1 || '#FF7A2C', c2 = o.c2 || '#FFD45C';
+    this._fxGroundGlow(x, y, { c1, r: r * 1.5, dur: dur * 0.7, delay, alpha: 0.34 });
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, rr = r * (0.15 + Math.random() * 0.85);
+      const px = x + 0.5 + Math.cos(a) * rr, pz = y + 0.5 + Math.sin(a) * rr;
+      const sp = this._fxSpriteTex(this.glowTex, i % 2 ? c2 : c1, 0.1, true);
+      sp.renderOrder = 24;
+      const sz = (o.size ?? 0.2) * (0.5 + Math.random() * 0.7);
+      const life = dur * (0.65 + Math.random() * 0.45);
+      const st0 = delay + Math.random() * dur * 0.35;
+      const drift = (Math.random() - 0.5) * 0.7;
+      this._fxAdd(life, st0, (q) => {
+        sp.position.set(px + drift * q + Math.sin(q * 9 + i) * 0.12, topY + 0.12 + height * q, pz + Math.cos(q * 7 + i) * 0.1);
+        const tw = 0.5 + 0.5 * Math.sin(q * 34 + i * 2.1);
+        const s = sz * (1 - q * 0.5) * (0.7 + 0.5 * tw);
+        sp.scale.set(s, s, 1);
+        sp.material.opacity = Math.sin(q * Math.PI) * (0.55 + 0.45 * tw);
+      }, () => { this.world.remove(sp); sp.material.dispose(); });
+    }
+  }
+
+  fxLeaves(x, y, o = {}) {
+    const topY = this._tileTop(x, y);
+    const n = Math.max(3, Math.round((o.n ?? 8) * this._fxQ() * 1.3));
+    const dur = o.dur || 900, delay = o.delay || 0, r = o.r ?? 0.65, height = o.height ?? 1.6;
+    const c1 = o.c1 || '#7BD86A', c2 = o.c2 || '#B7F0C8';
+    for (let i = 0; i < n; i++) {
+      const sp = this._fxSpriteTex(this.leafTex, i % 2 ? c1 : c2, 0.1, true);
+      sp.renderOrder = 25;
+      const sz = (o.size ?? 0.34) * (0.6 + Math.random() * 0.7);
+      const a0 = Math.random() * Math.PI * 2, rr = r * (0.35 + Math.random() * 0.7);
+      const swirl = (o.swirl ?? 2.2) * (Math.random() < 0.5 ? 1 : -1);
+      const life = dur * (0.7 + Math.random() * 0.4);
+      const st0 = delay + Math.random() * dur * 0.3;
+      this._fxAdd(life, st0, (q) => {
+        const a = a0 + swirl * q * 1.8;
+        sp.position.set(x + 0.5 + Math.cos(a) * rr * (1 - q * 0.25), topY + 0.2 + height * q + Math.sin(q * 6 + i) * 0.1, y + 0.5 + Math.sin(a) * rr * (1 - q * 0.25));
+        sp.scale.set(sz * 1.4, sz, 1);
+        sp.material.opacity = Math.sin(q * Math.PI) * 0.9;
+        sp.material.rotation = a + q * 5;
+      }, () => { this.world.remove(sp); sp.material.dispose(); });
+    }
+  }
+
+  fxBolt(x, y, o = {}) { return this.fxLightning(x, y, { ...o, branches: o.branches ?? 2, scorch: o.scorch ?? false }); }
 
   _initMotes() {
     this.motes = [];
@@ -1459,7 +2050,7 @@ export class BattleScene {
       const sp = this._makeGlowSprite(col, defs.size[0] + Math.random() * (defs.size[1] - defs.size[0]));
       sp.position.set(Math.random() * W, 0.4 + Math.random() * 2.8, Math.random() * H);
       sp.material.opacity = 0.25 + Math.random() * 0.35;
-      this.scene.add(sp);
+      this.world.add(sp);
       this.motes.push({
         sp, vx: defs.vx[0] + Math.random() * (defs.vx[1] - defs.vx[0]), vy: defs.vy[0] + Math.random() * (defs.vy[1] - defs.vy[0]),
         ph: Math.random() * 6.28, base: sp.material.opacity
@@ -1501,14 +2092,14 @@ export class BattleScene {
         const f = this.fireTiles[Math.floor(Math.random() * this.fireTiles.length)];
         const sp = this._makeGlowSprite(Math.random() < 0.5 ? '#FF8A2C' : '#FFD45C', 0.28 + Math.random() * 0.3);
         sp.position.set(f.x + 0.15 + Math.random() * 0.7, f.topY + 0.15, f.y + 0.15 + Math.random() * 0.7);
-        this.scene.add(sp);
+        this.world.add(sp);
         const vy = 0.9 + Math.random() * 0.8, vx = (Math.random() - 0.5) * 0.3;
         const fx = { sprite: sp, life: 0, dur: 620 + Math.random() * 300, update: (d, p) => {
           sp.position.y += vy * d; sp.position.x += vx * d;
           sp.material.opacity = 0.85 * (1 - p);
           sp.scale.setScalar((0.3 + Math.random() * 0.3) * (1 - p * 0.5));
-        }, dispose: () => { this.scene.remove(sp); sp.material.dispose(); } };
-        this.effects.push(fx);
+        }, dispose: () => { this.world.remove(sp); sp.material.dispose(); } };
+        this._pushFx(fx);
       }
     }
     // 부유 먼지/꽃잎/반딧불/불티 (테마별)
@@ -1575,33 +2166,38 @@ export class BattleScene {
 
   _disposeWorld() {
     // 이전 월드 오브젝트 정리 (전장 재시작 대비)
-    for (const m of this.tileMeshes) this.scene.remove(m);
+    if (!this.world) this.world = new THREE.Group(); // 초기 호출 안전용(씬에는 붙이지 않음)
+    for (const m of this.tileMeshes) this.world.remove(m);
     this.tileMeshes = []; this.tileTops = [];
-    for (const [, rec] of this.unitSprites) { this.scene.remove(rec.sprite); this.scene.remove(rec.shadow); }
+    for (const [, rec] of this.unitSprites) { this.world.remove(rec.sprite); this.world.remove(rec.shadow); }
     this.unitSprites.clear();
-    for (const p of this.propSprites) this.scene.remove(p);
+    for (const p of this.propSprites) this.world.remove(p);
     this.propSprites = [];
     for (const f of this.effects) f.dispose();
     this.effects = [];
-    if (this.gridLines) { this.scene.remove(this.gridLines); this.gridLines = null; }
-    if (this.ground) { this.scene.remove(this.ground); this.ground = null; }
+    if (this.gridLines) { this.world.remove(this.gridLines); this.gridLines = null; }
+    if (this.ground) { this.world.remove(this.ground); this.ground = null; }
     if (this.sun) { this.scene.remove(this.sun); this.scene.remove(this.sun.target); this.sun = null; }
     if (this.hemi) { this.scene.remove(this.hemi); this.hemi = null; }
-    if (this.fireLight) { this.scene.remove(this.fireLight); this.fireLight = null; }
+    if (this.fireLight) { this.world.remove(this.fireLight); this.fireLight = null; }
     if (this.overlayGroups) {
-      for (const kind in this.overlayGroups) for (const m of this.overlayGroups[kind]) this.scene.remove(m);
+      for (const kind in this.overlayGroups) for (const m of this.overlayGroups[kind]) this.world.remove(m);
       this.overlayGroups = null;
     }
-    if (this.pathDots) { for (const d of this.pathDots) this.scene.remove(d); this.pathDots = []; }
-    if (this.hoverMesh) { this.scene.remove(this.hoverMesh); this.hoverMesh = null; }
-    if (this.cursorSprite) { this.scene.remove(this.cursorSprite); this.cursorSprite = null; }
-    if (this.motes) { for (const m of this.motes) this.scene.remove(m.sp); this.motes = []; }
-    if (this.tileDecals) { for (const d of this.tileDecals) this.scene.remove(d); this.tileDecals = []; }
+    if (this.pathDots) { for (const d of this.pathDots) this.world.remove(d); this.pathDots = []; }
+    if (this.hoverMesh) { this.world.remove(this.hoverMesh); this.hoverMesh = null; }
+    if (this.cursorSprite) { this.world.remove(this.cursorSprite); this.cursorSprite = null; }
+    if (this.motes) { for (const m of this.motes) this.world.remove(m.sp); this.motes = []; }
+    if (this.tileDecals) { for (const d of this.tileDecals) this.world.remove(d); this.tileDecals = []; }
     this.fireTiles = [];
+    // v0.2.9: 월드 그룹 자체를 씬에서 분리(다음 buildWorld 에서 새로 만든다)
+    if (this.world && this.world.parent === this.scene) this.scene.remove(this.world);
+    this.world = null;
   }
 
   dispose() {
     this.stop();
+    if (this._rotTween) { cancelAnimationFrame(this._rotTween); this._rotTween = null; }
     this._disposeWorld();
     try { this.renderer.dispose(); } catch (e) { /* ignore */ }
   }

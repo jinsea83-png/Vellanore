@@ -5,7 +5,7 @@ import { BattleScene, STEP } from '../render/scene.js';
 import { FallbackScene2D } from '../render/fallback2d.js';
 import { openModal, closeModal, toast } from './modal.js';
 import { openSettings } from './settings.js';
-import { computeReachable, basicAttack, areaFor, candidateTiles, key, terrainAt, unitAt } from '../pathfind.js';
+import { computeReachable, basicAttack, areaFor, candidateTiles, key, terrainAt, unitAt, canLandAt } from '../pathfind.js';
 import { computeStats, characterOf, expNeed } from '../unit.js';
 import { t, applyI18n } from '../i18n.js';
 import { TEXT_SIZE_MULT } from '../save.js';
@@ -47,6 +47,7 @@ export class BattleUI {
     this._ptrs = new Map();
     this._gesture = null;
     this._pinch = null;
+    this.rot = 0; // v0.2.9: 맵 회전 상태 (0/1/2/3 = 0°·90°·180°·270°)
   }
 
   dispName(u) {
@@ -69,8 +70,6 @@ export class BattleUI {
     this.canvas = $('#glcanvas');
     this.fx2d = $('#fx2d');
     this.fxCtx = this.fx2d.getContext('2d');
-    this.minimap = $('#minimap-canvas');
-    this.mmCtx = this.minimap.getContext('2d');
     document.documentElement.style.setProperty('--text-size', String(TEXT_SIZE_MULT[app.settings.textSize] || TEXT_SIZE_MULT.normal));
     applyI18n($('#screen-battle'));
 
@@ -97,6 +96,8 @@ export class BattleUI {
     if (this.destroyed) return;
     this.scene.buildWorld(this.stage);
     this.scene.syncUnits([]);
+    if (this.scene.setRotation) this.scene.setRotation(this.rot, true);
+    this.updateRotLabel();
 
     this.battle = new Battle({
       save: app.save, stageId: this.stageId, stage: this.stage,
@@ -113,7 +114,6 @@ export class BattleUI {
     this.hideSub();
     this.bindInput();
     this.renderOrder();
-    this.updateMinimap();
     this.updateZoomLabel();
     this.scene.start();
     this._fxLoop();
@@ -156,6 +156,7 @@ export class BattleUI {
     await sc.load(this.stage);
     sc.buildWorld(this.stage);
     this.scene = sc; this.app.currentScene = sc; this.using2D = true;
+    if (sc.setRotation) sc.setRotation(this.rot, true);
     if (this.battle) {
       sc.syncUnits(this.battle.units);
       for (const u of this.battle.units) if (u.alive) sc.addUnit(u);
@@ -177,7 +178,6 @@ export class BattleUI {
     return {
       onStart: async (battle) => {
         for (const u of battle.units) if (u.alive) this.scene.addUnit(u);
-        this.updateMinimap();
       },
       onRoundStart: async (turn) => {
         $('#hud-turn-num').textContent = t('턴 {n}', { n: turn });
@@ -201,7 +201,6 @@ export class BattleUI {
         this.updateStatusCard(unit);
         this.updateCmds();
         this.renderOrder();
-        this.updateMinimap();
         if (unit.team === 'ally' && !unit.isNpc) {
           this.enterMoveMode();
         } else {
@@ -214,25 +213,22 @@ export class BattleUI {
         this.audioSfx('step');
         try {
           await this.scene.animateMove(unit, path, () => {
-            this.updateStatusCard(unit); this.updateMinimap();
+            this.updateStatusCard(unit);
           });
         } finally {
           // v0.2.4(이동 잔상 핫픽스): 연출 종료 후 유닛 좌표에 스프라이트/2D 레코드를 한 번 더 맞춘다(WebGL·Canvas2D 공통)
           if (this.scene.refreshUnit) this.scene.refreshUnit(unit);
-          this.updateMinimap();
         }
       },
       // v0.2.8: 좌표 확정 단일 후크 — 이동 확정(doMove)과 이동 취소(undoMove) 모두 이 경로로 렌더 캐시를 고정한다.
       onSyncUnit: (unit, x, y) => {
         if (this.scene && this.scene.refreshUnit) this.scene.refreshUnit(unit);
-        this.updateMinimap();
         this.updateStatusCard();
       },
       onAfterMove: async (unit) => {
         if (unit.team === 'ally' && !unit.isNpc && this.battle.activeUnit === unit) {
           this.enterCmdMode(unit);
         }
-        this.updateMinimap();
       },
       onAct: async (unit, target, sk, info) => {
         const el = (sk.element && sk.element !== 'none') ? sk.element : (unit.weapon && unit.weapon.element) || 'none';
@@ -321,7 +317,6 @@ export class BattleUI {
         this.scene.animateHit(def);
         this.updateStatusCard();
         this.updateBossBar();
-        this.updateMinimap();
         await sleep(110);
       },
       onHeal: async (unit, amount, label, kind) => {
@@ -343,7 +338,6 @@ export class BattleUI {
         this.audioSfx('hit');
         await this.scene.animateDeath(unit);
         if (unit.team === 'enemy') this.showBubble(unit, unit.isBoss ? t('크윽……!') : t('으윽!'));
-        this.updateMinimap();
         this.renderOrder();
         this.updateBossBar();
       },
@@ -353,7 +347,6 @@ export class BattleUI {
         this.audioSfx('join');
         toast(t('{name} 합류!', { name: this.dispName(unit) }));
         this.renderOrder();
-        this.updateMinimap();
       },
       onBossPhase: async (unit, line, heal) => {
         this.scene.shake(0.12, 420);
@@ -377,7 +370,6 @@ export class BattleUI {
         for (const u of this.battle.units) if (!this.scene.unitSprites.has(u.uid) && u.alive) this.scene.addUnit(u);
         document.documentElement.style.setProperty('--text-size', String(TEXT_SIZE_MULT[this.app.settings.textSize] || TEXT_SIZE_MULT.normal));
         this.scene.start();
-        this.updateMinimap();
         this.renderOrder();
         this.updateBossBar();
       },
@@ -406,11 +398,25 @@ export class BattleUI {
     this.reach = computeReachable(this.battle, u);
     this.scene.clearOverlays();
     this.scene.setOverlay('move', this.reach.tiles.map(t2 => [t2[0], t2[1]]));
+    // v0.2.9: 턴 시작(이동 전)부터 제자리 공격 가능 범위를 빨간 타일로 함께 표시해 바로 공격·스킬을 쓸 수 있음을 보여 준다.
+    const atkPreview = candidateTiles(this.battle, u, basicAttack(u));
+    if (atkPreview.length) this.scene.setOverlay('attack', atkPreview);
     if (this.app.settings.showThreat) this.showThreat(u);
     this.scene.setCursor(u, null);
-    this.showPrompt(t('파란 타일을 눌러 이동하거나 명령을 선택하세요'), 0);
+    this.showPrompt(t('이동하거나 공격·스킬로 바로 행동하세요'), 0);
     this.updateCmds();
     this.updateStatusCard(u);
+  }
+
+  // v0.2.9: 이동 착지 가능 판정 — 통과(dist)와 구분해 점유 타일(빨간 강조 없음)·막힌 타일에는 이동을 마칠 수 없다.
+  canMoveTo(x, y) {
+    const u = this.active;
+    if (!u || !this.reach) return false;
+    if (x === u.x && y === u.y) return false;
+    const k = key(x, y);
+    if (!this.reach.dist.has(k)) return false;
+    if (this.reach.set && !this.reach.set.has(k)) return false;
+    return canLandAt(this.battle, u, x, y);
   }
 
   showThreat(u) {
@@ -451,7 +457,7 @@ export class BattleUI {
     this.scene.clearOverlays();
     if (this.app.settings.showThreat) this.renderThreat();
     this.scene.setCursor(unit, null);
-    this.showPrompt(t('명령 선택: 공격 · 마법 · 도구 · 대기'), 0);
+    this.showPrompt(t('명령 선택: 공격 · 스킬 · 도구 · 대기'), 0);
     this.updateCmds();
     this.updateStatusCard();
   }
@@ -609,7 +615,7 @@ export class BattleUI {
     const sub = $('#hud-sub');
     sub.hidden = false; sub.innerHTML = '';
     this.mode = 'sub';
-    const head = h('div', { class: 'sub-head' }, [h('span', { text: t('마법 · MP {cur}/{max}', { cur: u.mp, max: u.maxMp }) }), h('button', { class: 'sub-close', 'data-ui': 'sub-close', 'data-interactive': '1', text: '✕', onclick: () => this.cancelMode() })]);
+    const head = h('div', { class: 'sub-head' }, [h('span', { text: t('스킬 · MP {cur}/{max}', { cur: u.mp, max: u.maxMp }) }), h('button', { class: 'sub-close', 'data-ui': 'sub-close', 'data-interactive': '1', text: '✕', onclick: () => this.cancelMode() })]);
     sub.appendChild(head);
     const list = h('div', { class: 'sub-list' });
     const skills = (u.skills || []).map(id => this.app.data.skills[id]).filter(Boolean).filter(s => s.id !== u.attackSkill);
@@ -752,6 +758,12 @@ export class BattleUI {
     if (zOut) zOut.addEventListener('click', () => { if (!this.scene) return; this.audioSfx('select'); this.scene.zoomAround(clamp(this.scene.zoom / ZOOM_STEP, ZOOM_MIN, ZOOM_MAX), 640, 360); this.updateZoomLabel(); }, sig);
     if (zReset) zReset.addEventListener('click', () => { if (!this.scene) return; this.audioSfx('ui_ok'); this.scene.resetZoom(); this.updateZoomLabel(); }, sig);
 
+    // v0.2.9: 맵 회전 버튼 — 왼쪽 90° / 오른쪽 90° / 각도 배지 탭 = 0° 초기화
+    const rotLeft = $('#rot-left'), rotRight = $('#rot-right'), rotVal = $('#rot-val');
+    if (rotLeft) rotLeft.addEventListener('click', () => { if (!this.scene) return; this.audioSfx('select'); this.setRotation(this.rot - 1); }, sig);
+    if (rotRight) rotRight.addEventListener('click', () => { if (!this.scene) return; this.audioSfx('select'); this.setRotation(this.rot + 1); }, sig);
+    if (rotVal) rotVal.addEventListener('click', () => { if (!this.scene || this.rot === 0) return; this.audioSfx('ui_ok'); this.setRotation(0); }, sig);
+
     $('#cmd-move').addEventListener('click', () => {
       if (!this.isMyTurn()) return;
       if (this.battle.moved) { toast(t('이미 이동했습니다.')); return; }
@@ -796,6 +808,21 @@ export class BattleUI {
     }, sig);
   }
 
+  // v0.2.9: 맵 회전 적용 — 장면(WebGL/Canvas2D 동일 인터페이스)의 setRotation 으로 90° 단위 회전을 적용하고 각도 배지를 갱신한다.
+  setRotation(rot) {
+    this.rot = ((Math.round(rot) % 4) + 4) % 4;
+    if (this.scene && this.scene.setRotation) this.scene.setRotation(this.rot, false);
+    if (this.scene) { this.scene.setHover(null); this.scene.setPath([]); }
+    this.updateRotLabel();
+    this.updateZoomLabel();
+  }
+  updateRotLabel() {
+    const el = $('#rot-val');
+    if (!el) return;
+    el.textContent = (this.rot * 90) + '°';
+    el.classList.toggle('on', this.rot !== 0);
+  }
+
   updateZoomLabel() {
     const el = $('#zoom-reset');
     if (!el || !this.scene) return;
@@ -820,7 +847,7 @@ export class BattleUI {
     const tile = pick ? pick.tile : null;
     this.scene.setHover(tile);
     if (!tile) { this.scene.setPath([]); this.hidePreviewText(); return; }
-    if (this.mode === 'move' && this.isMyTurn() && this.reach && this.reach.dist.has(key(tile[0], tile[1]))) {
+    if (this.mode === 'move' && this.isMyTurn() && this.canMoveTo(tile[0], tile[1])) {
       const path = [];
       let cur = key(tile[0], tile[1]);
       const start = this.reach.start;
@@ -874,21 +901,40 @@ export class BattleUI {
     const u = this.active;
     if (this.mode === 'move') {
       const k = key(tx, ty);
-      if (this.reach && this.reach.dist.has(k) && !(tx === u.x && ty === u.y)) {
+      // v0.2.9: 착지 가능 타일(빈 칸)만 이동 — dist에 있는 점유 타일(통과 가능한 아군 칸·비행 경유지)은 차단한다.
+      if (this.canMoveTo(tx, ty)) {
         this.busy = true;
         this.scene.clearPath(); this.scene.setHover(null);
         this.audioSfx('select');
-        try { await this.battle.doMove(u, tx, ty, this.reach); } finally { this.busy = false; }
+        let movedOk = false;
+        try { movedOk = await this.battle.doMove(u, tx, ty, this.reach); } finally { this.busy = false; }
         if (this.battle.ended) return;
-        this.enterCmdMode(u);
+        if (movedOk) this.enterCmdMode(u);
+        else { this.enterMoveMode(); }
       } else if (tx === u.x && ty === u.y) {
         this.audioSfx('select');
         this.enterCmdMode(u);
       } else {
         const tu = unitAt(this.battle, tx, ty);
         if (tu && tu.team === 'enemy') {
+          // v0.2.9: 이동 전(제자리)이라도 기본 공격 사거리 안의 적을 탭하면 바로 공격 대상 선택으로 들어간다.
+          const basic = basicAttack(u);
+          const atks = candidateTiles(this.battle, u, basic);
+          if (atks.some(p => p[0] === tx && p[1] === ty)) {
+            this.audioSfx('select');
+            this.enterAttackMode(basic, true);
+            return;
+          }
           // 이동 범위 밖 적 탭 → 정보 표시
           this.updateStatusCard(tu); this.scene.setCursor(null, tile); this.audioSfx('select');
+        } else if (tu) {
+          // 다른 유닛이 서 있는 타일 — 이동 불가 안내 + 정보 표시
+          if (this.reach && this.reach.dist.has(k)) { toast(t('이미 다른 유닛이 서 있는 칸입니다.'), 'warn'); this.audioSfx('error'); }
+          else this.audioSfx('ui_cancel');
+          this.updateStatusCard(tu); this.scene.setCursor(null, tile);
+        } else if (this.reach && this.reach.dist.has(k)) {
+          // 통과 그래프에는 있으나 착지 불가(막힌 지형 등)
+          toast(t('이 칸에는 이동할 수 없습니다.'), 'warn'); this.audioSfx('error');
         } else { this.audioSfx('ui_cancel'); }
       }
       return;
@@ -1033,35 +1079,6 @@ export class BattleUI {
     $('#hud-boss-hp').textContent = boss.alive ? `${boss.hp} / ${boss.maxHp}` : t('격파');
   }
 
-  updateMinimap() {
-    const ctx = this.mmCtx;
-    if (!ctx || !this.stage) return;
-    const W = this.stage.mapW, H = this.stage.mapH;
-    const cw = 160, ch = 160;
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.fillStyle = '#F3E2BF'; ctx.fillRect(0, 0, cw, ch);
-    const cell = Math.min((cw - 12) / W, (ch - 12) / H);
-    const ox = (cw - cell * W) / 2, oy = (ch - cell * H) / 2;
-    const COLORS = { grass: '#8CCB5E', dirt: '#C9A97A', wheat: '#E8C96A', forest: '#4E8A52', stairs: '#CDBFA5', stone: '#D8CCB4', water: '#5FB4E8', bridge: '#B08050', wall: '#8C7A66', rock: '#9A988E', fire: '#E07A3A' };
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const ch2 = this.stage.ground[y][x];
-      const tt = { g: 'grass', d: 'dirt', w: 'wheat', f: 'forest', s: 'stairs', o: 'stone', v: 'water', b: 'bridge', x: 'wall', r: 'rock', F: 'fire' }[ch2] || 'grass';
-      const e = Number(this.stage.elev[y][x]) || 0;
-      ctx.fillStyle = COLORS[tt] || '#8CCB5E';
-      ctx.fillRect(ox + x * cell, oy + y * cell, cell - 0.6, cell - 0.6);
-      if (e > 0) { ctx.fillStyle = 'rgba(80,60,30,' + (0.12 * e) + ')'; ctx.fillRect(ox + x * cell, oy + y * cell, cell - 0.6, cell - 0.6); }
-    }
-    // 유닛 점
-    for (const u of this.battle.units) {
-      if (!u.alive) continue;
-      const cx = ox + (u.x + 0.5) * cell, cy = oy + (u.y + 0.5) * cell;
-      ctx.beginPath();
-      ctx.fillStyle = u.team === 'ally' ? '#2E6BE6' : '#E0563E';
-      ctx.arc(cx, cy, Math.max(2.4, cell * 0.3), 0, Math.PI * 2); ctx.fill();
-      if (u === this.battle.activeUnit) { ctx.strokeStyle = '#FFD45C'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, Math.max(3.4, cell * 0.42), 0, Math.PI * 2); ctx.stroke(); }
-    }
-  }
-
   // ===================== 프롬프트/토스트/말풍선 =====================
   showPrompt(text, ms = 1400) {
     const el = $('#hud-prompt');
@@ -1194,7 +1211,8 @@ export class BattleUI {
       if (app.saveAuto) app.saveAuto();
       this.showResultModal('victory', rewards, joins, firstClear);
     } else {
-      app.audio.playBgm('event');
+      // v0.2.9: 신스 BGM 폐지 — 패배 결과에서도 실제 악기 오케스트라 MP3(ending)를 재생한다.
+      app.audio.playBgm('ending');
       app.audio.sfx('defeat');
       this.showResultModal('defeat', null, [], false);
     }

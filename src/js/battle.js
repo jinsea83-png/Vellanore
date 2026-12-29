@@ -2,7 +2,7 @@
 import DATA from './data_bundle.js';
 import { makeRng, clamp, sleep } from './util.js';
 import {
-  terrainAt, elevAt, computeReachable, buildPath, key, parseKey, unitAt,
+  terrainAt, elevAt, computeReachable, buildPath, key, parseKey, unitAt, canLandAt,
   candidateTiles, areaFor, hasLoS, basicAttack, flankOf, dirFromVector, DIR_VEC
 } from './pathfind.js';
 import { makeBattleAlly, makeBattleEnemy, computeStats, gainExp, expNeed, className, displayName } from './unit.js';
@@ -51,6 +51,8 @@ export class Battle {
         if (slotIdx < allySlots.length) pos = [allySlots[slotIdx].x, allySlots[slotIdx].y];
       }
       if (!pos) { pos = this.findFreeTile(); }
+      // v0.2.9: 다른 유닛(아군·적군)과 같은 칸에서 시작하지 않도록 이중 확인
+      if (this.units.some(u => u.x === pos[0] && u.y === pos[1])) pos = this.findFreeTile();
       used.add(key(pos[0], pos[1]));
       const u = makeBattleAlly(save, member, pos[0], pos[1]);
       u.dir = 0;
@@ -61,7 +63,10 @@ export class Battle {
       if (a.npc) {
         const member = save.party[a.id] || makeMember(save, a.id, DATA, 1);
         const tempMember = { ...member, npc: true };
-        const u = makeBattleAlly({ ...save, name: save.name }, tempMember, a.x, a.y);
+        let nx = a.x, ny = a.y;
+        // v0.2.9: NPC 아군도 이미 서 있는 유닛과 겹치지 않는 빈 칸에만 배치한다.
+        if (!canLandAt(this, null, nx, ny)) { const f = this.findFreeTile(); nx = f[0]; ny = f[1]; }
+        const u = makeBattleAlly({ ...save, name: save.name }, tempMember, nx, ny);
         u.uid = 'n_' + a.id; u.isNpc = true; u.npc = true;
         u.skills = ['aimed_shot', 'sharp_arrow'];
         u.dir = 0;
@@ -70,7 +75,10 @@ export class Battle {
     }
     // 적 배치
     for (const e of stage.enemies) {
-      const u = makeBattleEnemy(e.id, e.x, e.y, this.difficulty, e.level);
+      let ex = e.x, ey = e.y;
+      // v0.2.9: 적도 점유 타일(아군·다른 적)과 겹치지 않게 빈 칸으로 보정
+      if (!canLandAt(this, null, ex, ey)) { const f = this.findFreeTile(); ex = f[0]; ey = f[1]; }
+      const u = makeBattleEnemy(e.id, ex, ey, this.difficulty, e.level);
       this.units.push(u);
     }
   }
@@ -86,6 +94,24 @@ export class Battle {
       }
     }
     return [0, 0];
+  }
+
+  // v0.2.9: 지정 타일이 막혔을 때 주변(맨해튼 반경) 빈 타일을 찾는다 — 합류 스폰 등에 사용
+  findFreeTileNear(x, y) {
+    if (canLandAt(this, null, x, y)) return [x, y];
+    const stage = this.stage;
+    for (let r = 1; r <= 4; r++) {
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.abs(dx) + Math.abs(dy) !== r) continue;
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= stage.mapW || ny >= stage.mapH) continue;
+        const t = terrainAt(stage, nx, ny);
+        if (!t || t.block) continue;
+        if (unitAt(this, nx, ny)) continue;
+        return [nx, ny];
+      }
+    }
+    return this.findFreeTile();
   }
 
   // ---------- 유닛/스탯 보정 ----------
@@ -274,6 +300,9 @@ export class Battle {
 
   async spawnAlly(charId, x, y) {
     if (this.units.some(u => u.alive && u.charId === charId)) return null;
+    // v0.2.9: 합류 위치가 점유되어 있으면 가까운 빈 칸으로 보정한다(유닛 칸 중복 방지).
+    const free = this.findFreeTileNear(x, y);
+    x = free[0]; y = free[1];
     let member = this.save.party[charId];
     let isNew = false;
     if (!member) {
@@ -318,9 +347,15 @@ export class Battle {
   }
 
   async doMove(unit, tx, ty, reach) {
+    // v0.2.9: 통과(dist)와 착지(tiles/set)를 구분한다. dist에 들어 있는 점유 타일(통과 가능한 아군·비행 경유지)로는
+    //  이동을 마칠 수 없다. 클릭·AI·내부 호출 모두 이 단일 관문을 지나므로 유닛 칸 중복이 재발하지 않는다.
+    if (!unit || !unit.alive) return false;
+    if (tx === unit.x && ty === unit.y) return false;
     const r = reach || computeReachable(this, unit);
     const tk = key(tx, ty);
     if (!r.dist.has(tk)) return false;
+    if (!r.set || !r.set.has(tk)) return false;
+    if (!canLandAt(this, unit, tx, ty)) return false;
     const path = buildPath(r.prev, r.start, tk);
     if (!path.length) return false;
     const from = [unit.x, unit.y];
@@ -582,6 +617,9 @@ export class Battle {
   }
 
   async waitUnit(unit) {
+    // v0.2.9: 대기 시에도 다른 생존 유닛과 같은 칸에 머무르는 일이 없도록 방어한다(정상 흐름에서는 항상 단독 점유).
+    if (!unit || !unit.alive) return { ok: false };
+    if (unitAt(this, unit.x, unit.y) !== unit) return { ok: false };
     unit.guarding = true;
     const regen = Math.max(1, Math.ceil(unit.maxMp * DATA.balance.mpRegen.wait));
     const before = unit.mp;
@@ -601,10 +639,12 @@ export class Battle {
       return Promise.resolve();
     }
     const run = async () => {
+      // v0.2.9: AI도 착지 가능 타일(빈 칸)일 때만 이동한다 — dist(통과 그래프)가 아니라 reach.set + canLandAt 으로 검증해
+      //  아군·적군·비행 유닛이 같은 칸에 겹쳐 서는 일을 막는다.
       if (action.tile && (action.tile[0] !== unit.x || action.tile[1] !== unit.y)) {
         const reach = computeReachable(this, unit);
         const tk = key(action.tile[0], action.tile[1]);
-        if (reach.dist.has(tk)) {
+        if (reach.set && reach.set.has(tk) && canLandAt(this, unit, action.tile[0], action.tile[1])) {
           await this.doMove(unit, action.tile[0], action.tile[1], reach);
         }
       }

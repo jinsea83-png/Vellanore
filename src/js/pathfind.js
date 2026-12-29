@@ -62,6 +62,19 @@ export function unitAt(battle, x, y) {
   return null;
 }
 
+// v0.2.9: 착지(이동 종료·대기) 가능 판정 — 통과(pass-through)와 별개로, 다른 유닛이 서 있는 타일에는
+//  어떤 유닛(아군·적군·비행 포함)도 이동을 마치거나 머무를 수 없다. 제자리(자기 타일)도 착지 대상이 아니다.
+export function canLandAt(battle, unit, x, y) {
+  const stage = battle && battle.stage;
+  if (!stage) return false;
+  if (x < 0 || y < 0 || x >= stage.mapW || y >= stage.mapH) return false;
+  const t = terrainAt(stage, x, y);
+  if (!t || t.block) return false;
+  const occ = unitAt(battle, x, y);
+  if (occ) return false; // 생존 유닛이 점유한 타일(자기 자신 포함)은 착지 불가
+  return true;
+}
+
 // 다익스트라 탐색
 export function computeReachable(battle, unit) {
   const stage = battle.stage;
@@ -101,7 +114,10 @@ export function computeReachable(battle, unit) {
     }
   }
   // 착지 가능 타일: 점유되지 않았고, 통과 불가 지형(바위·건물)이 아닌 곳
+  //  v0.2.9: dist는 통과 경로 그래프(아군 타일 통과·비행 통과 포함)이고, tiles/set은 "실제로 이동을 마칠 수 있는"
+  //  타일만 담는다. 강조 표시·클릭·AI·doMove 모두 이 set을 기준으로 검증해 유닛 칸 중복을 원천 차단한다.
   const tiles = [];
+  const set = new Set();
   for (const [k, d] of dist) {
     if (k === start) continue;
     const [x, y] = parseKey(k);
@@ -109,10 +125,11 @@ export function computeReachable(battle, unit) {
     if (!t) continue;
     if (t.block) continue; // 바위·건물에는 착지 불가 (비행 포함)
     const occ = unitAt(battle, x, y);
-    if (occ) continue;
+    if (occ) continue; // 아군·적군·비행 불문 점유 타일에는 착지 불가
     tiles.push([x, y, d]);
+    set.add(k);
   }
-  return { dist, prev, tiles, start };
+  return { dist, prev, tiles, set, start };
 }
 
 export function buildPath(prev, startKey, targetKey) {

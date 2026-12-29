@@ -34,10 +34,10 @@
         <img class="bg-bleed bg-blur" src="./assets/title.webp" alt="" />
         <img class="bg-fit" src="./assets/title.webp" alt="벨라노어 연대기" />
         <div class="title-shade"></div>
-        <button id="btn-title-new" class="btn btn-title btn-title-1" data-ui="title-new" data-anchor="BC" data-interactive data-i18n="새로 시작">새로 시작</button>
-        <button id="btn-title-continue" class="btn btn-title btn-title-2" data-ui="title-continue" data-anchor="BC" data-interactive data-i18n="이어하기">이어하기</button>
-        <button id="btn-title-settings" class="btn btn-title btn-title-3" data-ui="title-settings" data-anchor="BC" data-interactive data-i18n="설정">설정</button>
-        <div id="title-version" data-ui="title-version" data-anchor="BR" data-i18n="v0.2.8">v0.2.8</div>
+        <button id="btn-title-new" class="btn btn-title btn-title-1" data-ui="title-new" data-anchor="BC" data-interactive data-i18n="새로 시작" data-i18n-title="새로 시작">새로 시작</button>
+        <button id="btn-title-continue" class="btn btn-title btn-title-2" data-ui="title-continue" data-anchor="BC" data-interactive data-i18n="이어하기" data-i18n-title="이어하기">이어하기</button>
+        <button id="btn-title-settings" class="btn btn-title btn-title-3" data-ui="title-settings" data-anchor="BC" data-interactive data-i18n="설정" data-i18n-title="설정">설정</button>
+        <div id="title-version" data-ui="title-version" data-anchor="BR" data-i18n="v0.2.9">v0.2.9</div>
         <div id="title-copy" data-ui="title-copy" data-anchor="BL">© 2026 VELLANOR Project</div>
       </section>
 
@@ -140,9 +140,10 @@
             <div class="hud-boss-name"><span id="hud-boss-name">보스</span><span id="hud-boss-phase">페이즈 1</span></div>
             <div class="hud-boss-bar"><div id="hud-boss-fill"></div><span id="hud-boss-hp">0 / 0</span></div>
           </div>
-          <div id="hud-minimap" class="hud-minimap" data-ui="hud-minimap" data-anchor="TR">
-            <canvas id="minimap-canvas" width="160" height="160"></canvas>
-            <div class="hud-minimap-label" data-i18n="미니맵">미니맵</div>
+          <div id="hud-rot" class="hud-rot" data-ui="hud-rot" data-anchor="TR">
+            <button id="rot-left" class="rot-btn" data-ui="rot-left" data-interactive title="맵 왼쪽 회전" data-i18n-title="맵 왼쪽 회전" aria-label="맵 왼쪽 회전">↺</button>
+            <button id="rot-val" class="rot-btn rot-val" data-ui="rot-val" data-interactive title="맵 회전 초기화 (0°)" data-i18n-title="맵 회전 초기화" aria-label="맵 회전 초기화">0°</button>
+            <button id="rot-right" class="rot-btn" data-ui="rot-right" data-interactive title="맵 오른쪽 회전" data-i18n-title="맵 오른쪽 회전" aria-label="맵 오른쪽 회전">↻</button>
           </div>
           <div id="hud-zoom" class="hud-zoom" data-ui="hud-zoom" data-anchor="TR">
             <button id="zoom-out" class="zoom-btn" data-ui="zoom-out" data-interactive title="맵 축소" data-i18n-title="맵 축소" aria-label="맵 축소">−</button>
@@ -161,12 +162,12 @@
           </div>
           <div id="hud-sub" class="panel hud-sub" data-ui="hud-sub" data-anchor="BR" hidden></div>
           <div id="hud-cmds" class="hud-cmds" data-ui="hud-cmds" data-anchor="BR">
-            <button id="cmd-move" class="cmd-btn" data-ui="cmd-move" data-anchor="BR" data-interactive><span class="cmd-ico">✦</span><span class="cmd-label" data-i18n="이동">이동</span></button>
-            <button id="cmd-undo" class="cmd-btn cmd-undo" data-ui="cmd-undo" data-anchor="BR" data-interactive hidden><span class="cmd-ico">↩</span><span class="cmd-label" data-i18n="되돌리기">되돌리기</span></button>
-            <button id="cmd-attack" class="cmd-btn" data-ui="cmd-attack" data-anchor="BR" data-interactive><span class="cmd-ico">‡</span><span class="cmd-label" data-i18n="공격">공격</span></button>
-            <button id="cmd-magic" class="cmd-btn" data-ui="cmd-magic" data-anchor="BR" data-interactive><span class="cmd-ico">✧</span><span class="cmd-label" data-i18n="마법">마법</span></button>
-            <button id="cmd-item" class="cmd-btn" data-ui="cmd-item" data-anchor="BR" data-interactive><span class="cmd-ico">✚</span><span class="cmd-label" data-i18n="도구">도구</span></button>
-            <button id="cmd-wait" class="cmd-btn" data-ui="cmd-wait" data-anchor="BR" data-interactive><span class="cmd-ico">⌛</span><span class="cmd-label" data-i18n="대기">대기</span></button>
+            <button id="cmd-move" class="cmd-btn" data-ui="cmd-move" data-anchor="BR" data-interactive data-i18n-title="이동"><span class="cmd-label" data-i18n="이동">이동</span></button>
+            <button id="cmd-undo" class="cmd-btn cmd-undo" data-ui="cmd-undo" data-anchor="BR" data-interactive hidden data-i18n-title="되돌리기"><span class="cmd-label" data-i18n="되돌리기">되돌리기</span></button>
+            <button id="cmd-attack" class="cmd-btn" data-ui="cmd-attack" data-anchor="BR" data-interactive data-i18n-title="공격"><span class="cmd-label" data-i18n="공격">공격</span></button>
+            <button id="cmd-magic" class="cmd-btn" data-ui="cmd-magic" data-anchor="BR" data-interactive data-i18n-title="스킬"><span class="cmd-label" data-i18n="스킬">스킬</span></button>
+            <button id="cmd-item" class="cmd-btn" data-ui="cmd-item" data-anchor="BR" data-interactive data-i18n-title="도구"><span class="cmd-label" data-i18n="도구">도구</span></button>
+            <button id="cmd-wait" class="cmd-btn" data-ui="cmd-wait" data-anchor="BR" data-interactive data-i18n-title="대기"><span class="cmd-label" data-i18n="대기">대기</span></button>
           </div>
           <div id="hud-toast" class="hud-toast" data-ui="hud-toast" data-anchor="BC"></div>
           <div id="hud-prompt" class="hud-prompt" data-ui="hud-prompt" data-anchor="BC"></div>

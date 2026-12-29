@@ -89,6 +89,49 @@ function fireStep(scene, st, ctx) {
     case 'bolt':
       if (has('fxBolt')) for (const p of tilesFor(st.at, ctx)) scene.fxBolt(p.x, p.y, o);
       break;
+    // ---------- v0.2.9: 화려화된 스킬 VFX 스텝 ----------
+    case 'swordwave':
+      if (has('fxSwordWave')) scene.fxSwordWave(refTile(st.from || 'c', ctx), refTile(st.to || 't', ctx), o);
+      break;
+    case 'combo':
+      if (has('fxCombo')) for (const p of tilesFor(st.at, ctx)) scene.fxCombo(p.x, p.y, o);
+      break;
+    case 'fireball':
+      if (has('fxFireball')) for (const p of tilesFor(st.at, ctx)) scene.fxFireball(p.x, p.y, o);
+      break;
+    case 'shards':
+      if (has('fxShards')) for (const p of tilesFor(st.at, ctx)) scene.fxShards(p.x, p.y, o);
+      break;
+    case 'frost':
+      if (has('fxFrost')) for (const p of tilesFor(st.at, ctx)) scene.fxFrost(p.x, p.y, o);
+      break;
+    case 'mist':
+      if (has('fxMist')) for (const p of tilesFor(st.at, ctx)) scene.fxMist(p.x, p.y, o);
+      break;
+    case 'lightning':
+      if (has('fxLightning')) for (const p of tilesFor(st.at, ctx)) scene.fxLightning(p.x, p.y, o);
+      break;
+    case 'arc':
+      if (has('fxArc')) scene.fxArc(refTile(st.from || 'c', ctx), refTile(st.to || 't', ctx), o);
+      break;
+    case 'scorch':
+      if (has('fxScorch')) for (const p of tilesFor(st.at, ctx)) scene.fxScorch(p.x, p.y, o);
+      break;
+    case 'circle':
+      if (has('fxCircle')) for (const p of tilesFor(st.at, ctx)) scene.fxCircle(p.x, p.y, o);
+      break;
+    case 'pulse':
+      if (has('fxAuraPulse')) for (const p of tilesFor(st.at, ctx)) scene.fxAuraPulse(p.x, p.y, o);
+      break;
+    case 'sparkle':
+      if (has('fxSparkle')) for (const p of tilesFor(st.at, ctx)) scene.fxSparkle(p.x, p.y, o);
+      break;
+    case 'embers':
+      if (has('fxEmbers')) for (const p of tilesFor(st.at, ctx)) scene.fxEmbers(p.x, p.y, o);
+      break;
+    case 'leaves':
+      if (has('fxLeaves')) for (const p of tilesFor(st.at, ctx)) scene.fxLeaves(p.x, p.y, o);
+      break;
     default: break;
   }
 }

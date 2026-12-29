@@ -22,6 +22,22 @@ import xml.etree.ElementTree as ET
 
 APP_NAME = '벨라노어 연대기'
 PKG = 'com.vellanor.chronicle'
+# v0.2.9: 앱 버전 — package.json 의 version / androidVersionCode 에서 읽고, 없으면 아래 기본값 사용
+APP_VERSION_NAME = '0.2.9'
+APP_VERSION_CODE = 11
+PUBLISH_ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+def _load_version():
+    global APP_VERSION_NAME, APP_VERSION_CODE
+    try:
+        import json
+        pj = json.loads((PUBLISH_ROOT / 'package.json').read_text(encoding='utf-8'))
+        if pj.get('version'): APP_VERSION_NAME = str(pj['version'])
+        if pj.get('androidVersionCode') is not None: APP_VERSION_CODE = int(pj['androidVersionCode'])
+    except Exception:
+        pass
+
+_load_version()
 BG = '#15233F'
 BG_DARK = '#0E1A30'
 
@@ -35,6 +51,7 @@ ROOT = resolve_root(sys.argv[1:])
 ANDROID = ROOT / 'android'
 RES = ANDROID / 'app' / 'src' / 'main' / 'res'
 MANIFEST = ANDROID / 'app' / 'src' / 'main' / 'AndroidManifest.xml'
+GRADLE = ANDROID / 'app' / 'build.gradle'
 ICON = ROOT / 'resources' / 'icon.png'
 SPLASH = ROOT / 'resources' / 'splash.png'            # v2.6: 2732×2732 정사각 스플래시 마스터
 SPLASH_ICON = ROOT / 'resources' / 'splash_icon.png'  # v2.6: Android 12+ windowSplashScreenAnimatedIcon (1024, 투명 여백 크레스트)
@@ -154,6 +171,22 @@ def patch_launch_style(s):
     launch += [f'        <item name="{k}">{v}</item>' for k, v in SPLASH_STYLE_ITEMS.items()]
     launch.append('    </style>')
     return s.replace('</resources>', '\n' + '\n'.join(launch) + '\n</resources>')
+
+def patch_build_gradle():
+    # v0.2.9: versionName / versionCode 명시 주입 — Capacitor android/ 템플릿의 build.gradle 을 패치한다
+    if not GRADLE.exists():
+        print('[warn] android/app/build.gradle 없음 — 버전 주입 건너뜀')
+        return
+    s = GRADLE.read_text(encoding='utf-8')
+    orig = s
+    if re.search(r'versionName\s+"[^"]*"', s):
+        s = re.sub(r'versionName\s+"[^"]*"', f'versionName "{APP_VERSION_NAME}"', s)
+    if re.search(r'versionCode\s+\d+', s):
+        s = re.sub(r'versionCode\s+\d+', f'versionCode {APP_VERSION_CODE}', s)
+    if s != orig:
+        GRADLE.write_text(s, encoding='utf-8')
+    print(f'[ok] build.gradle — versionName "{APP_VERSION_NAME}" / versionCode {APP_VERSION_CODE}')
+
 
 def patch_strings():
     p = RES / 'values' / 'strings.xml'
@@ -306,13 +339,16 @@ MOCK_STRINGS = '''<?xml version="1.0" encoding="utf-8"?>
 '''
 
 def mock_test():
-    global ROOT, ANDROID, RES, MANIFEST, ICON, SPLASH, SPLASH_ICON
+    global ROOT, ANDROID, RES, MANIFEST, ICON, SPLASH, SPLASH_ICON, GRADLE
     tmp = pathlib.Path(tempfile.mkdtemp(prefix='vellanor-android-mock-'))
     try:
         ROOT = tmp
         ANDROID = tmp / 'android'
         RES = ANDROID / 'app' / 'src' / 'main' / 'res'
         MANIFEST = ANDROID / 'app' / 'src' / 'main' / 'AndroidManifest.xml'
+        GRADLE = ANDROID / 'app' / 'build.gradle'
+        GRADLE.parent.mkdir(parents=True, exist_ok=True)
+        GRADLE.write_text('android {\n    defaultConfig {\n        versionName "1.0"\n        versionCode 1\n    }\n}\n', encoding='utf-8')
         ICON = tmp / 'resources' / 'icon.png'
         SPLASH = tmp / 'resources' / 'splash.png'
         SPLASH_ICON = tmp / 'resources' / 'splash_icon.png'
@@ -342,7 +378,7 @@ def mock_test():
         else:
             from PIL import Image
             Image.new('RGBA', (1024, 1024), (0, 0, 0, 0)).save(SPLASH_ICON)
-        patch_manifest(); patch_styles(); patch_strings(); make_icons(); make_splashes(); make_splash_icons()
+        patch_manifest(); patch_styles(); patch_strings(); patch_build_gradle(); make_icons(); make_splashes(); make_splash_icons()
         # ---- 검증 ----
         m = MANIFEST.read_text(encoding='utf-8')
         assert 'android:screenOrientation="sensorLandscape"' in m, 'sensorLandscape 누락'
@@ -370,7 +406,11 @@ def mock_test():
         assert 'AppTheme.NoActionBarLaunch' in st and 'Theme.SplashScreen' in st, 'launch 테마 누락'
         assert 'android:background' in st and '@drawable/splash' in st, '레거시 스플래시 background 누락'
         # idempotency — 두 번째 실행에서도 항목이 중복 삽입되지 않는다
-        patch_manifest(); patch_styles(); patch_strings(); make_icons(); make_splashes(); make_splash_icons()
+        patch_manifest(); patch_styles(); patch_strings(); patch_build_gradle(); make_icons(); make_splashes(); make_splash_icons()
+        gs = GRADLE.read_text(encoding='utf-8')
+        assert 'versionName "' + APP_VERSION_NAME + '"' in gs, 'versionName 주입 실패'
+        assert 'versionCode ' + str(APP_VERSION_CODE) in gs, 'versionCode 주입 실패'
+        assert gs.count('versionCode') == 1 and gs.count('versionName') == 1, '버전 항목 중복'
         st2 = (RES / 'values' / 'styles.xml').read_text(encoding='utf-8')
         ET.parse(RES / 'values' / 'styles.xml')
         for k in SPLASH_STYLE_ITEMS:
@@ -409,6 +449,7 @@ if __name__ == '__main__':
     patch_manifest()
     patch_styles()
     patch_strings()
+    patch_build_gradle()
     make_icons()
     make_splashes()
     make_splash_icons()

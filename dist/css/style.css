@@ -122,18 +122,28 @@ button:focus { outline: none; }
 
 /* ---------- 타이틀 ---------- */
 .title-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(15, 25, 48, 0.0) 55%, rgba(15, 25, 48, 0.34) 100%); }
-/* 타이틀 버튼 — 배경 이미지에 구워진 버튼(샤프 버튼 3종)을 빈틈없이 덮는 불투명 버튼 (비활성 이중 음영 제거) */
+/* v0.2.9: 타이틀 메인 메뉴 — 풀블리드 아트(100% 채움). 라벨 텍스트는 이미지 아트에 직접 구워 넣음(언어별 3종).
+   DOM 텍스트는 시각적으로 숨기고(data-i18n 은 유지) 접근성 이름은 aria-label/data-i18n-title 로 제공. CSS 텍스트 스트로크 미사용. */
 .btn-title {
   position: absolute; z-index: 3; width: 218px; height: 72px; border-radius: 12px; padding: 0;
-  font-size: 26px; background: linear-gradient(180deg, #3A5688 0%, #263F6C 48%, #16263F 100%);
-  border: 3px solid var(--gold-2); color: var(--goldtext);
-  box-shadow: 0 0 0 2px #5c3d10, inset 0 0 0 2px rgba(255, 236, 180, 0.3), inset 0 3px 0 rgba(160, 200, 255, 0.18), 0 5px 12px rgba(0, 0, 0, 0.5);
-  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.6);
+  background-color: #1E3058; background-size: cover; background-position: center; background-repeat: no-repeat;
+  border: 3px solid var(--gold-2); color: transparent; font-size: 0; line-height: 0; letter-spacing: 0; text-indent: 0;
+  text-shadow: none; -webkit-text-stroke: 0; text-decoration: none; overflow: hidden;
+  box-shadow: 0 0 0 2px #5c3d10, inset 0 0 0 2px rgba(255, 236, 180, 0.32), 0 5px 12px rgba(0, 0, 0, 0.55);
 }
-.btn-title:hover { filter: brightness(1.08); }
-.btn-title-1 { left: 298px; top: 630px; background: linear-gradient(180deg, #FBE7A8 0%, #F6D377 38%, #DDA53A 72%, #C98A1F 100%); color: #3A2408; border-color: #FFE9A8; box-shadow: 0 0 0 2px #7A5014, inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(120, 70, 10, 0.3), 0 5px 12px rgba(0, 0, 0, 0.45); text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6); }
+.btn-title:hover { filter: brightness(1.1); }
+.btn-title-1 { left: 298px; top: 630px; }
 .btn-title-2 { left: 525px; top: 630px; }
 .btn-title-3 { left: 761px; top: 630px; }
+#btn-title-new { background-image: url(../assets/ui/ko/title_new.webp); }
+#btn-title-continue { background-image: url(../assets/ui/ko/title_continue.webp); }
+#btn-title-settings { background-image: url(../assets/ui/ko/title_settings.webp); }
+html[lang="en"] #btn-title-new { background-image: url(../assets/ui/en/title_new.webp); }
+html[lang="en"] #btn-title-continue { background-image: url(../assets/ui/en/title_continue.webp); }
+html[lang="en"] #btn-title-settings { background-image: url(../assets/ui/en/title_settings.webp); }
+html[lang="ja"] #btn-title-new { background-image: url(../assets/ui/ja/title_new.webp); }
+html[lang="ja"] #btn-title-continue { background-image: url(../assets/ui/ja/title_continue.webp); }
+html[lang="ja"] #btn-title-settings { background-image: url(../assets/ui/ja/title_settings.webp); }
 /* 비활성: 불투명한 회색 남색으로만 표현하고 투명도는 낮추지 않는다 (뒤 배경 문구 비침 0) */
 .btn-title:disabled, .btn-title.disabled { filter: grayscale(0.85) brightness(0.62); opacity: 1; }
 #title-version { position: absolute; right: 20px; bottom: 14px; z-index: 3; color: #FFF6E0; font-size: 15px; font-weight: 700; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.8); opacity: 0.9; }
@@ -450,12 +460,15 @@ input[type=range].vol { width: 220px; height: 28px; accent-color: #C9962E; touch
 #hud-boss-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: linear-gradient(180deg, #FF8A6A 0%, #E0563E 50%, #A8301C 100%); transition: width 0.2s ease; }
 #hud-boss-hp { position: absolute; right: 8px; top: 0; bottom: 0; display: flex; align-items: center; font-size: 13px; font-weight: 800; color: #FFF6E0; text-shadow: 0 1px 2px #000; }
 
-.hud-minimap { position: absolute; left: 1036px; top: 12px; width: 160px; height: 160px; border-radius: 10px; overflow: hidden; border: 2px solid var(--gold); background: rgba(251, 242, 222, 0.94); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
-.hud-minimap canvas { display: block; width: 160px; height: 160px; }
-.hud-minimap-label { position: absolute; right: 6px; bottom: 3px; font-size: 11px; font-weight: 800; color: #6b5a3a; opacity: 0.85; }
+/* v0.2.9: 미니맵 제거 — 우상단은 회전(↺ 0° ↻) + ⚙ 설정 버튼, 그 아래 줌 컨트롤만 남긴다 */
+.hud-rot { position: absolute; left: 1016px; top: 12px; width: 180px; height: 56px; display: flex; gap: 6px; z-index: 4; }
+.rot-btn { width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(180deg, #FBF3E2 0%, #F0E0BC 55%, #E2C894 100%); border: 2px solid var(--gold); color: var(--navy); font-family: var(--font-serif); font-weight: 900; font-size: 26px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #6b4612, inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 3px 7px rgba(0, 0, 0, 0.4); position: relative; padding: 0; }
+.rot-btn:active { transform: scale(0.94); }
+.rot-btn.rot-val { font-family: var(--font-sans); font-size: 17px; font-weight: 900; letter-spacing: -0.4px; background: linear-gradient(180deg, #3A5688 0%, var(--navy-3) 45%, var(--navy-4) 100%); color: var(--goldtext); border-color: var(--gold-2); }
+.rot-btn.rot-val.on { background: linear-gradient(180deg, #FBE7A8 0%, #F6D377 45%, #C98A1F 100%); color: #3A2408; box-shadow: 0 0 0 2px #FFE9A8, 0 0 12px rgba(255, 212, 92, 0.65), 0 3px 7px rgba(0, 0, 0, 0.4); }
 .hud-gear { position: absolute; left: 1208px; top: 12px; width: 56px; height: 56px; font-size: 26px; z-index: 3; }
-/* 맵 줌 컨트롤 — 미니맵(우상단, 하단 172) 아래 · 전술 커맨드(상단 396) 위 여백에 컴팩트 배치 */
-.hud-zoom { position: absolute; left: 1104px; top: 184px; width: 144px; height: 44px; display: flex; gap: 6px; z-index: 4; }
+/* 맵 줌 컨트롤 — 우상단 회전·설정 버튼 바로 아래, 전술 커맨드(상단 396) 위 여백에 컴팩트 배치 */
+.hud-zoom { position: absolute; left: 1120px; top: 80px; width: 144px; height: 44px; display: flex; gap: 6px; z-index: 4; }
 .zoom-btn { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(180deg, #FBF3E2 0%, #F0E0BC 55%, #E2C894 100%); border: 2px solid var(--gold); color: var(--navy); font-family: var(--font-serif); font-weight: 900; font-size: 24px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #6b4612, inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 3px 7px rgba(0, 0, 0, 0.4); position: relative; padding: 0; }
 .zoom-btn:active { transform: scale(0.94); }
 .zoom-btn::after { content: ''; position: absolute; inset: -6px; }
@@ -480,24 +493,45 @@ input[type=range].vol { width: 220px; height: 28px; accent-color: #C9962E; touch
 .hud-status-terrain { font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .hud-cmds { position: absolute; left: 1064px; top: 396px; width: 200px; display: flex; flex-direction: column; gap: 8px; }
+/* v0.2.9: 전투 커맨드 — 풀블리드 아트(100% 채움). 라벨은 이미지 아트에 직접 굽고(언어별 3종) DOM 텍스트는 시각적으로만 숨김.
+   별도 아이콘 요소 없음 · CSS 텍스트 스트로크 미사용(한글 각짐 방지) · 접근성 이름은 aria-label/data-i18n-title. */
 .cmd-btn {
-  position: relative; height: 56px; width: 200px; border-radius: 11px;
-  background: linear-gradient(180deg, #FBF3E2 0%, #F0E0BC 55%, #E2C894 100%);
-  border: 2px solid var(--gold); color: var(--navy);
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  font-family: var(--font-serif); font-weight: 800; font-size: 23px;
-  box-shadow: 0 0 0 2px #6b4612, inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 4px 8px rgba(0, 0, 0, 0.4);
-  transition: transform 0.07s ease;
+  position: relative; height: 56px; width: 200px; border-radius: 11px; overflow: hidden;
+  background-color: #1E3058; background-size: cover; background-position: center; background-repeat: no-repeat;
+  border: 2px solid var(--gold); color: #FFF8E8;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-weight: 900; font-size: 25px; letter-spacing: 1px;
+  box-shadow: 0 0 0 2px #6b4612, inset 0 2px 0 rgba(255, 255, 255, 0.28), 0 4px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.07s ease, filter 0.1s ease;
 }
+.cmd-btn[data-ui="cmd-move"] { background-image: url(../assets/ui/ko/cmd_move.webp); }
+.cmd-btn[data-ui="cmd-undo"] { background-image: url(../assets/ui/ko/cmd_undo.webp); }
+.cmd-btn[data-ui="cmd-attack"] { background-image: url(../assets/ui/ko/cmd_attack.webp); }
+.cmd-btn[data-ui="cmd-magic"] { background-image: url(../assets/ui/ko/cmd_skill.webp); }
+.cmd-btn[data-ui="cmd-item"] { background-image: url(../assets/ui/ko/cmd_item.webp); }
+.cmd-btn[data-ui="cmd-wait"] { background-image: url(../assets/ui/ko/cmd_wait.webp); }
+html[lang="en"] .cmd-btn[data-ui="cmd-move"] { background-image: url(../assets/ui/en/cmd_move.webp); }
+html[lang="en"] .cmd-btn[data-ui="cmd-undo"] { background-image: url(../assets/ui/en/cmd_undo.webp); }
+html[lang="en"] .cmd-btn[data-ui="cmd-attack"] { background-image: url(../assets/ui/en/cmd_attack.webp); }
+html[lang="en"] .cmd-btn[data-ui="cmd-magic"] { background-image: url(../assets/ui/en/cmd_skill.webp); }
+html[lang="en"] .cmd-btn[data-ui="cmd-item"] { background-image: url(../assets/ui/en/cmd_item.webp); }
+html[lang="en"] .cmd-btn[data-ui="cmd-wait"] { background-image: url(../assets/ui/en/cmd_wait.webp); }
+html[lang="ja"] .cmd-btn[data-ui="cmd-move"] { background-image: url(../assets/ui/ja/cmd_move.webp); }
+html[lang="ja"] .cmd-btn[data-ui="cmd-undo"] { background-image: url(../assets/ui/ja/cmd_undo.webp); }
+html[lang="ja"] .cmd-btn[data-ui="cmd-attack"] { background-image: url(../assets/ui/ja/cmd_attack.webp); }
+html[lang="ja"] .cmd-btn[data-ui="cmd-magic"] { background-image: url(../assets/ui/ja/cmd_skill.webp); }
+html[lang="ja"] .cmd-btn[data-ui="cmd-item"] { background-image: url(../assets/ui/ja/cmd_item.webp); }
+html[lang="ja"] .cmd-btn[data-ui="cmd-wait"] { background-image: url(../assets/ui/ja/cmd_wait.webp); }
 .cmd-btn[hidden] { display: none; }
 .cmd-btn::after { content: ''; position: absolute; inset: -12px; }
-/* v0.2.8: 이동 취소(되돌리기) 버튼 — .cmd-btn 과 같은 200×56 슬롯·스타일 계열, 금빛 강조만 더한다 */
-.cmd-btn.cmd-undo { background: linear-gradient(180deg, #FFF3D6 0%, #F7D998 55%, #E2B45E 100%); border-color: #FFD45C; color: #4A2E08; }
+/* 라벨 DOM 텍스트: 시각적으로만 숨기고(스크린리더·i18n 갱신용) 이미지 아트 라벨이 화면에 보인다 */
+.cmd-btn .cmd-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* v0.2.8: 이동 취소(되돌리기) 버튼 — 같은 200×56 슬롯, 금빛 테두리로 강조 */
+.cmd-btn.cmd-undo { border-color: #FFD45C; box-shadow: 0 0 0 2px #6b4612, 0 0 10px rgba(255, 212, 92, 0.55), 0 4px 8px rgba(0, 0, 0, 0.45); }
 .cmd-btn:active { transform: scale(0.97); }
-.cmd-btn.on { background: linear-gradient(180deg, #FBE7A8 0%, #F6D377 45%, #C98A1F 100%); color: #3A2408; box-shadow: 0 0 0 2px #FFE9A8, 0 0 14px rgba(255, 212, 92, 0.7), 0 4px 8px rgba(0, 0, 0, 0.4); }
-.cmd-btn.disabled { filter: grayscale(0.75) brightness(0.88); opacity: 0.72; }
-.cmd-btn .cmd-ico { font-size: 20px; width: 24px; text-align: center; }
-.cmd-btn .cmd-mp { font-family: var(--font-sans); font-size: 13px; font-weight: 800; color: #1E4F8A; position: absolute; right: 8px; top: 5px; }
+.cmd-btn.on { border-color: #FFE9A8; box-shadow: 0 0 0 2px #FFE9A8, 0 0 14px rgba(255, 212, 92, 0.75), 0 4px 8px rgba(0, 0, 0, 0.4); filter: brightness(1.12) saturate(1.1); }
+.cmd-btn.disabled { filter: grayscale(0.75) brightness(0.82); opacity: 0.72; }
+.cmd-btn .cmd-mp { font-family: var(--font-sans); font-size: 13px; font-weight: 800; color: #FFF3C4; position: absolute; right: 8px; top: 5px; z-index: 1; text-shadow: 0 1px 2px #000; }
 
 .hud-sub { left: 784px; top: 396px; width: 268px; height: 312px; padding: 6px; z-index: 12; }
 .hud-sub[hidden] { display: none; }

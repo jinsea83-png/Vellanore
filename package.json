@@ -1,8 +1,8 @@
 {
   "name": "vellanor-chronicle",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "private": true,
-  "description": "《벨라노어 연대기 (VELLANOR)》 v2.8 — 이동 취소(Undo Move: 행동 확정 전 출발 타일 복귀) (v2.7 풀블리드 스플래시 · 스킬 47종 고유 VFX/SFX · v2.6 전용 스플래시 · v2.5 UX·아이콘 · v2.4 이동 잔상 · v2.3 한국어 검수 · v2.2 오케스트라 BGM 5곡 유지)",
+  "description": "《벨라노어 연대기 (VELLANOR)》 v2.9 — 유닛 칸 중복 이동 수정 · 미니맵 제거 · 쿼터뷰 맵 회전(0/90/180/270°) · 제자리 공격/스킬 · 메뉴명 스킬 · 스킬 VFX 전면 강화 (v2.8 이동 취소 · v2.7 풀블리드 스플래시/고유 VFX · v2.5 UX·아이콘 · v2.2 오케스트라 BGM 5곡 유지)",
   "license": "UNLICENSED",
   "scripts": {
     "serve": "python3 -m http.server 5173 --directory dist",
@@ -27,5 +27,6 @@
     "@capacitor/cli": "^7.0.0",
     "esbuild": "^0.28.2",
     "typescript": "~5.9.3"
-  }
+  },
+  "androidVersionCode": 11
 }

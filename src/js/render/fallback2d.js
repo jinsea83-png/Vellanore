@@ -78,8 +78,35 @@ export class FallbackScene2D {
     this.waterTiles = []; this.fireTiles = []; this.lamps = []; this.flags = [];
     this.ambient = []; this.theme = 'meadow';
     this.layer = null;
+    // v0.2.9: 맵 회전(0/1/2/3 = 0°·90°·180°·270° 시계 방향) · prefers-reduced-motion · 이펙트 상한
+    this.rot = 0; this.rotAngle = 0;
+    this._reducedMotion = false;
+    try { this._reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { this._reducedMotion = false; }
+    this.maxFx = 1000;
     this._loop = this._loop.bind(this);
     this.isFallback2D = true;
+  }
+
+  // ---------- v0.2.9: 맵 회전 ----------
+  setRotation(rot, snap) {
+    this.rot = ((Math.round(rot) % 4) + 4) % 4;
+    this.rotAngle = this.rot * Math.PI / 2; // 캔버스 2D 는 양의 각 = 시계 방향(WebGL 회전과 동일 방향)
+    this.panX = 0; this.panY = 0;
+  }
+  _boardCenter() {
+    if (!this.stage) return { x: 640, y: 360 };
+    return this._baseToScreen(this.stage.mapW / 2, 0, this.stage.mapH / 2);
+  }
+  // 회전 깊이 키 — 화면(카메라)에 가까운 타일일수록 큰 값 (WebGL _rotDepth 와 동일 규칙)
+  _rotDepth(x, y) {
+    if (!this.stage) return x + y;
+    const W = this.stage.mapW, H = this.stage.mapH;
+    switch (this.rot || 0) {
+      case 1: return (H - 1 - y) + x;
+      case 2: return (W - 1 - x) + (H - 1 - y);
+      case 3: return y + (W - 1 - x);
+      default: return x + y;
+    }
   }
 
   setQuality(q) { this.fxQuality = q ?? 1; }
@@ -182,15 +209,26 @@ export class FallbackScene2D {
     const sy = this.oy + (wx + wz) * this.tileH / 2 - (wy || 0) * this.stepH;
     return { x: sx, y: sy };
   }
-  // 최종(줌·팬 반영) 화면 좌표 — BattleUI의 오버레이·말풍선·숫자 앵커가 사용
+  // 최종(줌·팬 반영) 화면 좌표 — BattleUI의 오버레이·말풍선·숫자 앵커가 사용 (v0.2.9: 회전 반영)
   worldToScreen(wx, wy, wz) {
-    const b = this._baseToScreen(wx, wy, wz);
+    let b = this._baseToScreen(wx, wy, wz);
+    if (this.rot) {
+      const bc = this._boardCenter(), a = this.rotAngle, c = Math.cos(a), s = Math.sin(a);
+      const dx = b.x - bc.x, dy = b.y - bc.y;
+      b = { x: bc.x + dx * c - dy * s, y: bc.y + dx * s + dy * c };
+    }
     return { x: 640 + (b.x - 640) * this.zoom + this.panX, y: 360 + (b.y - 360) * this.zoom + this.panY };
   }
 
   pickAt(lx, ly) {
     if (!this.stage) return null;
-    const b = this.viewToBase(lx, ly);
+    let b = this.viewToBase(lx, ly);
+    if (this.rot) {
+      // 화면 → 기저 좌표에서 회전을 역변환(월드 회전 +rotAngle 의 역회전) 후 타일 판정
+      const bc = this._boardCenter(), a = -this.rotAngle, c = Math.cos(a), s = Math.sin(a);
+      const dx = b.x - bc.x, dy = b.y - bc.y;
+      b = { x: bc.x + dx * c - dy * s, y: bc.y + dx * s + dy * c };
+    }
     let best = null, bestD = 1e9;
     for (let y = this.stage.mapH - 1; y >= 0; y--) {
       for (let x = 0; x < this.stage.mapW; x++) {
@@ -263,9 +301,14 @@ export class FallbackScene2D {
   async animateLunge(unit, target) {
     const rec = this.units.get(unit.uid);
     if (!rec || !target) return;
-    const dx = target.x - unit.x, dz = target.y - unit.y, len = Math.hypot(dx, dz) || 1;
-    await tween(110, (t) => { rec.ox = dx / len * 14 * t; rec.oy = dz / len * 14 * t; });
-    await tween(130, (t) => { rec.ox = dx / len * 14 * (1 - t); rec.oy = dz / len * 14 * (1 - t); });
+    // v0.2.9: 화면 회전과 무관하게 타일 방향을 기저 아이소메트릭 벡터로 변환(회전 컨텍스트 안에서 함께 돈다)
+    const dx = target.x - unit.x, dz = target.y - unit.y;
+    const vx = (dx - dz) * this.tileW / 2, vy = (dx + dz) * this.tileH / 2;
+    const len = Math.hypot(vx, vy) || 1;
+    const maxD = 14;
+    const ox = vx / len * maxD, oy = vy / len * maxD;
+    await tween(110, (t) => { rec.ox = ox * t; rec.oy = oy * t; });
+    await tween(130, (t) => { rec.ox = ox * (1 - t); rec.oy = oy * (1 - t); });
     rec.ox = 0; rec.oy = 0;
   }
   async animateHit(unit) {
@@ -282,7 +325,13 @@ export class FallbackScene2D {
     rec.visible = false; rec.alpha = 1;
   }
 
-  addFx(obj) { this.fx.push(obj); }
+  addFx(obj) { this._pushFx(obj); }
+  // v0.2.9: 이펙트 상한 — 폭주 시 가장 오래된 것부터 정리(메모리·성능 보호)
+  _pushFx(obj) {
+    this.fx.push(obj);
+    if (this.fx.length > this.maxFx) this.fx.splice(0, this.fx.length - this.maxFx);
+    return obj;
+  }
 
   ringBurst(x, y, color, radius = 1) {
     const p = this._baseToScreen(x + 0.5, this._elev(x, y), y + 0.5);
@@ -324,22 +373,26 @@ export class FallbackScene2D {
     for (let i = 0; i < 8; i++) this.addFx({ kind: 'particle', x: p.x + (Math.random() - 0.5) * 30, y: p.y - 20 - Math.random() * 20, vx: (Math.random() - 0.5) * 20, vy: -40 - Math.random() * 30, color: i % 2 ? '#FFE08A' : '#7CF2A8', dur: 520 + Math.random() * 200, life: 0, size: 5 });
     await sleep(140);
   }
-  shake(amp = 0.08, ms = 240) { this.shakeAmt = 6; this.shakeUntil = performance.now() + ms; }
+  shake(amp = 0.08, ms = 240) { this.shakeAmt = this._reducedMotion ? 2 : 6; this.shakeUntil = performance.now() + (this._reducedMotion ? Math.min(ms, 120) : ms); }
 
   // ---------- v0.2.7: 스킬별 고유 VFX 프리미티브 (Canvas 2D 폴백 — WebGL scene.js 와 동일 시그니처) ----------
-  hitStop(ms = 40) { this.hitstopUntil = Math.max(this.hitstopUntil || 0, performance.now() + ms); }
-  _fxQ() { return this.fxQuality === 0 ? 0.5 : this.fxQuality === 1 ? 0.82 : 1; }
+  hitStop(ms = 40) {
+    this.hitstopUntil = Math.max(this.hitstopUntil || 0, performance.now() + (this._reducedMotion ? Math.min(ms, 16) : ms));
+  }
+  _fxQ() {
+    const q = this.fxQuality === 0 ? 0.5 : this.fxQuality === 1 ? 0.82 : 1;
+    return this._reducedMotion ? q * 0.4 : q;
+  }
   _fxAD(x, y) { return this._baseToScreen(x + 0.5, this._elev(x, y), y + 0.5); }
 
   fxRing(x, y, o = {}) {
     const p = this._fxAD(x, y);
-    this.fx.push({ kind: 'ring', x: p.x, y: p.y, color: o.c1 || '#FFE08A', r0: (o.r0 ?? 0.35) * 42, r1: (o.r1 ?? 1.15) * 42, dur: o.dur || 380, life: -(o.delay || 0) });
+    const dur = o.dur || 380;
+    this._pushFx({ kind: 'ring', x: p.x, y: p.y, color: o.c1 || '#FFE08A', r0: (o.r0 ?? 0.35) * 42, r1: (o.r1 ?? 1.15) * 42, dur, life: -(o.delay || 0) });
+    if (o.c2) this._pushFx({ kind: 'ring', x: p.x, y: p.y, color: o.c2, r0: (o.r0 ?? 0.35) * 42 * 0.7, r1: (o.r1 ?? 1.15) * 42 * 0.82, dur: dur * 0.8, life: -((o.delay || 0) + 40), thin: true });
+    if (o.glow !== false) this._pushFx({ kind: 'glowdisc', x: p.x, y: p.y + 2, color: o.c1 || '#FFE08A', r: Math.max(30, (o.r1 ?? 1.15) * 42 * 1.05), dur: dur + 60, life: -(o.delay || 0), alpha: 0.28 });
   }
 
-  fxFlash(x, y, o = {}) {
-    const p = this._fxAD(x, y);
-    this.fx.push({ kind: 'flash', x: p.x, y: p.y - 22, color: o.c1 || '#FFE08A', color2: o.c2 || '#FFFFFF', r: 26 * (o.size ?? 2.0), dur: o.dur || 260, life: -(o.delay || 0) });
-  }
 
   fxBurst(x, y, o = {}) {
     const p = this._fxAD(x, y); const cy = p.y - 22;
@@ -355,40 +408,28 @@ export class FallbackScene2D {
       else if (mode === 'implode') { const r0 = 30 + Math.random() * 22, a2 = Math.random() * 6.283; px = p.x + Math.cos(a2) * r0; py = cy + Math.sin(a2) * r0 * 0.6 - 10; vx = -Math.cos(a2) * speed * (0.9 + rnd * 0.5); vy = -Math.sin(a2) * speed * (0.9 + rnd * 0.5) * 0.6 - 10; }
       else { vx = Math.cos(a) * Math.cos(rnd * 1.7) * speed * (0.4 + Math.random() * 0.8); vy = Math.sin(a) * Math.cos(rnd * 1.7) * speed * (0.4 + Math.random() * 0.8) * 0.6 - up * 28 * (0.5 + Math.random() * 0.6); }
       const dur = (o.dur || 480) * (0.75 + Math.random() * 0.5);
-      this.fx.push({ kind: 'particle', x: px, y: py, vx, vy, grav: -grav * 26, color, dur, size: size * 42 * (0.5 + Math.random() * 0.5), life: -delay - (o.delay ? Math.random() * 40 : 0) });
+      this._pushFx({ kind: 'particle', x: px, y: py, vx, vy, grav: -grav * 26, color, dur, size: size * 42 * (0.5 + Math.random() * 0.5), life: -delay - (o.delay ? Math.random() * 40 : 0) });
     }
   }
 
-  fxSlash(x, y, o = {}) {
-    const p = this._fxAD(x, y);
-    this.fx.push({ kind: 'slash', x: p.x, y: p.y - 26, color: o.c1 || '#DCEBFF', color2: o.c2 || '#FFFFFF', angle: o.angle || 0, scale: o.scale ?? 1.4, dur: o.dur || 220, life: -(o.delay || 0) });
-  }
 
   fxStreak(from, to, o = {}) {
     const a = this._fxAD(from.x, from.y), b = this._fxAD(to.x, to.y);
-    this.fx.push({ kind: 'streak', x0: a.x, y0: a.y - 24, x1: b.x, y1: b.y - 24, color: o.c1 || '#FFFFFF', color2: o.c2 || '#FFFFFF', width: (o.width ?? 0.22) * 42, dur: o.dur || 200, life: -(o.delay || 0) });
+    this._pushFx({ kind: 'streak', x0: a.x, y0: a.y - 24, x1: b.x, y1: b.y - 24, color: o.c1 || '#FFFFFF', color2: o.c2 || '#FFFFFF', width: (o.width ?? 0.22) * 42, dur: o.dur || 200, life: -(o.delay || 0) });
   }
 
   fxProj(from, to, o = {}) {
     const a = this._fxAD(from.x, from.y), b = this._fxAD(to.x, to.y);
     const x0 = a.x, y0 = a.y - 24, x1 = b.x, y1 = b.y - 22;
-    this.fx.push({ kind: 'proj2', pkind: o.kind || 'orb', x0, y0, x1, y1, color: o.c1 || '#FFE08A', color2: o.c2 || '#FFFFFF', size: (o.size ?? 0.5) * 42, arc: (o.arc ?? 0.45) * 46, dur: o.dur || 250, life: -(o.delay || 0), trail: o.trail !== false, ang: Math.atan2(y1 - y0, x1 - x0) });
+    this._pushFx({ kind: 'proj2', pkind: o.kind || 'orb', x0, y0, x1, y1, color: o.c1 || '#FFE08A', color2: o.c2 || '#FFFFFF', size: (o.size ?? 0.5) * 42, arc: (o.arc ?? 0.45) * 46, dur: o.dur || 250, life: -(o.delay || 0), trail: o.trail !== false, ang: Math.atan2(y1 - y0, x1 - x0) });
   }
 
   fxBeam(from, to, o = {}) {
     const a = this._fxAD(from.x, from.y), b = this._fxAD(to.x, to.y);
-    this.fx.push({ kind: 'beam2', bkind: o.kind || 'beam', x0: a.x, y0: a.y - 22, x1: b.x, y1: b.y - 22, color: o.c1 || '#FFE08A', color2: o.c2 || '#FFFFFF', width: (o.width ?? 0.3) * 30, dur: o.dur || 280, life: -(o.delay || 0) });
+    this._pushFx({ kind: 'beam2', bkind: o.kind || 'beam', x0: a.x, y0: a.y - 22, x1: b.x, y1: b.y - 22, color: o.c1 || '#FFE08A', color2: o.c2 || '#FFFFFF', width: (o.width ?? 0.3) * 30, dur: o.dur || 280, life: -(o.delay || 0) });
   }
 
-  fxPillar(x, y, o = {}) {
-    const p = this._fxAD(x, y);
-    this.fx.push({ kind: 'pillar', x: p.x, y: p.y + 4, color: o.c1 || '#FFE08A', color2: o.c2 || '#FFFFFF', w: (o.width ?? 0.8) * 42, h: (o.height ?? 2.4) * 30, dur: o.dur || 420, life: -(o.delay || 0) });
-  }
 
-  fxRune(x, y, o = {}) {
-    const p = this._fxAD(x, y);
-    this.fx.push({ kind: 'rune', x: p.x, y: p.y + 2, color: o.c1 || '#FFD45C', color2: o.c2 || '#FFFFFF', glyph: o.glyph || 'circle', r: (o.r ?? 0.75) * 42, spin: o.spin ?? 1, dur: o.dur || 600, life: -(o.delay || 0) });
-  }
 
   fxAura(x, y, o = {}) {
     const p = this._fxAD(x, y);
@@ -397,7 +438,7 @@ export class FallbackScene2D {
     for (let i = 0; i < n; i++) {
       const color = i % 2 ? (o.c2 || o.c1 || '#FFE08A') : (o.c1 || '#FFE08A');
       const life = dur * (0.65 + Math.random() * 0.4);
-      this.fx.push({ kind: 'mote', cx: p.x, cy: p.y, a0: Math.random() * 6.283, rr: (o.r ?? 0.55) * 42 * (0.45 + Math.random() * 0.6), hgt: (o.height ?? 1.4) * 30 * (0.55 + Math.random() * 0.5), swirl: (mode === 'swirl' ? 2.6 : 0.4) * (Math.random() < 0.5 ? 1 : -1), fall: mode === 'fall', color, size: 3 + Math.random() * 3, dur: life, life: -(delay + (i / n) * dur * 0.55 + Math.random() * 40) });
+      this._pushFx({ kind: 'mote', cx: p.x, cy: p.y, a0: Math.random() * 6.283, rr: (o.r ?? 0.55) * 42 * (0.45 + Math.random() * 0.6), hgt: (o.height ?? 1.4) * 30 * (0.55 + Math.random() * 0.5), swirl: (mode === 'swirl' ? 2.6 : 0.4) * (Math.random() < 0.5 ? 1 : -1), fall: mode === 'fall', color, size: 3 + Math.random() * 3, dur: life, life: -(delay + (i / n) * dur * 0.55 + Math.random() * 40) });
     }
   }
 
@@ -413,7 +454,7 @@ export class FallbackScene2D {
       const fallDur = soft ? 340 : 210;
       const startH = (2.4 + r + Math.random() * 0.5) * 30;
       const st0 = delay + (i / n) * Math.max(60, dur - fallDur) + Math.random() * 40;
-      this.fx.push({ kind: 'rainitem', rkind: kind, x: ox, y: oy, startH, soft, fallDur, color: i % 2 ? c1 : c2, color2: i % 2 ? c2 : c1, tilt: kind === 'arrow' ? -0.42 : (kind === 'petal' || kind === 'leaf' ? Math.random() * 6.28 : 0), dur: fallDur + 90, life: -st0 });
+      this._pushFx({ kind: 'rainitem', rkind: kind, x: ox, y: oy, startH, soft, fallDur, color: i % 2 ? c1 : c2, color2: i % 2 ? c2 : c1, tilt: kind === 'arrow' ? -0.42 : (kind === 'petal' || kind === 'leaf' ? Math.random() * 6.28 : 0), dur: fallDur + 90, life: -st0 });
     }
   }
 
@@ -422,7 +463,7 @@ export class FallbackScene2D {
     const n = Math.max(1, Math.round((o.n ?? 5) * this._fxQ()));
     const dur = o.dur || 460, delay = o.delay || 0;
     for (let i = 0; i < n; i++) {
-      this.fx.push({ kind: 'drainorb', x0: a.x, y0: a.y - 26, x1: b.x, y1: b.y - 26, side: (Math.random() - 0.5) * 46, arc: 16 + Math.random() * 18, color: i % 2 ? (o.c2 || '#FFFFFF') : (o.c1 || '#FF4D7A'), dur, life: -(delay + i * Math.round(dur * 0.35 / Math.max(1, n))) });
+      this._pushFx({ kind: 'drainorb', x0: a.x, y0: a.y - 26, x1: b.x, y1: b.y - 26, side: (Math.random() - 0.5) * 46, arc: 16 + Math.random() * 18, color: i % 2 ? (o.c2 || '#FFFFFF') : (o.c1 || '#FF4D7A'), dur, life: -(delay + i * Math.round(dur * 0.35 / Math.max(1, n))) });
     }
   }
 
@@ -433,19 +474,243 @@ export class FallbackScene2D {
     if (kind === 'chevron') {
       let ang = 0;
       if (dirFrom && dirTo) { const a = this._fxAD(dirFrom.x, dirFrom.y), b = this._fxAD(dirTo.x, dirTo.y); ang = Math.atan2(b.y - a.y, b.x - a.x); }
-      for (let i = 0; i < 3; i++) this.fx.push({ kind: 'chevron', x: p.x, y: p.y - 22, ang, r1: r1 * 42, color: i === 1 ? c2 : c1, i, dur: dur * 0.8, life: -(delay + i * 70) });
+      for (let i = 0; i < 3; i++) this._pushFx({ kind: 'chevron', x: p.x, y: p.y - 22, ang, r1: r1 * 42, color: i === 1 ? c2 : c1, i, dur: dur * 0.8, life: -(delay + i * 70) });
       return;
     }
     const count = kind === 'pulse' ? 1 : kind === 'swirl' ? 3 : 2;
-    for (let i = 0; i < count; i++) this.fx.push({ kind: 'sring', x: p.x, y: p.y, color: i % 2 ? c2 : c1, r: r1 * (1 - i * 0.14) * 42, swirl: kind === 'swirl', i, dur: dur * (kind === 'pulse' ? 0.7 : 1), life: -(delay + i * (kind === 'swirl' ? 60 : 90)) });
+    for (let i = 0; i < count; i++) this._pushFx({ kind: 'sring', x: p.x, y: p.y, color: i % 2 ? c2 : c1, r: r1 * (1 - i * 0.14) * 42, swirl: kind === 'swirl', i, dur: dur * (kind === 'pulse' ? 0.7 : 1), life: -(delay + i * (kind === 'swirl' ? 60 : 90)) });
   }
 
-  fxBolt(x, y, o = {}) {
+
+  // ---------- v0.2.9: 화려화된 스킬 VFX 프리미티브 (Canvas 2D 폴백 — WebGL 과 동일 시그니처) ----------
+  _fxTS() { return this.tileW / 84; }
+
+  fxFlash(x, y, o = {}) {
     const p = this._fxAD(x, y);
-    const segs = 7, pts = [];
-    for (let i = 0; i <= segs; i++) { const t = i / segs; const j = (i === 0 || i === segs) ? 0 : 1; pts.push({ x: p.x + (Math.random() - 0.5) * 42 * j, y: p.y - 22 - 100 * (1 - t) + (Math.random() - 0.5) * 8 * j }); }
-    this.fx.push({ kind: 'bolt', pts, color: o.c1 || '#B7F0C8', color2: o.c2 || '#FFFFFF', w: (o.width ?? 0.3) * 32, dur: o.dur || 260, life: -(o.delay || 0), x: p.x, gy: p.y });
+    const dur = o.dur || 260, delay = o.delay || 0;
+    this._pushFx({ kind: 'flash', x: p.x, y: p.y - 22, color: o.c1 || '#FFE08A', color2: o.c2 || '#FFFFFF', r: 26 * (o.size ?? 2.0), dur, life: -delay });
+    this._pushFx({ kind: 'star', x: p.x, y: p.y - 22, color: o.c2 || '#FFFFFF', size: 22 * (o.size ?? 2.0) * 0.9, rot: 0, spin: 1.4, dur: Math.min(dur + 80, 360), life: -delay });
+    this._pushFx({ kind: 'ring', x: p.x, y: p.y + 2, color: o.c1 || '#FFE08A', r0: 10, r1: 42 * Math.max(0.9, (o.size ?? 2.0) * 0.55), dur: Math.min(dur, 320), life: -delay });
   }
+
+  _pushBlade(p, o = {}) {
+    this._pushFx({ kind: 'blade', x: p.x, y: p.y - 26, color: o.c1 || '#DCEBFF', color2: o.c2 || '#FFFFFF', angle: o.angle || 0, scale: o.scale ?? 1.4, soft: !!o.soft, dur: o.dur || 220, life: -(o.delay || 0), spin: o.spin ?? 1 });
+  }
+
+  fxSlash(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const dur = o.dur || 220, delay = o.delay || 0, scale = o.scale ?? 1.4, angle = o.angle || 0;
+    const c1 = o.c1 || '#DCEBFF', c2 = o.c2 || '#FFFFFF';
+    this._pushBlade(p, { c1, c2, angle: angle - 0.18, scale: scale * 1.18, soft: true, dur: dur + 40, delay });
+    this._pushBlade(p, { c1, c2: c1, angle, scale, dur, delay });
+    this._pushBlade(p, { c1: c2, c2, angle: angle + 0.05, scale: scale * 0.74, dur: dur * 0.9, delay });
+    // 칼끝 스파크
+    for (let i = 0; i < 4; i++) {
+      const a = angle + (i - 1.5) * 0.5;
+      const rr = 30 * scale * (0.75 + 0.1 * i);
+      this._pushFx({ kind: 'star', x: p.x + Math.cos(a) * rr, y: p.y - 26 + Math.sin(a) * rr * 0.7, color: c2, size: 7 + i * 1.6, rot: a, spin: 2.2, dur: 220, life: -(delay + 30 + i * 8) });
+    }
+  }
+
+  fxCombo(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const hits = o.hits ?? 3, dur = o.dur || 240, baseDelay = o.delay || 0;
+    const c1 = o.c1 || '#DCEBFF', c2 = o.c2 || '#FFFFFF';
+    const scale = o.scale ?? 1.35;
+    for (let i = 0; i < hits; i++) {
+      const ang = (o.angle || 0) + (i % 2 ? 0.9 : -0.7) + i * 0.35;
+      this.fxSlash(x, y, { angle: ang, scale: scale * (0.92 + (i === hits - 1 ? 0.3 : 0)), c1, c2, dur: dur * 0.9, delay: baseDelay + i * 70 });
+      this.fxBurst(x, y, { n: 6, speed: 2.6, up: 0.7, size: 0.2, dur: 300, c1, c2, delay: baseDelay + i * 70 + 20 });
+    }
+    this._pushFx({ kind: 'star', x: p.x, y: p.y - 28, color: c2, size: 18 * scale, rot: 0, spin: 2.4, dur: 320, life: -(baseDelay + (hits - 1) * 70) });
+  }
+
+  fxSwordWave(from, to, o = {}) {
+    if (!from || !to) return;
+    const a = this._fxAD(from.x, from.y), b = this._fxAD(to.x, to.y);
+    const x0 = a.x, y0 = a.y - 24, x1 = b.x, y1 = b.y - 24;
+    const ang = o.angle ?? Math.atan2(y1 - y0, x1 - x0);
+    const dur = o.dur || 300, delay = o.delay || 0, size = (o.size ?? 1.35) * 42;
+    const c1 = o.c1 || '#DCEBFF', c2 = o.c2 || '#FFFFFF';
+    for (let i = 0; i < 3; i++) {
+      this._pushFx({ kind: 'swordwave', x0, y0, x1, y1, ang, index: i, color: i === 0 ? c1 : (i === 1 ? c2 : c1), size, mode: i === 0 ? 'soft' : 'main', dur, life: -(delay + i * 55) });
+    }
+    for (let i = 0; i < 10; i++) {
+      const tq = i / 10;
+      this._pushFx({ kind: 'star', moving: 'wave', x0, y0, x1, y1, tq, color: i % 2 ? c2 : c1, size: 6 + (i % 3) * 2, rot: i, spin: 3, dur: dur * 0.8, life: -(delay + i * 22) });
+    }
+  }
+
+  fxFireball(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const size = o.size ?? 1.6, dur = o.dur || 560, delay = o.delay || 0;
+    const c1 = o.c1 || '#FF6B2C', c2 = o.c2 || '#FFD45C', c3 = o.c3 || '#FFF3C4';
+    this._pushFx({ kind: 'fireball', x: p.x, y: p.y - 14, color: c1, color2: c2, color3: c3, r: 26 * size, dur, life: -delay });
+    this.fxRing(x, y, { c1: c2, c2: c3, r0: 0.3, r1: size * 1.35, dur: dur * 0.8, delay });
+    this.fxRing(x, y, { c1, r0: 0.55, r1: size * 1.75, dur: dur * 0.95, delay: delay + 50 });
+    this.fxBurst(x, y, { n: 16, speed: 2.6, up: 1.5, size: 0.26, dur: dur * 0.85, c1, c2, mode: 'fountain', delay });
+    this.fxBurst(x, y, { n: 12, speed: 3.0, up: 0.7, size: 0.22, dur: dur * 0.7, c1: c2, c2: c3, mode: 'radial', delay: delay + 40 });
+    this.fxEmbers(x, y, { n: 12, r: size * 0.55, height: 1.8, dur: dur + 300, c1, c2, delay: delay + 60 });
+    this.fxMist(x, y, { n: 5, c1: '#6A5148', r: size * 0.5, dur: dur + 260, delay: delay + 120, rise: 0.7, size: 0.9 });
+    this._pushFx({ kind: 'glowdisc', x: p.x, y: p.y + 2, color: c1, r: 44 * size, dur, life: -delay, alpha: 0.55 });
+  }
+
+  fxShards(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const n = Math.max(3, Math.round((o.n ?? 7) * this._fxQ() * 1.3));
+    const dur = o.dur || 620, delay = o.delay || 0, size = o.size ?? 1.0;
+    const c1 = o.c1 || '#DFF8FF', c2 = o.c2 || '#7FD3FF';
+    this.fxRing(x, y, { c1: c2, c2: c1, r0: 0.3, r1: 1.15 * size, dur: 420, delay });
+    this._pushFx({ kind: 'glowdisc', x: p.x, y: p.y + 2, color: c2, r: 42 * size, dur: dur * 0.9, life: -delay, alpha: 0.36 });
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.6;
+      const rr = (10 + Math.random() * 26) * size * this._fxTS();
+      const life = dur * (0.8 + Math.random() * 0.35);
+      this._pushFx({ kind: 'shard', x: p.x + Math.cos(a) * rr, y: p.y + Math.sin(a) * rr * 0.5, w: (10 + Math.random() * 5) * size * this._fxTS(), h: (46 + Math.random() * 32) * size * this._fxTS(), tilt: (Math.random() - 0.5) * 0.5, color: i % 3 === 0 ? c1 : c2, color2: '#FFFFFF', dur: life, life: -(delay + i * 26 + Math.random() * 40) });
+      if (i % 2 === 0) this.fxBurst(x, y, { n: 4, speed: 2.0, up: 0.9, size: 0.14, dur: 340, c1, c2: '#FFFFFF', delay: delay + Math.round(life * 0.55) });
+    }
+    this.fxSparkle(x, y, { n: 6, r: 0.5 * size, c1, c2: '#FFFFFF', dur: dur * 0.9, delay: delay + 60 });
+  }
+
+  fxFrost(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const dur = o.dur || 560, delay = o.delay || 0, r = o.r ?? 1.0;
+    const c1 = o.c1 || '#CFF4FF', c2 = o.c2 || '#7FD3FF';
+    this._pushFx({ kind: 'frostDisc', x: p.x, y: p.y + 2, color: c1, color2: c2, r: 42 * r, dur, life: -delay });
+    this.fxRing(x, y, { c1, c2: '#FFFFFF', r0: 0.35, r1: 1.15 * r, dur: dur * 0.85, delay });
+    this.fxRing(x, y, { c1: c2, r0: 0.5, r1: 1.5 * r, dur, delay: delay + 70 });
+    this.fxRain(x, y, { n: 10, r: r * 0.75, dur: dur * 0.9, kind: 'snow', c1, c2: '#FFFFFF', delay: delay + 40 });
+    this.fxSparkle(x, y, { n: 6, r: r * 0.6, c1, c2: '#FFFFFF', dur, delay: delay + 48 });
+    this.fxMist(x, y, { n: 4, c1, c2: '#FFFFFF', r: r * 0.6, dur: dur + 200, delay: delay + 60, alpha: 0.24, rise: 0.5 });
+  }
+
+  fxMist(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const n = Math.max(2, Math.round((o.n ?? 6) * this._fxQ() * 1.2));
+    const dur = o.dur || 620, delay = o.delay || 0, r = (o.r ?? 0.55) * 42 * this._fxTS(), rise = (o.rise ?? 0.9) * 28;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, rr = r * (0.3 + Math.random() * 0.7);
+      this._pushFx({ kind: 'mist', x: p.x + Math.cos(a) * rr, y: p.y - 8 + Math.sin(a) * rr * 0.5, dx: Math.cos(a) * rr * 0.4, dy: -rise, size: (o.size ?? 0.8) * 40 * this._fxTS() * (0.7 + Math.random() * 0.6), color: i % 2 ? (o.c2 || '#FFFFFF') : (o.c1 || '#BFE9FF'), alpha: o.alpha ?? 0.32, dur: dur * (0.75 + Math.random() * 0.35), life: -(delay + Math.random() * 80) });
+    }
+  }
+
+  fxLightning(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const dur = o.dur || 300, delay = o.delay || 0, width = o.width ?? 0.24;
+    const c1 = o.c1 || '#BFE4FF', c2 = o.c2 || '#FFFFFF';
+    const branches = o.branches ?? 3, skyH = (o.height ?? 4.2) * 28;
+    const rnd = (a) => (Math.random() - 0.5) * a;
+    const buildBolt = (sx, sy, ex, ey, segs, jit) => {
+      const pts = [];
+      for (let i = 0; i <= segs; i++) { const t = i / segs, taper = Math.sin(t * Math.PI); pts.push({ x: sx + (ex - sx) * t + rnd(jit) * taper, y: sy + (ey - sy) * t }); }
+      return pts;
+    };
+    const main = buildBolt(p.x + rnd(26), p.y - 10 - skyH, p.x, p.y - 8, 10, 34);
+    this._pushFx({ kind: 'lightning', pts: main, color: c1, color2: c2, w: width * 30, dur, life: -delay, gy: p.y });
+    for (let b = 0; b < branches; b++) {
+      const a = main[2 + Math.floor(Math.random() * 5)];
+      const dir = Math.random() < 0.5 ? -1 : 1;
+      const len = 3 + Math.floor(Math.random() * 2), bp = [];
+      for (let i = 0; i <= len; i++) { const t = i / len; bp.push({ x: a.x + dir * t * (34 + Math.random() * 24), y: a.y + t * (30 + Math.random() * 20) }); }
+      this._pushFx({ kind: 'lightning', pts: bp, color: c1, color2: c2, w: width * 16, dur, life: -(delay + 20 + b * 15), gy: p.y, branch: true });
+    }
+    this._pushFx({ kind: 'flash', x: p.x, y: p.y - 16, color: c1, color2: c2, r: 30, dur: Math.min(240, dur), life: -delay });
+    this.fxRing(x, y, { c1: c2, c2: c1, r0: 0.35, r1: 1.5, dur: 420, delay: delay + 20 });
+    this.fxBurst(x, y, { n: 10, speed: 2.8, up: 1.2, size: 0.2, dur: 380, c1, c2, delay: delay + 30 });
+    if (o.scorch !== false) this.fxScorch(x, y, { dur: Math.max(dur * 2.2, 520), delay: delay + 30 });
+  }
+
+  fxArc(from, to, o = {}) {
+    if (!from || !to) return;
+    const a = this._fxAD(from.x, from.y), b = this._fxAD(to.x, to.y);
+    const x0 = a.x, y0 = a.y - 24, x1 = b.x, y1 = b.y - 24;
+    const n = o.n ?? 3, dur = o.dur || 240, delay = o.delay || 0, width = o.width ?? 0.18;
+    const c1 = o.c1 || '#BFE4FF', c2 = o.c2 || '#FFFFFF';
+    for (let k = 0; k < n; k++) {
+      const side = (Math.random() - 0.5) * 40, arc = 14 + Math.random() * 22, segs = 7, pts = [];
+      for (let i = 0; i <= segs; i++) { const t = i / segs, bump = Math.sin(t * Math.PI); pts.push({ x: x0 + (x1 - x0) * t + (Math.random() - 0.5) * 16 * bump + side * bump * 0.3, y: y0 + (y1 - y0) * t + arc * bump + (Math.random() - 0.5) * 14 * bump }); }
+      this._pushFx({ kind: 'lightning', pts, color: c1, color2: c2, w: width * 26, dur, life: -(delay + k * 35), gy: y1, branch: true });
+    }
+  }
+
+  fxScorch(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const dur = o.dur || 700, delay = o.delay || 0;
+    this._pushFx({ kind: 'scorch', x: p.x, y: p.y + 2, r: 40 * this._fxTS(), dur, life: -delay });
+    this.fxBurst(x, y, { n: 5, speed: 1.1, up: 1.2, size: 0.16, dur: dur * 0.8, c1: o.c1 || '#FF8A3C', c2: '#FFD45C', delay: delay + 40, mode: 'fountain' });
+  }
+
+  fxCircle(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const r = (o.r ?? 0.75) * 42, dur = o.dur || 600, delay = o.delay || 0, spin = o.spin ?? 1;
+    const c1 = o.c1 || '#FFD45C', c2 = o.c2 || '#FFFFFF';
+    this._pushFx({ kind: 'glowdisc', x: p.x, y: p.y + 2, color: c1, r: r * 1.75, dur, life: -delay, alpha: 0.42 });
+    this._pushFx({ kind: 'rune', x: p.x, y: p.y + 2, color: c1, color2: c2, glyph: o.glyph || 'circle', r: r * 1.05, spin: spin, dur, life: -delay, scl: 1.0 });
+    this._pushFx({ kind: 'rune', x: p.x, y: p.y + 2, color: c2, color2: c1, glyph: o.glyph || 'circle', r: r * 0.72, spin: -spin * 0.8, dur: dur * 0.92, life: -(delay + 30), scl: 0.8 });
+    for (let i = 0; i < 8; i++) {
+      const a = i * 0.785;
+      this._pushFx({ kind: 'star', orbit: { cx: p.x, cy: p.y, r: r * (0.78 + 0.18 * (i % 2)), a0: a, speed: 2.2 * spin, rise: 26 }, color: i % 2 ? c2 : c1, size: 7 + (i % 3) * 2, rot: i, spin: 2, dur: dur * 0.95, life: -(delay + 30 + i * 12) });
+    }
+  }
+  fxRune(x, y, o = {}) { return this.fxCircle(x, y, o); }
+
+  fxPillar(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const width = (o.width ?? 0.8) * 42 * this._fxTS(), height = (o.height ?? 2.4) * 30 * this._fxTS(), dur = o.dur || 420, delay = o.delay || 0;
+    const c1 = o.c1 || '#FFE08A', c2 = o.c2 || '#FFFFFF';
+    this._pushFx({ kind: 'pillar', x: p.x, y: p.y + 4, color: c1, color2: c2, w: width, h: height, dur, life: -delay });
+    this._pushFx({ kind: 'glowdisc', x: p.x, y: p.y + 2, color: c1, r: width * 1.5, dur: dur + 120, life: -delay, alpha: 0.45 });
+    for (let i = 0; i < 6; i++) {
+      this._pushFx({ kind: 'star', riseCol: { cx: p.x, cy: p.y + 2, h: height, sway: width * 0.42, ph: i * 1.1 }, color: c2, size: 6 + (i % 3) * 2, rot: i, spin: 3, dur: dur * 0.9, life: -(delay + i * 40) });
+    }
+  }
+
+  fxAuraPulse(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const dur = o.dur || 700, delay = o.delay || 0, r = (o.r ?? 0.9) * 42, height = (o.height ?? 2.2) * 30 * this._fxTS();
+    const c1 = o.c1 || '#FFE9A8', c2 = o.c2 || '#7BF29A';
+    this._pushFx({ kind: 'pillar', x: p.x, y: p.y + 4, color: c2, color2: c1, w: r * 2.0, h: height * 0.92, dur, life: -delay });
+    this.fxRing(x, y, { c1, c2, r0: 0.3, r1: (r / 42) * 1.3, dur: dur * 0.8, delay });
+    this.fxRing(x, y, { c1: c2, c2: '#FFFFFF', r0: 0.45, r1: (r / 42) * 1.65, dur: dur * 0.95, delay: delay + 90 });
+    this._pushFx({ kind: 'glowdisc', x: p.x, y: p.y + 2, color: c1, r: r * 1.5, dur, life: -delay, alpha: 0.5 });
+    this.fxSparkle(x, y, { n: 10, r: (r / 42) * 0.55, c1, c2: '#FFFFFF', dur: dur * 1.05, delay: delay + 40, rise: (height / 28) * 0.75 });
+    if (o.leaves) this.fxLeaves(x, y, { n: 8, r: (r / 42) * 0.7, c1: '#7BD86A', c2, dur: dur * 1.1, delay: delay + 20 });
+  }
+
+  fxSparkle(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const n = Math.max(2, Math.round((o.n ?? 8) * this._fxQ() * 1.3));
+    const dur = o.dur || 700, delay = o.delay || 0, r = (o.r ?? 0.5) * 42 * this._fxTS(), rise = (o.rise ?? 1.0) * 30;
+    const c1 = o.c1 || '#FFE27A', c2 = o.c2 || '#FFFFFF';
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, rr = r * (0.2 + Math.random() * 0.8);
+      this._pushFx({ kind: 'star', x: p.x + Math.cos(a) * rr, y: p.y - 10 + Math.sin(a) * rr * 0.5, rise, color: i % 2 ? c1 : c2, size: (o.size ?? 0.32) * 22 * this._fxTS() * (0.6 + Math.random() * 0.7), rot: Math.random() * 6, spin: 2.4, dur: dur * (0.7 + Math.random() * 0.4), life: -(delay + Math.random() * 120) });
+    }
+  }
+
+  fxEmbers(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const n = Math.max(3, Math.round((o.n ?? 12) * this._fxQ() * 1.3));
+    const dur = o.dur || 900, delay = o.delay || 0, r = (o.r ?? 0.5) * 42 * this._fxTS(), height = (o.height ?? 1.8) * 30;
+    const c1 = o.c1 || '#FF7A2C', c2 = o.c2 || '#FFD45C';
+    this._pushFx({ kind: 'glowdisc', x: p.x, y: p.y + 2, color: c1, r: r * 1.5, dur: dur * 0.7, life: -delay, alpha: 0.3 });
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, rr = r * (0.15 + Math.random() * 0.85);
+      this._pushFx({ kind: 'ember', x: p.x + Math.cos(a) * rr, y: p.y - 8 + Math.sin(a) * rr * 0.5, height, drift: (Math.random() - 0.5) * 26, color: i % 2 ? c2 : c1, size: (o.size ?? 0.2) * 20 * this._fxTS() * (0.5 + Math.random() * 0.7), dur: dur * (0.65 + Math.random() * 0.45), life: -(delay + Math.random() * dur * 0.35) });
+    }
+  }
+
+  fxLeaves(x, y, o = {}) {
+    const p = this._fxAD(x, y);
+    const n = Math.max(3, Math.round((o.n ?? 8) * this._fxQ() * 1.3));
+    const dur = o.dur || 900, delay = o.delay || 0, r = (o.r ?? 0.65) * 42 * this._fxTS(), height = (o.height ?? 1.6) * 30;
+    const c1 = o.c1 || '#7BD86A', c2 = o.c2 || '#B7F0C8';
+    for (let i = 0; i < n; i++) {
+      this._pushFx({ kind: 'leaf', cx: p.x, cy: p.y - 6, a0: Math.random() * Math.PI * 2, rr: r * (0.35 + Math.random() * 0.7), swirl: (o.swirl ?? 2.2) * (Math.random() < 0.5 ? 1 : -1), hgt: height * (0.55 + Math.random() * 0.5), color: i % 2 ? c1 : c2, size: (o.size ?? 0.34) * 18 * this._fxTS() * (0.6 + Math.random() * 0.7), dur: dur * (0.7 + Math.random() * 0.4), life: -(delay + Math.random() * dur * 0.3) });
+    }
+  }
+
+  fxBolt(x, y, o = {}) { return this.fxLightning(x, y, { ...o, branches: o.branches ?? 2, scorch: o.scorch ?? false }); }
 
   setOverlay(kind, tiles) { if (this.overlays[kind]) this.overlays[kind] = tiles || []; }
   clearOverlays() { for (const k in this.overlays) this.overlays[k] = []; this.path = []; }
@@ -946,8 +1211,12 @@ export class FallbackScene2D {
 
     // 1) 화면 공간 배경(하늘·구름·원경 산·지평선) — 줌/팬과 무관한 대기 원경
     this._drawBackdrop(c);
+    // v0.2.9: 대기 파티클(뒤 레이어) — 회전과 무관한 화면 공간(줌만 적용)에서 그린다
+    c.save(); c.translate(640 + this.panX, 360 + this.panY); c.scale(this.zoom, this.zoom); c.translate(-640, -360);
+    this._drawAmbient(c, false);
+    c.restore();
 
-    // 2) 월드 공간(줌·팬·셰이크 적용)
+    // 2) 월드 공간(줌·팬·셰이크·회전 적용)
     c.save();
     if (performance.now() < this.shakeUntil) {
       c.translate((Math.random() - 0.5) * this.shakeAmt, (Math.random() - 0.5) * this.shakeAmt);
@@ -955,6 +1224,11 @@ export class FallbackScene2D {
     c.translate(640 + this.panX, 360 + this.panY);
     c.scale(this.zoom, this.zoom);
     c.translate(-640, -360);
+    // v0.2.9: 맵 회전 — 지도 중심(보드 중심) 피벗으로 월드 전체(지형·소품·유닛·오버레이·이펙트)를 회전
+    if (this.rot) {
+      const bc = this._boardCenter();
+      c.translate(bc.x, bc.y); c.rotate(this.rotAngle); c.translate(-bc.x, -bc.y);
+    }
 
     // 프리렌더 지형 레이어
     if (this.layer) c.drawImage(this.layer, LAYER.x0, LAYER.y0);
@@ -995,17 +1269,14 @@ export class FallbackScene2D {
       }
     }
 
-    // 3) 대기 파티클(뒤 레이어: 유닛 뒤쪽 절반)
-    this._drawAmbient(c, false);
-
-    // 소품+유닛을 깊이순으로 합쳐 그리기
+    // 소품+유닛을 회전 깊이순으로 합쳐 그리기 (v0.2.9: 회전 후에도 앞/뒤 가림이 맞도록 _rotDepth 사용)
     const ents = [];
-    for (const p of (this.stage.props || [])) ents.push({ depth: (p.x + p.y) * 10 + 3, type: 'prop', x: p.x, y: p.y, kind: p.type });
-    for (const p of (this.stage.deco || [])) ents.push({ depth: (p.x + p.y) * 10 + 2.5, type: 'prop', x: p.x, y: p.y, kind: p.type, deco: true });
+    for (const p of (this.stage.props || [])) ents.push({ depth: this._rotDepth(p.x, p.y) * 10 + 3, type: 'prop', x: p.x, y: p.y, kind: p.type });
+    for (const p of (this.stage.deco || [])) ents.push({ depth: this._rotDepth(p.x, p.y) * 10 + 2.5, type: 'prop', x: p.x, y: p.y, kind: p.type, deco: true });
     for (const rec of this.units.values()) {
       const u = rec.unit;
       if (!u || !u.alive || !rec.visible) continue;
-      ents.push({ depth: (u.x + u.y) * 10 + 5, type: 'unit', rec, u });
+      ents.push({ depth: this._rotDepth(u.x, u.y) * 10 + 5, type: 'unit', rec, u });
     }
     ents.sort((a, b) => a.depth - b.depth);
     for (const e of ents) {
@@ -1013,10 +1284,7 @@ export class FallbackScene2D {
       else this._drawUnit(e.rec, e.u);
     }
 
-    // 4) 대기 파티클(앞 레이어)
-    this._drawAmbient(c, true);
-
-    // fx
+    // fx (유닛 뒤/앞 대기 파티클은 회전 영향 없는 화면 공간에서 별도로 그린다)
     for (const f of this.fx) this._drawFx(f);
     // 커서
     if (this.cursor) {
@@ -1028,6 +1296,11 @@ export class FallbackScene2D {
       c.beginPath(); c.moveTo(0, -18); c.lineTo(7, 6); c.lineTo(0, 2); c.lineTo(-7, 6); c.closePath(); c.fill(); c.stroke();
       c.restore();
     }
+    c.restore();
+
+    // v0.2.9: 대기 파티클(앞 레이어) — 화면 공간(줌만 적용)
+    c.save(); c.translate(640 + this.panX, 360 + this.panY); c.scale(this.zoom, this.zoom); c.translate(-640, -360);
+    this._drawAmbient(c, true);
     c.restore();
   }
 
@@ -1235,11 +1508,11 @@ export class FallbackScene2D {
     const wx = rec.mx !== undefined && rec.mx !== null ? rec.mx : u.x;
     const wy = rec.my !== undefined && rec.my !== null ? rec.my : u.y;
     const top = this._elev(Math.floor(wx), Math.floor(wy));
-    const p = this._baseToScreen(wx + 0.5 + (rec.ox || 0) * 0.02, top, wy + 0.5 + (rec.oy || 0) * 0.02);
+    const p = this._baseToScreen(wx + 0.5, top, wy + 0.5);
     const fly = u.moveType === 'flying';
     const hover = fly ? 18 + Math.sin(this.time * 2.2 + u.x + u.y) * 3 : 0;
     const hpx = (u.isBoss ? 116 : u.size ? Math.round(84 * u.size) : 84);
-    const px = p.x + (rec.ox || 0), py = p.y - hover - (rec.hop || 0);
+    const px = p.x + (rec.ox || 0), py = p.y - hover - (rec.hop || 0) + (rec.oy || 0);
     // 그림자 (비행 유닛은 고도에 따라 오프셋·확대·옅게)
     c.save();
     const f = fly ? 1 : 0;
@@ -1427,6 +1700,137 @@ export class FallbackScene2D {
       c.beginPath(); f.pts.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.stroke();
       c.strokeStyle = f.color2; c.lineWidth = f.w * 0.45; c.stroke();
       c.fillStyle = f.color2; c.globalAlpha = clamp(op, 0, 1) * 0.6; c.beginPath(); c.arc(f.x, f.gy - 8, 16 * (0.7 + 0.6 * Math.min(1, t * 3)), 0, 6.28); c.fill();
+    } else if (f.kind === 'blade') {
+      const e = 1 - Math.pow(1 - t, 3);
+      c.translate(f.x, f.y);
+      c.rotate((f.angle || 0) - 0.4 * (1 - e)); c.scale(f.scale * (0.55 + 1.15 * e), f.scale * (0.55 + 1.15 * e));
+      c.lineCap = 'round';
+      if (f.soft) {
+        c.globalAlpha = 0.45 * (1 - t); c.strokeStyle = f.color; c.lineWidth = 24 * (1 - t * 0.4);
+        c.beginPath(); c.arc(0, 0, 34, -1.15, 1.15); c.stroke();
+      } else {
+        c.globalAlpha = 0.92 * (1 - t); c.strokeStyle = f.color; c.lineWidth = 15 * (1 - t * 0.45);
+        c.beginPath(); c.arc(0, 0, 32, -1.08, 1.08); c.stroke();
+        c.globalAlpha = 0.95 * (1 - t); c.strokeStyle = f.color2; c.lineWidth = 5 * (1 - t * 0.4);
+        c.beginPath(); c.arc(0, 0, 32, -0.95, 0.95); c.stroke();
+      }
+    } else if (f.kind === 'star') {
+      let px = f.x, py = f.y;
+      if (f.moving === 'wave') {
+        const e = 1 - Math.pow(1 - t, 1.6);
+        const tq = Math.max(0, e - f.tq * 0.55);
+        px = f.x0 + (f.x1 - f.x0) * tq + (Math.random() - 0.5) * 6; py = f.y0 + (f.y1 - f.y0) * tq - Math.sin(tq * Math.PI) * 14 + (Math.random() - 0.5) * 6;
+      } else if (f.orbit) {
+        const o = f.orbit, a = o.a0 + t * o.speed * 1.8;
+        px = o.cx + Math.cos(a) * o.r; py = o.cy + Math.sin(a) * o.r * 0.5 - t * o.rise + 4;
+      } else if (f.riseCol) {
+        const o = f.riseCol; const ph = (t + (o.ph % 6.28) / 6.28) % 1;
+        px = o.cx + Math.sin(ph * 10 + o.ph) * o.sway; py = o.cy - o.h * ph;
+      } else if (f.rise) {
+        py = f.y - f.rise * t - 8;
+      }
+      const tw = 0.55 + 0.45 * Math.sin(t * 26 + (f.rot || 0));
+      const sc = f.size * (0.55 + 0.55 * tw) * (f.moving === 'wave' ? (1 - t * 0.5) : 1);
+      c.globalAlpha = Math.sin(t * Math.PI) * (0.6 + 0.4 * tw);
+      c.translate(px, py); c.rotate((f.rot || 0) + t * (f.spin || 1) * 2.4);
+      c.fillStyle = f.color;
+      const L = sc, W2 = sc * 0.2;
+      c.beginPath(); c.moveTo(0, -L); c.quadraticCurveTo(W2, -W2, L, 0); c.quadraticCurveTo(W2, W2, 0, L); c.quadraticCurveTo(-W2, W2, -L, 0); c.quadraticCurveTo(-W2, -W2, 0, -L); c.closePath(); c.fill();
+    } else if (f.kind === 'swordwave') {
+      const e = 1 - Math.pow(1 - t, 1.6);
+      const tq = Math.max(0, e - f.index * 0.09);
+      const bx = f.x0 + (f.x1 - f.x0) * tq, by = f.y0 + (f.y1 - f.y0) * tq - Math.sin(tq * Math.PI) * 14 + (1 - f.index) * 4;
+      const sc = f.size * (1.35 - f.index * 0.28) * (0.6 + 0.6 * Math.sin(Math.min(1, t * 1.4) * Math.PI));
+      c.translate(bx, by); c.rotate(f.ang + 0.75 + (f.index - 1) * 0.15); c.scale(sc / 42, sc / 42);
+      c.lineCap = 'round';
+      c.globalAlpha = (f.mode === 'soft' ? 0.4 : 0.9) * Math.sin(Math.min(1, t * 1.08) * Math.PI);
+      c.strokeStyle = f.color; c.lineWidth = f.mode === 'soft' ? 26 : 16;
+      c.beginPath(); c.arc(0, 0, 30, -1.15, 1.15); c.stroke();
+      if (f.mode === 'main') { c.globalAlpha *= 0.95; c.strokeStyle = '#FFFFFF'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 30, -1.0, 1.0); c.stroke(); }
+    } else if (f.kind === 'fireball') {
+      const e = 1 - Math.pow(1 - Math.min(1, t * 1.6), 2.2);
+      const rr = f.r * (0.35 + 1.1 * e);
+      const a = 1 - t;
+      const fy = f.y - rr * 0.35 * e;
+      const rg = c.createRadialGradient(f.x, fy, rr * 0.05, f.x, fy, rr * 1.5);
+      rg.addColorStop(0, `rgba(255,255,255,${0.98 * a})`); rg.addColorStop(0.3, `rgba(255,236,160,${0.9 * a})`); rg.addColorStop(0.68, `rgba(255,140,40,${0.75 * a})`); rg.addColorStop(1, 'rgba(200,50,10,0)');
+      c.globalAlpha = 1; c.fillStyle = rg;
+      c.beginPath(); c.arc(f.x, fy, rr * 1.35, 0, 6.28); c.fill();
+    } else if (f.kind === 'shard') {
+      const rise = Math.min(1, t / 0.22), e = 1 - Math.pow(1 - rise, 3);
+      const out = t > 0.62 ? Math.max(0, 1 - (t - 0.62) / 0.38) : 1;
+      const h = f.h * (0.2 + 0.8 * e); const w = f.w * (0.9 + 0.1 * e);
+      c.translate(f.x, f.y); c.rotate(f.tilt || 0); c.globalAlpha = Math.min(1, t / 0.08) * out;
+      const g = c.createLinearGradient(0, -h, 0, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0.98)'); g.addColorStop(0.45, f.color); g.addColorStop(1, 'rgba(110,190,255,0.55)');
+      c.fillStyle = g; c.beginPath(); c.moveTo(0, -h); c.lineTo(w, -h * 0.38); c.lineTo(w * 0.5, 0); c.lineTo(-w * 0.5, 0); c.lineTo(-w, -h * 0.38); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 1.6; c.stroke();
+      c.beginPath(); c.moveTo(0, -h); c.lineTo(0, 0); c.stroke();
+    } else if (f.kind === 'frostDisc') {
+      const inQ = Math.min(1, t / 0.2), outQ = t > 0.66 ? (1 - t) / 0.34 : 1;
+      const rr = f.r * (0.75 + 0.45 * inQ);
+      c.translate(f.x, f.y); c.scale(1, 0.5); c.rotate(t * 0.8);
+      c.globalAlpha = 0.9 * inQ * outQ;
+      const rg = c.createRadialGradient(0, 0, 2, 0, 0, rr);
+      rg.addColorStop(0, 'rgba(240,253,255,0.85)'); rg.addColorStop(0.55, 'rgba(160,225,255,0.5)'); rg.addColorStop(1, 'rgba(120,200,255,0)');
+      c.fillStyle = rg; c.beginPath(); c.arc(0, 0, rr, 0, 6.28); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 2.2;
+      for (let i = 0; i < 6; i++) { c.save(); c.rotate(i * Math.PI / 3); c.beginPath(); c.moveTo(rr * 0.14, 0); c.lineTo(rr * 0.95, 0); c.stroke(); for (const d of [0.38, 0.62, 0.82]) { c.beginPath(); c.moveTo(rr * d, 0); c.lineTo(rr * d + 8, -6); c.moveTo(rr * d, 0); c.lineTo(rr * d + 8, 6); c.stroke(); } c.restore(); }
+      c.beginPath(); c.arc(0, 0, rr * 0.95, 0, 6.28); c.lineWidth = 3; c.stroke();
+    } else if (f.kind === 'mist') {
+      const e = 1 - Math.pow(1 - t, 1.8);
+      const rr = f.size * (0.7 + 0.9 * e);
+      const px = f.x + f.dx * e, py = f.y + f.dy * e;
+      c.globalAlpha = Math.sin(t * Math.PI) * f.alpha;
+      const rg = c.createRadialGradient(px, py, 1, px, py, rr);
+      rg.addColorStop(0, f.color); rg.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = rg; c.beginPath(); c.arc(px, py, rr, 0, 6.28); c.fill();
+    } else if (f.kind === 'glowdisc') {
+      const e = Math.sin(Math.min(1, t * 1.15) * Math.PI);
+      const rr = f.r * (0.8 + 0.35 * e);
+      c.save(); c.translate(f.x, f.y); c.scale(1, 0.5);
+      const rg = c.createRadialGradient(0, 0, 1, 0, 0, rr);
+      rg.addColorStop(0, f.color); rg.addColorStop(0.55, f.color); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.globalAlpha = f.alpha * e * 0.75; c.fillStyle = rg; c.beginPath(); c.arc(0, 0, rr, 0, 6.28); c.fill(); c.restore();
+    } else if (f.kind === 'scorch') {
+      const inQ = Math.min(1, t / 0.12), outQ = t > 0.55 ? Math.max(0, 1 - (t - 0.55) / 0.45) : 1;
+      const rr = f.r * (1.1 + 0.2 * (1 - Math.pow(1 - t, 2)));
+      c.globalAlpha = 0.9 * inQ * outQ;
+      c.save(); c.translate(f.x, f.y); c.scale(1, 0.52);
+      const rg = c.createRadialGradient(0, 0, 2, 0, 0, rr);
+      rg.addColorStop(0, 'rgba(14,8,4,0.86)'); rg.addColorStop(0.55, 'rgba(34,18,8,0.62)'); rg.addColorStop(0.82, 'rgba(200,80,20,0.45)'); rg.addColorStop(1, 'rgba(80,30,10,0)');
+      c.fillStyle = rg; c.beginPath(); c.arc(0, 0, rr, 0, 6.28); c.fill(); c.restore();
+    } else if (f.kind === 'lightning') {
+      const op = clamp((t < 0.2 ? 1 : (0.72 + 0.28 * Math.sin(t * 60))) * (1 - Math.pow(t, 2.2)), 0, 1);
+      if (!f.crack) { f.crack = f.pts.map(() => ({ x: 0, y: 0 })); f.crackAt = performance.now(); }
+      if (performance.now() - f.crackAt > 55) { f.crack = f.pts.map((p, i) => i === 0 || i === f.pts.length - 1 ? { x: 0, y: 0 } : { x: (Math.random() - 0.5) * 14, y: (Math.random() - 0.5) * 8 }); f.crackAt = performance.now(); }
+      c.lineJoin = 'round'; c.lineCap = 'round';
+      c.beginPath(); f.pts.forEach((p, i) => { const q = f.crack[i]; if (i === 0) c.moveTo(p.x + q.x, p.y + q.y); else c.lineTo(p.x + q.x, p.y + q.y); });
+      // v0.2.9: canvas shadowBlur 는 소프트웨어 렌더링에서 매우 느리므로 다중 스트로크(넓은 외광→색→백색 코어)로 대체
+      c.globalAlpha = op * 0.28; c.strokeStyle = f.color; c.lineWidth = f.w * 3.2; c.stroke();
+      c.globalAlpha = op * 0.55; c.lineWidth = f.w * 1.9; c.stroke();
+      c.globalAlpha = op; c.strokeStyle = f.color; c.lineWidth = f.w * 1.0; c.stroke();
+      c.strokeStyle = f.color2; c.lineWidth = f.w * 0.4; c.stroke();
+      c.globalAlpha = op * 0.55; c.fillStyle = f.color2;
+      const ex = f.pts[f.pts.length - 1].x, ey = (f.gy || f.pts[f.pts.length - 1].y) - 4;
+      c.beginPath(); c.ellipse(ex, ey, 20 * (0.7 + 0.7 * Math.min(1, t * 3)), 10 * (0.7 + 0.7 * Math.min(1, t * 3)), 0, 0, 6.28); c.fill();
+    } else if (f.kind === 'ember') {
+      const q = t;
+      const px = f.x + f.drift * q + Math.sin(q * 9 + f.x) * 5, py = f.y - f.height * q;
+      const tw = 0.5 + 0.5 * Math.sin(q * 34 + f.x);
+      c.globalAlpha = Math.sin(q * Math.PI) * (0.55 + 0.45 * tw);
+      const rr = f.size * (1 - q * 0.5) * (0.7 + 0.5 * tw);
+      const rg = c.createRadialGradient(px, py, 0, px, py, rr * 2.2);
+      rg.addColorStop(0, '#FFF3C4'); rg.addColorStop(0.4, f.color); rg.addColorStop(1, 'rgba(255,120,40,0)');
+      c.fillStyle = rg; c.beginPath(); c.arc(px, py, rr * 2.2, 0, 6.28); c.fill();
+    } else if (f.kind === 'leaf') {
+      const a = f.a0 + f.swirl * t * 1.8;
+      const px = f.cx + Math.cos(a) * f.rr * (1 - t * 0.25), py = f.cy + Math.sin(a) * f.rr * 0.5 * (1 - t * 0.25) - f.hgt * t;
+      c.globalAlpha = Math.sin(t * Math.PI) * 0.9;
+      c.save(); c.translate(px, py); c.rotate(a + t * 5);
+      c.fillStyle = f.color; c.beginPath(); c.ellipse(0, 0, f.size, f.size * 0.48, 0, 0, 6.28); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-f.size, 0); c.lineTo(f.size, 0); c.stroke();
+      c.restore();
     }
     c.restore();
   }
