@@ -1,7 +1,8 @@
-# 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 빌드 (v0.2.5 · v2.5 UX·아이콘 수정)
+# 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 빌드 (v0.2.6 · v2.6 전용 스플래시 교체)
 
 > 해가 가장 오래 머무는 언덕, 하늘언덕 마을에서 시작되는 왕도 판타지 SRPG.
 > **2단계 범위**: 프롤로그 + 제1장 3스테이지(`1-1` ~ `1-3`) — 대화 9씬 · 동료 합류(니아 · 아엘 · 세라) · 보스 `카르논` · 제1장 엔딩 예고까지의 "작은 완결" 체험판.
+> **v2.6 변경**: **전용 전체화면 로고/키아트 스플래시 교체(B안)** — 앱 실행 첫 화면에 뜨던 둥근 앱 아이콘 덩어리를 없애고 전용 스플래시로 교체. ① **`resources/splash.png` (2732×2732 정사각 마스터)** — 딥네이비(`#15233F`) 별빛 배경 위에 금빛 **VELLANOR** 로고 + 4인 파티 + 하늘언덕 성을 페더 타원 키아트로 배치. 로고·캐릭터·성이 모두 **중앙 42.9% 안전 코어(1172px 정사각)** 안에 있어 가로 16:9(`1280×720`) · 21:9 가로/세로(폴드 접힘) · 폴드 펼침 5:4/4:3 · 세로 9:19 어느 크롭에서도 잘리지 않음(`qa/v26_splash_preview.png`). ② **Android 12+ 스플래시** — `styles.xml`의 `AppTheme.NoActionBarLaunch(Theme.SplashScreen)`에 `windowSplashScreenBackground #15233F` · `windowSplashScreenAnimatedIcon @drawable/splash_icon`(투명 여백 크레스트 메달리온) · `windowSplashScreenIconBackgroundColor #15233F` · `postSplashScreenTheme @style/AppTheme.NoActionBar` 설정, `tools/android-configure.py`가 `resources/splash.png` → `drawable/splash.png` + `drawable-land-*/splash.png` 5(16:9) + `drawable-port-*/splash.png` 5(9:16)와 `drawable-*/splash_icon.png` 5(288dp) 생성. ③ **인앱 전체화면 스플래시** — `#app-splash`(`src/assets/splash.webp` 1280×1280)가 부팅 동안 최소 1.15초 표시(최대 3.4초 상한) 후 타이틀 준비 완료 시 420ms 페이드 아웃(`main.js` `hideAppSplash`). `capacitor.config.ts` `launchShowDuration 800→500` · `launchFadeOutDuration 280` · `launchAutoHide true`. 기존 v2.5 UX·아이콘, v2.4 이동 잔상 수정, BGM 즉시 정지, 오디오 5곡 모두 무변경/유지 — 상세 `qa/v26_report.md`
 > **v2.5 변경**: **UX 2건 + 앱 아이콘 리디자인** — ① 스테이지 클리어 후 월드맵으로 돌아오면 방금 깬 스테이지가 아니라 **다음 해금 스테이지로 커서·포커스·선택이 자동 이동**(`worldmap.js focusNextStageAfterClear`·`battle_ui.js afterVictory`; 1-1→1-2, 1-2→1-3, 1-3 클리어→엔딩→월드맵 1-3, 모두 클리어면 마지막 노드). 첫 진입 기본 선택도 "개방 & 미클리어 첫 스테이지"로 바로잡음. ② 대화 **AUTO** — 타이핑이 끝난 뒤 글자 수와 무관하게 **짧은 호흡(보통 0.42초 · 느림 0.52초 · 빠름 0.34초, 대화 오토 속도 설정 연동)** 만 두고 다음 대사로 넘어감(기존 1.2초+글자당 40ms, 최대 2.4초 → 실측 중앙값 2,436ms → 456ms). ③ **앱 아이콘 꽉 찬 리디자인** — 바깥 여백 10.2% → 0%, 프레임이 캔버스 가장자리까지 차도록 다시 그리고 `resources/icon.png`(1024) · `icon-48/192/512` · `apple-touch-icon` · `maskable-512`(안전영역 86%) · Android mipmap 15종 일괄 적용 — 상세 `qa/v25_report.md`
 > **v2.4 변경**: **이동 잔상 핫픽스** — WebGL(three.js) 전투에서 유닛을 이동시키면 스프라이트가 출발 타일로 되돌아가 제자리에 멈추고 도착 타일에는 선택 커서·링만 남던 문제를 수정. `BattleScene.animateMove`가 스텝마다 유닛 좌표(`unit.x/y`)를 확정하고 스프라이트를 그 타일에 고정하며, 연출 종료 후 `refreshUnit`으로 한 번 더 맞춘다. Canvas2D 폴백(`FallbackScene2D.animateMove`)도 같은 규약(스텝 확정 + `onStep` 콜백 + `finally` 정리)으로 통일. `Battle.doMove`는 연출이 끊겨도 도착 좌표를 확정한다. 기능·텍스트·오디오 변경 없음 — 상세 `qa/v24_ghost_bug_report.md`.
 > **v2.3 변경**: 한국어 대사·텍스트 전수 검수 — 대화 9씬 124줄(맥락·중복·말줄임표·조사)·전투 말풍선/로그·UI·스킬 47종·직업·스테이지 설명 교정, 주인공 이름·직업명 **조사 자동 선택**(받침 유무로 `은/는` · `을/를` · `으로/로`). 기능·오디오·UI 레이아웃 변경 없음 — 상세 `qa/v23_korean_proofread_report.md`.
@@ -78,12 +79,12 @@ npm install
 python3 tools/build.py              # dist/ + vellanor-playtest-standalone.html 생성
 npx cap add android                 # 최초 1회
 npx cap sync android
-python3 tools/android-configure.py  # sensorLandscape · 전체화면(노치 shortEdges) · 앱 이름/패키지 · mipmap 아이콘 15종
+python3 tools/android-configure.py  # sensorLandscape · 전체화면(노치 shortEdges) · 앱 이름/패키지 · mipmap 아이콘 15종 · 스플래시 11종 + Android 12+ splash_icon 5종
 cd android && ./gradlew assembleDebug
 ```
 
 - `capacitor.config.ts`: `appId com.vellanor.chronicle`, `appName 벨라노어 연대기`, `webDir dist`, 배경 `#15233F`, `StatusBar` 오버레이, `SplashScreen`, `Preferences`, `ScreenOrientation`.
-- `tools/android-configure.py`: `AndroidManifest.xml` 의 `MainActivity` 에 `android:screenOrientation="sensorLandscape"` · `configChanges` · `keepScreenOn` · `hardwareAccelerated`, `styles.xml` 몰입형 전체화면, `strings.xml`, `resources/icon.png` → mipmap 아이콘(launcher/round/foreground/adaptive). `python3 tools/android-configure.py --mock-test` 로 임시 트리 모의 검증 가능.
+- `tools/android-configure.py`: `AndroidManifest.xml` 의 `MainActivity` 에 `android:screenOrientation="sensorLandscape"` · `configChanges` · `keepScreenOn` · `hardwareAccelerated`, `styles.xml` 몰입형 전체화면 + Android 12+ 스플래시(`windowSplashScreenBackground #15233F` · `windowSplashScreenAnimatedIcon @drawable/splash_icon` · `windowSplashScreenIconBackgroundColor` · `postSplashScreenTheme`), `strings.xml`, `resources/icon.png` → mipmap 아이콘(launcher/round/foreground/adaptive), `resources/splash.png` → `drawable/splash.png`(정사각 720) + `drawable-land-*/splash.png` 5(16:9) + `drawable-port-*/splash.png` 5(9:16), `resources/splash_icon.png` → `drawable-*/splash_icon.png` 5(288dp × 밀도). `python3 tools/android-configure.py --mock-test` 로 임시 트리 모의 검증(2회 실행 멱등성 포함) 가능.
 - `.github/workflows/android-apk.yml`: GitHub Actions 에서 웹 빌드 → `cap add/sync` → `android-configure.py` → debug APK(및 태그/키스토어가 있으면 서명 release APK) 아티팩트 업로드.
 - 네이티브 브리지(`src/js/native/bridge.js`): 상태바 숨김·가로 고정·하드웨어 뒤로가기·앱 비활성 시 저장/오디오 정지/복귀 시 일시정지 모달·WakeLock.
 - 상세: `docs/ANDROID.md` (원 설계 문서).
@@ -98,12 +99,13 @@ vellanor-v2/
 ├─ dist/                               # 실행 빌드 (PWA) — index.html, css, js/game.js, assets, manifest, sw.js
 ├─ src/                                # 소스 (js, css, data/*.json, assets, vendor/three r160, index.html, sw.js, manifest)
 │  ├─ assets/audio/                    # v2.2 오케스트라 BGM 5곡 (title·journey·battle·boss·ending.mp3, 64kbps 스테레오 48kHz)
+│  ├─ assets/splash.webp               # v2.6 인앱 전체화면 스플래시(1280×1280, resources/splash.png 파생)
 │  ├─ data/  balance · terrain · skills · classes · items · enemies · chapters · stages · dialogues
 │  └─ js/    main · battle · ai · pathfind · unit · save · audio · i18n(+i18n_data 번역 사전) · render/(scene WebGL, fallback2d) · ui/(dialogue·worldmap·party·battle_ui·settings·modal) · native/bridge
 ├─ tools/   build.py (esbuild 번들 + standalone) · android-configure.py (--mock-test)
 ├─ docs/    design_doc.md (1단계 설계 원문) · PLAYTEST_NOTES.md (2단계 구현·규칙·한계) · ANDROID.md
-├─ qa/      ui_overlap_report.md · v23_korean_proofread_report.md · v24_ghost_bug_report.md · v25_report.md · v25_icon_compare.png · v21_*/v22_*/v23_*/v24_*/v25_*_results.json · screenshots/ (v21_* 13장 + v22_* 2장 + v23_* 4장 + v24_* 23장)
-├─ resources/icon.png (1024×1024) · capacitor.config.ts · .github/workflows/android-apk.yml · package.json
+├─ qa/      ui_overlap_report.md · v23_korean_proofread_report.md · v24_ghost_bug_report.md · v25_report.md · v26_report.md · v25_icon_compare.png · v26_splash_preview.png · v21_*/…/v26_*_results.json · screenshots/ (v21_* 13장 + v22_* 2장 + v23_* 4장 + v24_* 23장 + v26_* 9장)
+├─ resources/icon.png (1024×1024) · splash.png (2732×2732) · splash_icon.png (1024, Android 12+ 크레스트) · capacitor.config.ts · .github/workflows/android-apk.yml · package.json
 └─ README.md
 ```
 
@@ -147,6 +149,17 @@ BGM 5곡(3.68MB)을 소스·dist·단독 HTML(base64)에 넣으면 전체 소스
 | `vellanor-v25-SHA256SUMS.txt` | 산출물 SHA-256 |
 | `qa/v25_report.md` | 3건 수정 내역 · AUTO 텀 실측 · 아이콘 비교 · 회귀 결과 · 용량 |
 | `qa/v25_icon_compare.png` | 기존 vs 신규 아이콘 + Adaptive 원형/둥근사각 미리보기 + 축소 미리보기 |
+
+### v2.6 배포 산출물 (전용 스플래시 교체)
+
+| 파일 | 내용 |
+|---|---|
+| `vellanor-v26-patch.patch` | v2.5(`965f5db`) → v2.6 변경 13파일 unified/binary diff (`vellanor-v2/` 트리 루트에서 `git apply --binary -p1 vellanor-v26-patch.patch`) |
+| `vellanor-v26-SHA256SUMS.txt` | 산출물 SHA-256 |
+| `resources/splash.png` | 2732×2732 정사각 스플래시 마스터 (딥네이비 #15233F · 안전영역 중앙 42.9%) |
+| `resources/splash_icon.png` | Android 12+ `windowSplashScreenAnimatedIcon` 원본(1024, 투명 여백 크레스트) |
+| `qa/v26_report.md` | 스플래시 규격 · Android 12+ 처리 방식 · capacitor.config 변경 · `--mock-test` · QA · 한계 |
+| `qa/v26_splash_preview.png` | 마스터 + 안전영역 오버레이 + 16:9 · 21:9 · 5:4 · 4:3 · 9:19 크롭 시뮬레이션 |
 
 ---
 

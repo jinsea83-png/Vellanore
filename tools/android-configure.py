@@ -6,6 +6,11 @@
  2) values/styles.xml    : 몰입형 전체화면(상태바/내비바 투명, 노치 shortEdges, windowBackground #15233F)
  3) values/strings.xml   : 앱 이름 '벨라노어 연대기' / 패키지 com.vellanor.chronicle
  4) 앱 아이콘            : resources/icon.png → mipmap-* (ic_launcher / round / foreground + adaptive-icon)
+ 5) 스플래시(v2.6)       : resources/splash.png → drawable/splash.png + drawable-land-*/splash.png(16:9) + drawable-port-*/splash.png(9:16)
+                           resources/splash_icon.png → drawable-*/splash_icon.png (Android 12+ 크레스트 심볼)
+                           AppTheme.NoActionBarLaunch(Theme.SplashScreen) 에 windowSplashScreenBackground(#15233F) ·
+                           windowSplashScreenAnimatedIcon(@drawable/splash_icon) · windowSplashScreenIconBackgroundColor ·
+                           postSplashScreenTheme(AppTheme.NoActionBar) 설정 — 기본 둥근 앱 아이콘 덩어리 제거
 사용:
   python3 tools/android-configure.py [프로젝트 루트 경로]
   python3 tools/android-configure.py --mock-test      # 임시 가짜 android/ 트리로 모의 검증
@@ -29,6 +34,14 @@ ANDROID = ROOT / 'android'
 RES = ANDROID / 'app' / 'src' / 'main' / 'res'
 MANIFEST = ANDROID / 'app' / 'src' / 'main' / 'AndroidManifest.xml'
 ICON = ROOT / 'resources' / 'icon.png'
+SPLASH = ROOT / 'resources' / 'splash.png'            # v2.6: 2732×2732 정사각 스플래시 마스터
+SPLASH_ICON = ROOT / 'resources' / 'splash_icon.png'  # v2.6: Android 12+ windowSplashScreenAnimatedIcon (1024, 투명 여백 크레스트)
+SPLASH_BG = BG                                         # #15233F — 스플래시 배경(마스터 가장자리와 동일)
+# 밀도별 픽셀 크기(16:9 가로·9:16 세로 크롭, 정사각 폴백). Capacitor 7 템플릿의 drawable-{land,port}-* 폴더 규격과 호환.
+SPLASH_LAND = {'mdpi': (480, 270), 'hdpi': (800, 450), 'xhdpi': (1280, 720), 'xxhdpi': (1600, 900), 'xxxhdpi': (1920, 1080)}
+SPLASH_PORT = {'mdpi': (270, 480), 'hdpi': (450, 800), 'xhdpi': (720, 1280), 'xxhdpi': (900, 1600), 'xxxhdpi': (1080, 1920)}
+SPLASH_SQUARE = (720, 720)
+SPLASH_ICON_SIZES = {'mdpi': 288, 'hdpi': 432, 'xhdpi': 576, 'xxhdpi': 864, 'xxxhdpi': 1152}  # 288dp × 밀도
 
 def must(p, msg=''):
     if not p.exists():
@@ -90,8 +103,51 @@ def patch_styles():
         <item name="android:windowBackground">{BG}</item>
     </style>
 </resources>''')
+    # v2.6: Android 12+ 스플래시(Theme.SplashScreen) — 딥네이비 배경 + 크레스트 심볼로 기본 둥근 앱 아이콘 덩어리를 대체
+    s = patch_launch_style(s)
     styles.write_text(s, encoding='utf-8')
-    print('[ok] values/styles.xml — 몰입형 전체화면 / 노치 shortEdges')
+    print('[ok] values/styles.xml — 몰입형 전체화면 / 노치 shortEdges / Android 12+ 스플래시(windowSplashScreen*)')
+
+SPLASH_STYLE_ITEMS = {
+    'windowSplashScreenBackground': SPLASH_BG,
+    'windowSplashScreenAnimatedIcon': '@drawable/splash_icon',
+    'windowSplashScreenIconBackgroundColor': SPLASH_BG,
+    'postSplashScreenTheme': '@style/AppTheme.NoActionBar',
+}
+
+def patch_launch_style(s):
+    """AppTheme.NoActionBarLaunch(parent=Theme.SplashScreen)에 Android 12+ 스플래시 항목을 설정한다.
+    - windowSplashScreenBackground: 딥네이비 단색(스플래시 마스터 가장자리와 같은 #15233F)
+    - windowSplashScreenAnimatedIcon: 투명 여백이 있는 크레스트 메달리온(@drawable/splash_icon)
+      → 지정하지 않으면 OS가 기본 런처 아이콘(둥근 사각 앱 아이콘 덩어리)을 중앙에 띄운다.
+    - windowSplashScreenIconBackgroundColor: 아이콘 뒤 배경도 #15233F
+    - postSplashScreenTheme: 스플래시 종료 후 AppTheme.NoActionBar 로 전환
+    기존 android:background=@drawable/splash 는 Android 11 이하(레거시 경로) 폴백용으로 유지한다."""
+    def set_item(block, name, val):
+        pat = rf'<item name="{re.escape(name)}">.*?</item>'
+        new = f'<item name="{name}">{val}</item>'
+        if re.search(pat, block, flags=re.S):
+            return re.sub(pat, new, block, count=1, flags=re.S)
+        return block.replace('</style>', f'    {new}\n    </style>')
+
+    m = re.search(r'<style name="AppTheme\.NoActionBarLaunch"[^>]*>.*?</style>', s, flags=re.S)
+    if m:
+        block = m.group(0)
+        head = block.split('>')[0]
+        if 'parent=' in head:
+            block = re.sub(r'parent="[^"]*"', 'parent="Theme.SplashScreen"', block, count=1)
+        else:
+            block = block.replace('name="AppTheme.NoActionBarLaunch"', 'name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen"', 1)
+        if 'android:background' not in block:
+            block = block.replace('</style>', '        <item name="android:background">@drawable/splash</item>\n    </style>')
+        for k, v in SPLASH_STYLE_ITEMS.items():
+            block = set_item(block, k, v)
+        return s[:m.start()] + block + s[m.end():]
+    launch = ['    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">',
+              '        <item name="android:background">@drawable/splash</item>']
+    launch += [f'        <item name="{k}">{v}</item>' for k, v in SPLASH_STYLE_ITEMS.items()]
+    launch.append('    </style>')
+    return s.replace('</resources>', '\n' + '\n'.join(launch) + '\n</resources>')
 
 def patch_strings():
     p = RES / 'values' / 'strings.xml'
@@ -155,6 +211,50 @@ def make_icons():
 ''', encoding='utf-8')
     print('[ok] 앱 아이콘 — mipmap-* (ic_launcher / round / foreground / adaptive)')
 
+def _save_splash_png(im, path):
+    """스플래시 PNG 는 256색 팔레트(PNG-8)로 저장해 APK 용량을 줄인다(금빛 글로우·네이비 그라데이션 육안 차이 거의 없음)."""
+    from PIL import Image
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        q = im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
+        q.save(path, optimize=True)
+    except Exception:
+        im.save(path, optimize=True)
+
+def make_splashes():
+    """v2.6: resources/splash.png(2732×2732 정사각 마스터) → Android 스플래시 드로어블.
+    마스터 중앙 안전영역(가로 42.9%·세로 42.9% = 1172px 정사각)에 로고+4인+성이 모두 들어 있어,
+      · 가로 16:9 크롭(중앙 1537px 밴드)   → drawable-land-*/splash.png 5종
+      · 세로 9:16 크롭(중앙 1537px 밴드)   → drawable-port-*/splash.png 5종
+      · 정사각 폴백(전체 마스터)           → drawable/splash.png (720×720)
+    중 어느 크롭에서도 로고·캐릭터·성이 잘리지 않는다(CENTER_CROP)."""
+    from PIL import Image
+    must(SPLASH, 'resources/splash.png (2732×2732 정사각 마스터) 파일이 필요합니다.')
+    src = Image.open(SPLASH).convert('RGB')
+    w, h = src.size
+    lh = int(round(w * 9 / 16)); ly = (h - lh) // 2
+    land = src.crop((0, ly, w, ly + lh))
+    pw = int(round(h * 9 / 16)); px = (w - pw) // 2
+    port = src.crop((px, 0, px + pw, h))
+    for d, size in SPLASH_LAND.items():
+        _save_splash_png(land.resize(size, Image.LANCZOS), RES / f'drawable-land-{d}' / 'splash.png')
+    for d, size in SPLASH_PORT.items():
+        _save_splash_png(port.resize(size, Image.LANCZOS), RES / f'drawable-port-{d}' / 'splash.png')
+    _save_splash_png(src.resize(SPLASH_SQUARE, Image.LANCZOS), RES / 'drawable' / 'splash.png')
+    print('[ok] 스플래시 — drawable/splash.png(정사각) · drawable-land-*/splash.png 5(16:9) · drawable-port-*/splash.png 5(9:16)')
+
+def make_splash_icons():
+    """v2.6: Android 12+ windowSplashScreenAnimatedIcon — resources/splash_icon.png(1024, 투명 여백 크레스트) →
+    drawable-*/splash_icon.png (288dp × 밀도). 기본 앱 아이콘 대신 깔끔한 크레스트만 중앙에 표시된다."""
+    from PIL import Image
+    must(SPLASH_ICON, 'resources/splash_icon.png (1024×1024 투명 여백 크레스트) 파일이 필요합니다.')
+    src = Image.open(SPLASH_ICON).convert('RGBA')
+    for d, size in SPLASH_ICON_SIZES.items():
+        folder = RES / f'drawable-{d}'
+        folder.mkdir(parents=True, exist_ok=True)
+        src.resize((size, size), Image.LANCZOS).save(folder / 'splash_icon.png', optimize=True)
+    print('[ok] Android 12+ 스플래시 아이콘 — drawable-*/splash_icon.png 5 (288dp 크레스트)')
+
 # ---------------- 모의 검증 ----------------
 MOCK_MANIFEST = '''<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -178,7 +278,13 @@ MOCK_MANIFEST = '''<?xml version="1.0" encoding="utf-8"?>
 '''
 MOCK_STYLES = '''<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+    </style>
+
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
     </style>
 </resources>
@@ -193,7 +299,7 @@ MOCK_STRINGS = '''<?xml version="1.0" encoding="utf-8"?>
 '''
 
 def mock_test():
-    global ROOT, ANDROID, RES, MANIFEST, ICON
+    global ROOT, ANDROID, RES, MANIFEST, ICON, SPLASH, SPLASH_ICON
     tmp = pathlib.Path(tempfile.mkdtemp(prefix='vellanor-android-mock-'))
     try:
         ROOT = tmp
@@ -201,6 +307,8 @@ def mock_test():
         RES = ANDROID / 'app' / 'src' / 'main' / 'res'
         MANIFEST = ANDROID / 'app' / 'src' / 'main' / 'AndroidManifest.xml'
         ICON = tmp / 'resources' / 'icon.png'
+        SPLASH = tmp / 'resources' / 'splash.png'
+        SPLASH_ICON = tmp / 'resources' / 'splash_icon.png'
         (RES / 'values').mkdir(parents=True, exist_ok=True)
         MANIFEST.parent.mkdir(parents=True, exist_ok=True)
         ICON.parent.mkdir(parents=True, exist_ok=True)
@@ -208,13 +316,26 @@ def mock_test():
         (RES / 'values' / 'styles.xml').write_text(MOCK_STYLES, encoding='utf-8')
         (RES / 'values' / 'strings.xml').write_text(MOCK_STRINGS, encoding='utf-8')
         # 실제 아이콘 복사(없으면 더미)
-        real_icon = pathlib.Path(__file__).resolve().parent.parent / 'resources' / 'icon.png'
+        res_dir = pathlib.Path(__file__).resolve().parent.parent / 'resources'
+        real_icon = res_dir / 'icon.png'
         if real_icon.exists():
             shutil.copyfile(real_icon, ICON)
         else:
             from PIL import Image
             Image.new('RGBA', (1024, 1024), (21, 35, 63, 255)).save(ICON)
-        patch_manifest(); patch_styles(); patch_strings(); make_icons()
+        real_splash = res_dir / 'splash.png'
+        if real_splash.exists():
+            shutil.copyfile(real_splash, SPLASH)
+        else:
+            from PIL import Image
+            Image.new('RGB', (2732, 2732), (21, 35, 63)).save(SPLASH)
+        real_sicon = res_dir / 'splash_icon.png'
+        if real_sicon.exists():
+            shutil.copyfile(real_sicon, SPLASH_ICON)
+        else:
+            from PIL import Image
+            Image.new('RGBA', (1024, 1024), (0, 0, 0, 0)).save(SPLASH_ICON)
+        patch_manifest(); patch_styles(); patch_strings(); make_icons(); make_splashes(); make_splash_icons()
         # ---- 검증 ----
         m = MANIFEST.read_text(encoding='utf-8')
         assert 'android:screenOrientation="sensorLandscape"' in m, 'sensorLandscape 누락'
@@ -234,7 +355,29 @@ def mock_test():
                 assert (RES / f'mipmap-{d}' / name).exists(), f'mipmap-{d}/{name} 누락'
         from PIL import Image
         assert Image.open(RES / 'mipmap-xxxhdpi' / 'ic_launcher.png').size == (192, 192)
-        print('MOCK TEST PASSED — AndroidManifest(sensorLandscape) · styles(전체화면/노치) · strings · mipmap 아이콘 15개 · XML 파싱 OK')
+        # v2.6: Android 12+ 스플래시 테마 + 드로어블(가로 5 · 세로 5 · 정사각 1 · 아이콘 5) 검증
+        assert 'windowSplashScreenBackground' in st and SPLASH_BG in st, 'windowSplashScreenBackground 누락'
+        assert 'windowSplashScreenAnimatedIcon' in st and '@drawable/splash_icon' in st, 'windowSplashScreenAnimatedIcon 누락'
+        assert 'windowSplashScreenIconBackgroundColor' in st, 'windowSplashScreenIconBackgroundColor 누락'
+        assert 'postSplashScreenTheme' in st and '@style/AppTheme.NoActionBar' in st, 'postSplashScreenTheme 누락'
+        assert 'AppTheme.NoActionBarLaunch' in st and 'Theme.SplashScreen' in st, 'launch 테마 누락'
+        assert 'android:background' in st and '@drawable/splash' in st, '레거시 스플래시 background 누락'
+        # idempotency — 두 번째 실행에서도 항목이 중복 삽입되지 않는다
+        patch_manifest(); patch_styles(); patch_strings(); make_icons(); make_splashes(); make_splash_icons()
+        st2 = (RES / 'values' / 'styles.xml').read_text(encoding='utf-8')
+        ET.parse(RES / 'values' / 'styles.xml')
+        for k in SPLASH_STYLE_ITEMS:
+            assert st2.count(f'name="{k}"') == 1, f'{k} 중복 삽입'
+        assert st2.count('windowSplashScreenAnimatedIcon') == 1
+        for d, size in SPLASH_LAND.items():
+            assert Image.open(RES / f'drawable-land-{d}' / 'splash.png').size == size, f'drawable-land-{d} 크기 불일치'
+        for d, size in SPLASH_PORT.items():
+            assert Image.open(RES / f'drawable-port-{d}' / 'splash.png').size == size, f'drawable-port-{d} 크기 불일치'
+        assert Image.open(RES / 'drawable' / 'splash.png').size == SPLASH_SQUARE, 'drawable/splash.png 크기 불일치'
+        for d, size in SPLASH_ICON_SIZES.items():
+            assert Image.open(RES / f'drawable-{d}' / 'splash_icon.png').size == (size, size), f'drawable-{d}/splash_icon.png 크기 불일치'
+        print('MOCK TEST PASSED — AndroidManifest(sensorLandscape) · styles(전체화면/노치/Android12+ 스플래시) · strings · mipmap 아이콘 15개 · '
+              '스플래시 11종(가로 5·세로 5·정사각 1) · splash_icon 5종 · XML 파싱 OK')
         # v2.2: 오디오 BGM 에셋 포함 여부 (src/assets/audio · dist/assets/audio 5곡)
         for d in ['src', 'dist']:
             ad = pathlib.Path(__file__).resolve().parent.parent / d / 'assets' / 'audio'
@@ -256,4 +399,6 @@ if __name__ == '__main__':
     patch_styles()
     patch_strings()
     make_icons()
+    make_splashes()
+    make_splash_icons()
     print('완료 — 이제 `cd android && ./gradlew assembleDebug` 로 APK를 빌드할 수 있습니다.')

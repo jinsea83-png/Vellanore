@@ -28,9 +28,15 @@ const config: CapacitorConfig = {
       style: 'LIGHT', // 어두운 배경 위 밝은 아이콘
     },
     SplashScreen: {
-      launchShowDuration: 800,
+      // v2.6: 전용 전체화면 스플래시(resources/splash.png) — Android 12+ 시스템 스플래시는
+      // 딥네이비(#15233F) 배경 + 크레스트 심볼(@drawable/splash_icon)만 잠깐 보여 주고,
+      // 곧바로 인앱 전체화면 키아트 스플래시(#app-splash)로 이어져 타이틀 화면으로 페이드 전환한다.
+      launchShowDuration: 500,      // 800 → 500ms (시스템 스플래시 유지)
+      launchAutoHide: true,
+      launchFadeOutDuration: 280,   // 종료 페이드 아웃(ms)
       backgroundColor: '#15233FFF',
       androidScaleType: 'CENTER_CROP',
+      androidSplashResourceName: 'splash',
       showSpinner: false,
     },
     Preferences: {

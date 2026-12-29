@@ -435,9 +435,39 @@ app.handleBack = function () {
   return false;
 };
 
+// ---------- v2.6: 전용 전체화면 스플래시 ----------
+// 부팅 동안 #app-splash(키아트)를 최소 APP_SPLASH_MIN_MS 이상 보여 주고, 타이틀 준비가 끝나면
+// 페이드 아웃한다. 로딩이 늦어도 APP_SPLASH_MAX_MS 안에 반드시 걷힌다(로딩 바 화면으로 자연 전환).
+const APP_SPLASH_MIN_MS = 1150;
+const APP_SPLASH_MAX_MS = 3400;
+const appSplashT0 = performance.now();
+let appSplashHidden = false;
+
+function initAppSplash() {
+  const el = $('#app-splash');
+  const img = $('#app-splash-img');
+  if (!el) return;
+  if (img && !img.getAttribute('src')) img.src = assetUrl('assets/splash.webp');
+  document.body.classList.add('splash-on');
+  setTimeout(hideAppSplash, APP_SPLASH_MAX_MS);
+}
+
+function hideAppSplash() {
+  if (appSplashHidden) return;
+  appSplashHidden = true;
+  const el = $('#app-splash');
+  if (!el) return;
+  const wait = Math.max(0, APP_SPLASH_MIN_MS - (performance.now() - appSplashT0));
+  setTimeout(() => {
+    el.classList.add('hiding');
+    setTimeout(() => { el.classList.add('gone'); document.body.classList.remove('splash-on'); }, 480);
+  }, wait);
+}
+
 // ---------- 부트 ----------
 async function boot() {
   layout();
+  initAppSplash();
   scheduleRelayout();
   await initStorage();
   app.settings = loadSettings();
@@ -465,10 +495,12 @@ async function boot() {
   app.showScreen('title');
   audio.playBgm('title');
   refreshTitle();
+  hideAppSplash();
 }
 
 boot().catch((e) => {
   console.error('boot failed', e);
+  hideAppSplash();
   const tip = $('#loading-tip');
   if (tip) tip.textContent = '초기화 중 오류가 발생했어요: ' + (e && e.message ? e.message : e);
 });

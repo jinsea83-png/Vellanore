@@ -1,8 +1,8 @@
 {
   "name": "vellanor-chronicle",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "private": true,
-  "description": "《벨라노어 연대기 (VELLANOR)》 2단계 v2.5 UX·아이콘 수정 — 스테이지 클리어 후 월드맵 복귀 시 다음 해금 스테이지로 커서 자동 이동 · 대화 AUTO 호흡 0.42초로 단축 · 앱 아이콘 꽉 찬 리디자인 적용 / v2.4 이동 잔상 핫픽스·v2.3 한국어 검수·v2.2 오케스트라 BGM 5곡 유지",
+  "description": "《벨라노어 연대기 (VELLANOR)》 2단계 v2.6 전용 스플래시 교체 — 전체화면 로고/키아트 스플래시(resources/splash.png, 안전영역 중앙 정렬) · Android 12+ windowSplashScreen* 처리(딥네이비 배경 + 크레스트 심볼) · 부팅 인앱 스플래시 페이드 아웃 / v2.5 UX·아이콘 · v2.4 이동 잔상 · v2.3 한국어 검수 · v2.2 오케스트라 BGM 5곡 유지",
   "license": "UNLICENSED",
   "scripts": {
     "serve": "python3 -m http.server 5173 --directory dist",
