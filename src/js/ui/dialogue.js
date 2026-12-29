@@ -213,12 +213,14 @@ export function playDialogue(app, sceneId) {
       clearTimeout(autoTimer);
       autoTimer = setTimeout(() => { if (skipping && !waitingChoice) advance(); }, 40);
     }
+    // v2.5: AUTO — 한 대사가 타이핑 완료된 뒤 짧은 호흡만 두고 바로 다음 대사로 넘어간다.
+    // 예전에는 글자 수에 비례(1.2초 + 글자당 40ms, 최대 2.4초)해 대기했으나, 이제 표시 완료 후
+    // 0.34~0.52초의 짧은 호흡만 둔다. 대기 시작점은 타이핑 완료 시점(afterLineShown)이라
+    // '대화 글자 속도'가 느리면 타이핑 자체가 길어지고, 호흡 길이는 '대화 오토 속도' 설정에 연동된다.
+    const AUTO_BREATH_MS = [520, 420, 340]; // 0 느림 · 1 보통 · 2 빠름
     function scheduleAuto() {
       clearTimeout(autoTimer);
-      const text = pages[pageIdx] || '';
-      const base = 1200 + text.length * 40;
-      const factor = [1.5, 1.0, 0.65][app.settings.autoSpeed ?? 1] || 1;
-      const wait = Math.min(2400 * factor, base * factor);
+      const wait = AUTO_BREATH_MS[app.settings.autoSpeed ?? 1] || AUTO_BREATH_MS[1];
       autoTimer = setTimeout(() => { if (autoOn && !waitingChoice && !typing) advance(); }, wait);
     }
 

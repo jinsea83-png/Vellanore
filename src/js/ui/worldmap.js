@@ -2,7 +2,8 @@
 import { $, h, assetUrl, ELEMENTS } from '../util.js';
 import { t, applyI18n } from '../i18n.js';
 
-const state = { chapterId: '1', stageId: 'P' };
+// v2.5: stageId 초기값 null — 첫 진입 시 '개방 & 미클리어 첫 스테이지'로 기본 선택(기존에는 'P'가 늘 개방이라 P에 머물렀다)
+const state = { chapterId: '1', stageId: null, revealStageId: null };
 
 export function renderWorldmap(app) {
   const save = app.save;
@@ -44,6 +45,40 @@ export function renderWorldmap(app) {
   }
 
   renderCard(app);
+
+  // v2.5: 스테이지 클리어 직후 복귀 — 다음 스테이지 버튼으로 포커스·강조를 1회 이동
+  if (state.revealStageId) {
+    const target = state.revealStageId;
+    state.revealStageId = null;
+    const card = $('#wm-card');
+    const el = card.querySelector(`[data-ui="wm-stage-${target}"]`) || card.querySelector('[data-ui="wm-launch"]');
+    if (el) {
+      el.classList.add('focus-next');
+      try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { /* ignore */ } }
+      setTimeout(() => { try { el.classList.remove('focus-next'); } catch (e) { /* ignore */ } }, 1700);
+    }
+  }
+}
+
+// v2.5: 스테이지 클리어 후 월드맵 복귀 시 커서(선택)를 "다음에 깰 스테이지"로 자동 이동.
+// 방금 깬 스테이지가 아니라 (1) 그 다음 순서부터 개방·미클리어 스테이지, (2) 없으면 앞쪽에 남은 개방·미클리어,
+// (3) 모두 클리어했으면 방금 깬 스테이지(마지막 노드)에 머문다.
+export function focusNextStageAfterClear(app, clearedStageId) {
+  const save = app.save;
+  const stages = app.data.chapters.chapters[0].stages;
+  const isOpen = (s) => save.unlockedStages.includes(s);
+  const isCleared = (s) => save.clearedStages.includes(s);
+  let target = null;
+  const ci = stages.indexOf(clearedStageId);
+  for (let i = Math.max(0, ci + 1); i < stages.length; i++) {
+    if (isOpen(stages[i]) && !isCleared(stages[i])) { target = stages[i]; break; }
+  }
+  if (!target) target = stages.find(s => isOpen(s) && !isCleared(s)) || null;
+  if (!target) target = stages.includes(clearedStageId) ? clearedStageId : (stages[stages.length - 1] || 'P');
+  state.chapterId = '1';
+  state.stageId = target;
+  state.revealStageId = target;
+  return target;
 }
 
 function selectDefaultStage(app) {

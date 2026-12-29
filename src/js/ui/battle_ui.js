@@ -9,6 +9,7 @@ import { computeReachable, basicAttack, areaFor, candidateTiles, key, terrainAt,
 import { computeStats, characterOf, expNeed } from '../unit.js';
 import { t, applyI18n } from '../i18n.js';
 import { TEXT_SIZE_MULT } from '../save.js';
+import { focusNextStageAfterClear } from './worldmap.js';
 
 const SIDE_COLOR = { side: '#FFD45C', rear: '#FF9A4A', frontal: null };
 
@@ -1198,6 +1199,8 @@ export class BattleUI {
   async afterVictory(firstClear) {
     const app = this.app;
     const stage = this.stage;
+    // v2.5: 클리어 후 월드맵 복귀 시 방금 깬 스테이지가 아니라 다음 해금 스테이지로 커서 자동 이동
+    focusNextStageAfterClear(app, this.stageId);
     if (firstClear && stage.post) {
       const end = await this.playPostDialogue(stage.post);
       if (this.destroyed) return;

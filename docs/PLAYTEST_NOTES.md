@@ -121,3 +121,13 @@
 3. **수정**: `scene.js animateMove`(스텝 확정·`_placeUnit`·`onStep`·`try/finally`·`refreshUnit`·`autoClear/setClearColor(0,0)` 명시), `fallback2d.js animateMove`(`onStep`·스텝 확정·`try/finally`·`refreshUnit`), `battle.js doMove`(`try/finally` 좌표 확정), `battle_ui.js onMove`(종료 `finally`에서 `refreshUnit`+미니맵).
 4. **버전 표기**: `v0.2.4` — `package.json`, `src/index.html`(data-i18n 포함), `i18n_data.js` ko/en/ja, `sw.js` 캐시 `vellanor-v0.2.4`.
 5. **검증**: `qa/v24_results.json` · `qa/v24_ghost_bug_report.md` — Playwright(WebGL ON=SwiftShader / OFF) × 1280×720 · 412×915 강제 가로, `file://` 단독 HTML·dist(HTTP)에서 1-1 전투 이동 추적, 연속 2회 이동, `visibilitychange` 복귀 후 이동, 콘솔 에러 0.
+
+---
+
+## v2.5 UX·아이콘 수정 메모 (2026-12-29 · v0.2.5)
+
+1. **클리어 후 월드맵 다음 스테이지 자동 커서** — `worldmap.js`에 `focusNextStageAfterClear(app, clearedStageId)` 추가: (1) 방금 깬 스테이지 다음 순서부터 개방·미클리어 스테이지, (2) 없으면 앞쪽에 남은 개방·미클리어, (3) 모두 클리어했으면 방금 깬 스테이지(마지막 노드). `battle_ui.js afterVictory()`가 엔딩·후일담 분기 전에 호출하므로 1-3 클리어 → 엔딩 → "월드맵으로"에서도 1-3(★)에 포커스된다. `renderWorldmap`은 `revealStageId`일 때 해당 스테이지 버튼에 `.focus-next`(1회 펄스 강조, CSS `wmFocusPulse`)와 DOM `focus()`를 적용한다. 첫 진입 기본 선택도 `state.stageId` 초기값을 `null`로 바꿔 "개방 & 미클리어 첫 스테이지" 규칙이 실제로 동작하도록 수정(기존에는 `'P'`가 늘 개방이라 P에 머물렀다).
+2. **대화 AUTO 호흡 단축** — `dialogue.js scheduleAuto()`: 기존 `min(2400, 1200 + 글자수×40) × 오토속도 계수` → `AUTO_BREATH_MS = [520, 420, 340]`(느림·보통·빠름)의 고정 호흡. 타이핑 완료(`afterLineShown`) 시점에 타이머를 걸고, 첫 글자는 `대화 글자 속도` 간격(보통 35ms) 뒤에 나타난다. 설정 설명 문구(`settings.js`·`i18n_data.js` ko/en/ja)도 새 의미로 갱신.
+3. **앱 아이콘 꽉 찬 리디자인** — `images` 편집으로 프레임이 캔버스 가장자리까지 차는 1024 아이콘을 다시 그림. `resources/icon.png`(1024) · `src/assets/icons/{icon-512.webp, icon-192.webp, icon-48.png, apple-touch-icon.png, maskable-512.webp}`(안전영역 위해 배경 `#15233F` 위 86% 크기) 갱신, Android mipmap 15종은 `tools/android-configure.py`가 `resources/icon.png`로 생성(`--mock-test` 통과).
+4. **버전 표기**: `v0.2.5` — `package.json`, `src/index.html`(data-i18n 포함), `i18n_data.js` ko/en/ja, `sw.js` 캐시 `vellanor-v0.2.5`.
+5. **검증**: `qa/v25_results.json` · `qa/v25_report.md` — Playwright(WebGL ON=SwiftShader / OFF) × 1280×720 · 412×915 강제 가로 × 단독 HTML(`file://`) / dist(HTTP). 클리어 11케이스(1-1→1-2, 1-2→1-3, 1-3→엔딩→1-3, 재클리어 1-1→1-3 포함), AUTO 실측(중앙값 2,436ms → 456ms, 오토 속도 3단계 376/456/556ms), v2.4 이동 잔상 4케이스, BGM 즉시 정지(웹 3종 + Capacitor 2종), 콘솔 에러 0건.

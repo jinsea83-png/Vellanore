@@ -1,0 +1,2973 @@
+{
+ "meta": {
+  "version": "v0.2.5",
+  "time": "2026-12-29 13:41:45",
+  "device": "Playwright headless Chromium (SwiftShader WebGL)"
+ },
+ "worldmap_clear": {
+  "v25_wm_clear_1-1_webgl_1280": {
+   "label": "v25_wm_clear_1-1_webgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": true,
+   "url": "standalone(file://)",
+   "stage": "1-1",
+   "expect": "1-2",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "after_launch_screen": "dialogue",
+   "pre_dialogue_clicks": 24,
+   "battle": {
+    "stageId": "1-1",
+    "using2D": false,
+    "units": 8,
+    "enemies": 5
+   },
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 초원의 정찰대",
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "after_result_continue_screen": "dialogue",
+   "after_post_screen": "worldmap",
+   "post_dialogue_clicks": 22,
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-2",
+    "onText": "1-2 · 속삭이는 숲길",
+    "active": "wm-stage-1-2",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": []
+  },
+  "v25_wm_clear_1-1_nowebgl_1280": {
+   "label": "v25_wm_clear_1-1_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "url": "standalone(file://)",
+   "stage": "1-1",
+   "expect": "1-2",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "after_launch_screen": "dialogue",
+   "pre_dialogue_clicks": 24,
+   "battle": {
+    "stageId": "1-1",
+    "using2D": true,
+    "units": 8,
+    "enemies": 5
+   },
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 초원의 정찰대",
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "after_result_continue_screen": "dialogue",
+   "after_post_screen": "worldmap",
+   "post_dialogue_clicks": 22,
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-2",
+    "onText": "1-2 · 속삭이는 숲길",
+    "active": "wm-stage-1-2",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": [
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ]
+   ]
+  },
+  "v25_wm_clear_1-1_webgl_412x915": {
+   "label": "v25_wm_clear_1-1_webgl_412x915",
+   "viewport": [
+    412,
+    915
+   ],
+   "webgl": true,
+   "url": "standalone(file://)",
+   "stage": "1-1",
+   "expect": "1-2",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "1",
+    "scale": "0.5722"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "1",
+    "scale": "0.5722"
+   },
+   "after_launch_screen": "dialogue",
+   "pre_dialogue_clicks": 24,
+   "battle": {
+    "stageId": "1-1",
+    "using2D": false,
+    "units": 8,
+    "enemies": 5
+   },
+   "rotation": {
+    "rot": "1",
+    "scale": "0.5722",
+    "forceLandscape": true
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 초원의 정찰대",
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "after_result_continue_screen": "dialogue",
+   "after_post_screen": "worldmap",
+   "post_dialogue_clicks": 22,
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-2",
+    "onText": "1-2 · 속삭이는 숲길",
+    "active": "wm-stage-1-2",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "1",
+    "scale": "0.5722"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": []
+  },
+  "v25_wm_clear_1-1_nowebgl_412x915": {
+   "label": "v25_wm_clear_1-1_nowebgl_412x915",
+   "viewport": [
+    412,
+    915
+   ],
+   "webgl": false,
+   "url": "standalone(file://)",
+   "stage": "1-1",
+   "expect": "1-2",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "1",
+    "scale": "0.5722"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "1",
+    "scale": "0.5722"
+   },
+   "after_launch_screen": "dialogue",
+   "pre_dialogue_clicks": 24,
+   "battle": {
+    "stageId": "1-1",
+    "using2D": true,
+    "units": 8,
+    "enemies": 5
+   },
+   "rotation": {
+    "rot": "1",
+    "scale": "0.5722",
+    "forceLandscape": true
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 초원의 정찰대",
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "after_result_continue_screen": "dialogue",
+   "after_post_screen": "worldmap",
+   "post_dialogue_clicks": 22,
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-2",
+    "onText": "1-2 · 속삭이는 숲길",
+    "active": "wm-stage-1-2",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "1",
+    "scale": "0.5722"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": [
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ]
+   ]
+  },
+  "v25_wm_clear_1-2_webgl_1280": {
+   "label": "v25_wm_clear_1-2_webgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": true,
+   "url": "standalone(file://)",
+   "stage": "1-2",
+   "expect": "1-3",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-2",
+    "onText": "1-2 · 속삭이는 숲길",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-2",
+    "onText": "1-2 · 속삭이는 숲길",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "after_launch_screen": "dialogue",
+   "pre_dialogue_clicks": 26,
+   "battle": {
+    "stageId": "1-2",
+    "using2D": false,
+    "units": 9,
+    "enemies": 7
+   },
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 속삭이는 숲길",
+    "clearedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "stageNext": "1-3"
+   },
+   "after_result_continue_screen": "dialogue",
+   "after_post_screen": "worldmap",
+   "post_dialogue_clicks": 30,
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-3",
+    "onText": "1-3 · 마을을 삼키는 불꽃",
+    "active": "wm-stage-1-3",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "stageNext": "1-3"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": []
+  },
+  "v25_wm_clear_1-2_nowebgl_1280": {
+   "label": "v25_wm_clear_1-2_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "url": "standalone(file://)",
+   "stage": "1-2",
+   "expect": "1-3",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-2",
+    "onText": "1-2 · 속삭이는 숲길",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-2",
+    "onText": "1-2 · 속삭이는 숲길",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "after_launch_screen": "dialogue",
+   "pre_dialogue_clicks": 26,
+   "battle": {
+    "stageId": "1-2",
+    "using2D": true,
+    "units": 9,
+    "enemies": 7
+   },
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 속삭이는 숲길",
+    "clearedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "stageNext": "1-3"
+   },
+   "after_result_continue_screen": "dialogue",
+   "after_post_screen": "worldmap",
+   "post_dialogue_clicks": 30,
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-3",
+    "onText": "1-3 · 마을을 삼키는 불꽃",
+    "active": "wm-stage-1-3",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "stageNext": "1-3"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": [
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ]
+   ]
+  },
+  "v25_wm_clear_1-3_ending_webgl_1280": {
+   "label": "v25_wm_clear_1-3_ending_webgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": true,
+   "url": "standalone(file://)",
+   "stage": "1-3",
+   "expect": "1-3",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-3",
+    "onText": "1-3 · 마을을 삼키는 불꽃",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-3",
+    "onText": "1-3 · 마을을 삼키는 불꽃",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "after_launch_screen": "dialogue",
+   "pre_dialogue_clicks": 26,
+   "battle": {
+    "stageId": "1-3",
+    "using2D": false,
+    "units": 9,
+    "enemies": 7
+   },
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 마을을 삼키는 불꽃",
+    "clearedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "stageNext": "1-3"
+   },
+   "after_result_continue_screen": "dialogue",
+   "after_post_screen": "ending",
+   "post_dialogue_clicks": 34,
+   "ending": {
+    "title": "다음 이야기 — 제2장 「푸른 항구와 회색 음모」",
+    "screen": "ending"
+   },
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-3",
+    "onText": "1-3 · 마을을 삼키는 불꽃★",
+    "active": "wm-stage-1-3",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "stageNext": "1-3"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": []
+  },
+  "v25_wm_clear_1-3_ending_nowebgl_1280": {
+   "label": "v25_wm_clear_1-3_ending_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "url": "standalone(file://)",
+   "stage": "1-3",
+   "expect": "1-3",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-3",
+    "onText": "1-3 · 마을을 삼키는 불꽃",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-3",
+    "onText": "1-3 · 마을을 삼키는 불꽃",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "after_launch_screen": "dialogue",
+   "pre_dialogue_clicks": 26,
+   "battle": {
+    "stageId": "1-3",
+    "using2D": true,
+    "units": 9,
+    "enemies": 7
+   },
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 마을을 삼키는 불꽃",
+    "clearedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "stageNext": "1-3"
+   },
+   "after_result_continue_screen": "dialogue",
+   "after_post_screen": "ending",
+   "post_dialogue_clicks": 34,
+   "ending": {
+    "title": "다음 이야기 — 제2장 「푸른 항구와 회색 음모」",
+    "screen": "ending"
+   },
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-3",
+    "onText": "1-3 · 마을을 삼키는 불꽃★",
+    "active": "wm-stage-1-3",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "stageNext": "1-3"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": [
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ]
+   ]
+  },
+  "v25_wm_replay_1-1_then_1-3_nowebgl_1280": {
+   "label": "v25_wm_replay_1-1_then_1-3_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "url": "standalone(file://)",
+   "stage": "1-1",
+   "expect": "1-3",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-3",
+    "onText": "1-3 · 마을을 삼키는 불꽃",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대★",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "after_launch_screen": "battle",
+   "pre_dialogue_clicks": 0,
+   "battle": {
+    "stageId": "1-1",
+    "using2D": true,
+    "units": 8,
+    "enemies": 5
+   },
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 초원의 정찰대",
+    "clearedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "stageNext": "1-3"
+   },
+   "after_result_continue_screen": "worldmap",
+   "after_post_screen": "worldmap",
+   "post_dialogue_clicks": 0,
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-3",
+    "onText": "1-3 · 마을을 삼키는 불꽃",
+    "active": "wm-stage-1-3",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2",
+     "1-3"
+    ],
+    "stageNext": "1-3"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": [
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ]
+   ]
+  },
+  "v25_wm_clear_1-1_dist_nowebgl_1280": {
+   "label": "v25_wm_clear_1-1_dist_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "url": "dist(http)",
+   "stage": "1-1",
+   "expect": "1-2",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "after_launch_screen": "dialogue",
+   "pre_dialogue_clicks": 24,
+   "battle": {
+    "stageId": "1-1",
+    "using2D": true,
+    "units": 8,
+    "enemies": 5
+   },
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 초원의 정찰대",
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "after_result_continue_screen": "dialogue",
+   "after_post_screen": "worldmap",
+   "post_dialogue_clicks": 22,
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-2",
+    "onText": "1-2 · 속삭이는 숲길",
+    "active": "wm-stage-1-2",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": [
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ]
+   ]
+  },
+  "v25_wm_clear_1-1_dist_webgl_1280": {
+   "label": "v25_wm_clear_1-1_dist_webgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": true,
+   "url": "dist(http)",
+   "stage": "1-1",
+   "expect": "1-2",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "landing": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "selected_before_launch": {
+    "on": "wm-stage-1-1",
+    "onText": "1-1 · 초원의 정찰대",
+    "active": null,
+    "focusNext": false,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "after_launch_screen": "dialogue",
+   "pre_dialogue_clicks": 24,
+   "battle": {
+    "stageId": "1-1",
+    "using2D": false,
+    "units": 8,
+    "enemies": 5
+   },
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "victory": {
+    "ended": true,
+    "result": "victory",
+    "r": true
+   },
+   "result_modal": {
+    "title": "승리! 초원의 정찰대",
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "after_result_continue_screen": "dialogue",
+   "after_post_screen": "worldmap",
+   "post_dialogue_clicks": 22,
+   "worldmap_after_clear": {
+    "on": "wm-stage-1-2",
+    "onText": "1-2 · 속삭이는 숲길",
+    "active": "wm-stage-1-2",
+    "focusNext": true,
+    "header": "제1장 · 햇살 드는 초원",
+    "launch": true,
+    "screen": "worldmap",
+    "rot": "0",
+    "scale": "1.0000"
+   },
+   "save_after": {
+    "clearedStages": [
+     "P",
+     "1-1"
+    ],
+    "unlockedStages": [
+     "P",
+     "1-1",
+     "1-2"
+    ],
+    "stageNext": "1-2"
+   },
+   "pass": true,
+   "errors": [],
+   "logs_tail": []
+  }
+ },
+ "worldmap_clear_pass": true,
+ "audio_hash": {
+  "src/assets/audio/title.mp3": true,
+  "dist/assets/audio/title.mp3": true,
+  "src/assets/audio/journey.mp3": true,
+  "dist/assets/audio/journey.mp3": true,
+  "src/assets/audio/battle.mp3": true,
+  "dist/assets/audio/battle.mp3": true,
+  "src/assets/audio/boss.mp3": true,
+  "dist/assets/audio/boss.mp3": true,
+  "src/assets/audio/ending.mp3": true,
+  "dist/assets/audio/ending.mp3": true,
+  "src/js/audio.js unchanged": true,
+  "src/js/save.js unchanged": true,
+  "src/js/i18n.js unchanged": true,
+  "src/js/battle.js unchanged": true,
+  "src/js/render/scene.js unchanged": true,
+  "src/js/render/fallback2d.js unchanged": true,
+  "pass": true
+ },
+ "changed_files": [
+  "README.md",
+  "docs/PLAYTEST_NOTES.md",
+  "package.json",
+  "resources/icon.png",
+  "src/assets/icons/apple-touch-icon.png",
+  "src/assets/icons/icon-192.webp",
+  "src/assets/icons/icon-48.png",
+  "src/assets/icons/icon-512.webp",
+  "src/assets/icons/maskable-512.webp",
+  "src/css/style.css",
+  "src/index.html",
+  "src/js/i18n_data.js",
+  "src/js/ui/battle_ui.js",
+  "src/js/ui/dialogue.js",
+  "src/js/ui/settings.js",
+  "src/js/ui/worldmap.js",
+  "src/sw.js"
+ ],
+ "auto": {
+  "v25_auto_baseline_v024_nowebgl_1280": {
+   "label": "v25_auto_baseline_v024_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "settings": {
+    "textSpeed": 1,
+    "autoSpeed": 1
+   },
+   "url": "baseline-v0.2.4 standalone(file://)",
+   "title_version": "v0.2.4 · 2단계 플레이 테스트",
+   "auto_on": true,
+   "runs_raw_count": 7,
+   "timing": {
+    "transitions": 6,
+    "min": 2116.2,
+    "max": 2437.4,
+    "median": 2435.6,
+    "mean": 2336.2,
+    "all_within_350_500": false,
+    "lines": [
+     {
+      "index": 0,
+      "chars": 54,
+      "typeStart": 36.5,
+      "typeDone": 1891.4,
+      "typeMs": 1854.9,
+      "nextFirstChar": 4327,
+      "breathMs": 2435.6,
+      "preview": "해가 가장 오래 머무는 계절. 하"
+     },
+     {
+      "index": 1,
+      "chars": 49,
+      "typeStart": 4327,
+      "typeDone": 6007.1,
+      "typeMs": 1680.1,
+      "nextFirstChar": 8444.5,
+      "breathMs": 2437.4,
+      "preview": "마을 뒤편 훈련장. 견습 기사 아"
+     },
+     {
+      "index": 2,
+      "chars": 24,
+      "typeStart": 8444.5,
+      "typeDone": 9249.5,
+      "typeMs": 805,
+      "nextFirstChar": 11445.2,
+      "breathMs": 2195.7,
+      "preview": "좋아. 오늘만큼은 빈틈없이 검을 "
+     },
+     {
+      "index": 3,
+      "chars": 29,
+      "typeStart": 11445.2,
+      "typeDone": 12425.2,
+      "typeMs": 980,
+      "nextFirstChar": 14821.4,
+      "breathMs": 2396.2,
+      "preview": "훈련장 난간 너머로 햇살처럼 밝은"
+     },
+     {
+      "index": 4,
+      "chars": 31,
+      "typeStart": 14821.4,
+      "typeDone": 15871.5,
+      "typeMs": 1050.1,
+      "nextFirstChar": 18307.6,
+      "breathMs": 2436.1,
+      "preview": "아침 기도 마치고 왔어요! 아렌,"
+     },
+     {
+      "index": 5,
+      "chars": 22,
+      "typeStart": 18307.6,
+      "typeDone": 19042.6,
+      "typeMs": 735,
+      "nextFirstChar": 21158.8,
+      "breathMs": 2116.2,
+      "preview": "려, 리에나! 아침부터 놀라게 하"
+     },
+     {
+      "index": 6,
+      "chars": 4,
+      "typeStart": 21158.8,
+      "typeDone": 21263.8,
+      "typeMs": 105,
+      "nextFirstChar": null,
+      "breathMs": null,
+      "preview": "후후, "
+     }
+    ]
+   },
+   "text_speed_setting": {
+    "textSpeed": 1,
+    "autoSpeed": 1
+   },
+   "errors": []
+  },
+  "v25_auto_v025_nowebgl_1280_normal": {
+   "label": "v25_auto_v025_nowebgl_1280_normal",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "settings": {
+    "textSpeed": 1,
+    "autoSpeed": 1
+   },
+   "url": "standalone(file://)",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "auto_on": true,
+   "runs_raw_count": 11,
+   "timing": {
+    "transitions": 10,
+    "min": 455.6,
+    "max": 456.7,
+    "median": 456.1,
+    "mean": 456.1,
+    "all_within_350_500": true,
+    "lines": [
+     {
+      "index": 0,
+      "chars": 54,
+      "typeStart": 37.4,
+      "typeDone": 1892.4,
+      "typeMs": 1855,
+      "nextFirstChar": 2348,
+      "breathMs": 455.6,
+      "preview": "해가 가장 오래 머무는 계절. 하"
+     },
+     {
+      "index": 1,
+      "chars": 49,
+      "typeStart": 2348,
+      "typeDone": 4028.1,
+      "typeMs": 1680.1,
+      "nextFirstChar": 4484.8,
+      "breathMs": 456.7,
+      "preview": "마을 뒤편 훈련장. 견습 기사 아"
+     },
+     {
+      "index": 2,
+      "chars": 24,
+      "typeStart": 4484.8,
+      "typeDone": 5289.8,
+      "typeMs": 805,
+      "nextFirstChar": 5746.1,
+      "breathMs": 456.3,
+      "preview": "좋아. 오늘만큼은 빈틈없이 검을 "
+     },
+     {
+      "index": 3,
+      "chars": 29,
+      "typeStart": 5746.1,
+      "typeDone": 6726.2,
+      "typeMs": 980.1,
+      "nextFirstChar": 7182.5,
+      "breathMs": 456.3,
+      "preview": "훈련장 난간 너머로 햇살처럼 밝은"
+     },
+     {
+      "index": 4,
+      "chars": 31,
+      "typeStart": 7182.5,
+      "typeDone": 8232.5,
+      "typeMs": 1050,
+      "nextFirstChar": 8688.5,
+      "breathMs": 456,
+      "preview": "아침 기도 마치고 왔어요! 아렌,"
+     },
+     {
+      "index": 5,
+      "chars": 22,
+      "typeStart": 8688.5,
+      "typeDone": 9423.6,
+      "typeMs": 735.1,
+      "nextFirstChar": 9879.6,
+      "breathMs": 456,
+      "preview": "려, 리에나! 아침부터 놀라게 하"
+     },
+     {
+      "index": 6,
+      "chars": 39,
+      "typeStart": 9879.6,
+      "typeDone": 11209.7,
+      "typeMs": 1330.1,
+      "nextFirstChar": 11665.8,
+      "breathMs": 456.1,
+      "preview": "후후, 오늘 무사히 끝나면 축제에"
+     },
+     {
+      "index": 7,
+      "chars": 28,
+      "typeStart": 11665.8,
+      "typeDone": 12610.9,
+      "typeMs": 945.1,
+      "nextFirstChar": 13067,
+      "breathMs": 456.1,
+      "preview": "좋아, 사과파이! 그거면 오늘 시"
+     },
+     {
+      "index": 8,
+      "chars": 39,
+      "typeStart": 13067,
+      "typeDone": 14397.1,
+      "typeMs": 1330.1,
+      "nextFirstChar": 14853.1,
+      "breathMs": 456,
+      "preview": "그런데 정말 괜찮으시겠어요? 이번"
+     },
+     {
+      "index": 9,
+      "chars": 44,
+      "typeStart": 14853.1,
+      "typeDone": 16358.3,
+      "typeMs": 1505.2,
+      "nextFirstChar": 16814,
+      "breathMs": 455.7,
+      "preview": "긴장 안 됐으면 거짓말이지. 그래"
+     },
+     {
+      "index": 10,
+      "chars": 3,
+      "typeStart": 16814,
+      "typeDone": 16891,
+      "typeMs": 77,
+      "nextFirstChar": null,
+      "breathMs": null,
+      "preview": "그때였"
+     }
+    ]
+   },
+   "text_speed_setting": {
+    "textSpeed": 1,
+    "autoSpeed": 1
+   },
+   "errors": []
+  },
+  "v25_auto_v025_webgl_1280_normal": {
+   "label": "v25_auto_v025_webgl_1280_normal",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": true,
+   "settings": {
+    "textSpeed": 1,
+    "autoSpeed": 1
+   },
+   "url": "standalone(file://)",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "auto_on": true,
+   "runs_raw_count": 11,
+   "timing": {
+    "transitions": 10,
+    "min": 455.4,
+    "max": 456.6,
+    "median": 456,
+    "mean": 455.9,
+    "all_within_350_500": true,
+    "lines": [
+     {
+      "index": 0,
+      "chars": 54,
+      "typeStart": 41.8,
+      "typeDone": 1891.8,
+      "typeMs": 1850,
+      "nextFirstChar": 2347.4,
+      "breathMs": 455.6,
+      "preview": "해가 가장 오래 머무는 계절. 하"
+     },
+     {
+      "index": 1,
+      "chars": 49,
+      "typeStart": 2347.4,
+      "typeDone": 4027.4,
+      "typeMs": 1680,
+      "nextFirstChar": 4484,
+      "breathMs": 456.6,
+      "preview": "마을 뒤편 훈련장. 견습 기사 아"
+     },
+     {
+      "index": 2,
+      "chars": 24,
+      "typeStart": 4484,
+      "typeDone": 5289.1,
+      "typeMs": 805.1,
+      "nextFirstChar": 5744.5,
+      "breathMs": 455.4,
+      "preview": "좋아. 오늘만큼은 빈틈없이 검을 "
+     },
+     {
+      "index": 3,
+      "chars": 29,
+      "typeStart": 5744.5,
+      "typeDone": 6724.5,
+      "typeMs": 980,
+      "nextFirstChar": 7180.7,
+      "breathMs": 456.2,
+      "preview": "훈련장 난간 너머로 햇살처럼 밝은"
+     },
+     {
+      "index": 4,
+      "chars": 31,
+      "typeStart": 7180.7,
+      "typeDone": 8230.8,
+      "typeMs": 1050.1,
+      "nextFirstChar": 8686.8,
+      "breathMs": 456,
+      "preview": "아침 기도 마치고 왔어요! 아렌,"
+     },
+     {
+      "index": 5,
+      "chars": 22,
+      "typeStart": 8686.8,
+      "typeDone": 9421.8,
+      "typeMs": 735,
+      "nextFirstChar": 9877.7,
+      "breathMs": 455.9,
+      "preview": "려, 리에나! 아침부터 놀라게 하"
+     },
+     {
+      "index": 6,
+      "chars": 39,
+      "typeStart": 9877.7,
+      "typeDone": 11207.8,
+      "typeMs": 1330.1,
+      "nextFirstChar": 11663.7,
+      "breathMs": 455.9,
+      "preview": "후후, 오늘 무사히 끝나면 축제에"
+     },
+     {
+      "index": 7,
+      "chars": 28,
+      "typeStart": 11663.7,
+      "typeDone": 12608.7,
+      "typeMs": 945,
+      "nextFirstChar": 13064.7,
+      "breathMs": 456,
+      "preview": "좋아, 사과파이! 그거면 오늘 시"
+     },
+     {
+      "index": 8,
+      "chars": 39,
+      "typeStart": 13064.7,
+      "typeDone": 14394.7,
+      "typeMs": 1330,
+      "nextFirstChar": 14850.8,
+      "breathMs": 456.1,
+      "preview": "그런데 정말 괜찮으시겠어요? 이번"
+     },
+     {
+      "index": 9,
+      "chars": 44,
+      "typeStart": 14850.8,
+      "typeDone": 16355.8,
+      "typeMs": 1505,
+      "nextFirstChar": 16811.5,
+      "breathMs": 455.7,
+      "preview": "긴장 안 됐으면 거짓말이지. 그래"
+     },
+     {
+      "index": 10,
+      "chars": 2,
+      "typeStart": 16811.5,
+      "typeDone": 16846.6,
+      "typeMs": 35.1,
+      "nextFirstChar": null,
+      "breathMs": null,
+      "preview": "그때"
+     }
+    ]
+   },
+   "text_speed_setting": {
+    "textSpeed": 1,
+    "autoSpeed": 1
+   },
+   "errors": []
+  },
+  "v25_auto_v025_nowebgl_412x915_normal": {
+   "label": "v25_auto_v025_nowebgl_412x915_normal",
+   "viewport": [
+    412,
+    915
+   ],
+   "webgl": false,
+   "settings": {
+    "textSpeed": 1,
+    "autoSpeed": 1
+   },
+   "url": "standalone(file://)",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "auto_on": true,
+   "runs_raw_count": 11,
+   "timing": {
+    "transitions": 10,
+    "min": 455.4,
+    "max": 456.7,
+    "median": 456,
+    "mean": 456.0,
+    "all_within_350_500": true,
+    "lines": [
+     {
+      "index": 0,
+      "chars": 54,
+      "typeStart": 39.7,
+      "typeDone": 1891.4,
+      "typeMs": 1851.7,
+      "nextFirstChar": 2347,
+      "breathMs": 455.6,
+      "preview": "해가 가장 오래 머무는 계절. 하"
+     },
+     {
+      "index": 1,
+      "chars": 49,
+      "typeStart": 2347,
+      "typeDone": 4027.1,
+      "typeMs": 1680.1,
+      "nextFirstChar": 4483.8,
+      "breathMs": 456.7,
+      "preview": "마을 뒤편 훈련장. 견습 기사 아"
+     },
+     {
+      "index": 2,
+      "chars": 24,
+      "typeStart": 4483.8,
+      "typeDone": 5288.9,
+      "typeMs": 805.1,
+      "nextFirstChar": 5744.3,
+      "breathMs": 455.4,
+      "preview": "좋아. 오늘만큼은 빈틈없이 검을 "
+     },
+     {
+      "index": 3,
+      "chars": 29,
+      "typeStart": 5744.3,
+      "typeDone": 6724.5,
+      "typeMs": 980.2,
+      "nextFirstChar": 7180.9,
+      "breathMs": 456.4,
+      "preview": "훈련장 난간 너머로 햇살처럼 밝은"
+     },
+     {
+      "index": 4,
+      "chars": 31,
+      "typeStart": 7180.9,
+      "typeDone": 8231,
+      "typeMs": 1050.1,
+      "nextFirstChar": 8687,
+      "breathMs": 456,
+      "preview": "아침 기도 마치고 왔어요! 아렌,"
+     },
+     {
+      "index": 5,
+      "chars": 22,
+      "typeStart": 8687,
+      "typeDone": 9422,
+      "typeMs": 735,
+      "nextFirstChar": 9878.1,
+      "breathMs": 456.1,
+      "preview": "려, 리에나! 아침부터 놀라게 하"
+     },
+     {
+      "index": 6,
+      "chars": 39,
+      "typeStart": 9878.1,
+      "typeDone": 11208.1,
+      "typeMs": 1330,
+      "nextFirstChar": 11664.1,
+      "breathMs": 456,
+      "preview": "후후, 오늘 무사히 끝나면 축제에"
+     },
+     {
+      "index": 7,
+      "chars": 28,
+      "typeStart": 11664.1,
+      "typeDone": 12609.2,
+      "typeMs": 945.1,
+      "nextFirstChar": 13065.2,
+      "breathMs": 456,
+      "preview": "좋아, 사과파이! 그거면 오늘 시"
+     },
+     {
+      "index": 8,
+      "chars": 39,
+      "typeStart": 13065.2,
+      "typeDone": 14395.3,
+      "typeMs": 1330.1,
+      "nextFirstChar": 14851.3,
+      "breathMs": 456,
+      "preview": "그런데 정말 괜찮으시겠어요? 이번"
+     },
+     {
+      "index": 9,
+      "chars": 44,
+      "typeStart": 14851.3,
+      "typeDone": 16356.4,
+      "typeMs": 1505.1,
+      "nextFirstChar": 16812.2,
+      "breathMs": 455.8,
+      "preview": "긴장 안 됐으면 거짓말이지. 그래"
+     },
+     {
+      "index": 10,
+      "chars": 1,
+      "typeStart": 16812.2,
+      "typeDone": 16812.2,
+      "typeMs": 0,
+      "nextFirstChar": null,
+      "breathMs": null,
+      "preview": "그"
+     }
+    ]
+   },
+   "text_speed_setting": {
+    "textSpeed": 1,
+    "autoSpeed": 1
+   },
+   "errors": []
+  },
+  "v25_auto_v025_dist_nowebgl_1280_normal": {
+   "label": "v25_auto_v025_dist_nowebgl_1280_normal",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "settings": {
+    "textSpeed": 1,
+    "autoSpeed": 1
+   },
+   "url": "dist(http)",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "auto_on": true,
+   "runs_raw_count": 11,
+   "timing": {
+    "transitions": 10,
+    "min": 455.5,
+    "max": 456.6,
+    "median": 456,
+    "mean": 456.0,
+    "all_within_350_500": true,
+    "lines": [
+     {
+      "index": 0,
+      "chars": 54,
+      "typeStart": 42.3,
+      "typeDone": 1891.5,
+      "typeMs": 1849.2,
+      "nextFirstChar": 2347,
+      "breathMs": 455.5,
+      "preview": "해가 가장 오래 머무는 계절. 하"
+     },
+     {
+      "index": 1,
+      "chars": 49,
+      "typeStart": 2347,
+      "typeDone": 4027,
+      "typeMs": 1680,
+      "nextFirstChar": 4483.6,
+      "breathMs": 456.6,
+      "preview": "마을 뒤편 훈련장. 견습 기사 아"
+     },
+     {
+      "index": 2,
+      "chars": 24,
+      "typeStart": 4483.6,
+      "typeDone": 5288.6,
+      "typeMs": 805,
+      "nextFirstChar": 5744.1,
+      "breathMs": 455.5,
+      "preview": "좋아. 오늘만큼은 빈틈없이 검을 "
+     },
+     {
+      "index": 3,
+      "chars": 29,
+      "typeStart": 5744.1,
+      "typeDone": 6724.1,
+      "typeMs": 980,
+      "nextFirstChar": 7180.3,
+      "breathMs": 456.2,
+      "preview": "훈련장 난간 너머로 햇살처럼 밝은"
+     },
+     {
+      "index": 4,
+      "chars": 31,
+      "typeStart": 7180.3,
+      "typeDone": 8230.5,
+      "typeMs": 1050.2,
+      "nextFirstChar": 8686.6,
+      "breathMs": 456.1,
+      "preview": "아침 기도 마치고 왔어요! 아렌,"
+     },
+     {
+      "index": 5,
+      "chars": 22,
+      "typeStart": 8686.6,
+      "typeDone": 9421.6,
+      "typeMs": 735,
+      "nextFirstChar": 9877.5,
+      "breathMs": 455.9,
+      "preview": "려, 리에나! 아침부터 놀라게 하"
+     },
+     {
+      "index": 6,
+      "chars": 39,
+      "typeStart": 9877.5,
+      "typeDone": 11207.6,
+      "typeMs": 1330.1,
+      "nextFirstChar": 11663.9,
+      "breathMs": 456.3,
+      "preview": "후후, 오늘 무사히 끝나면 축제에"
+     },
+     {
+      "index": 7,
+      "chars": 28,
+      "typeStart": 11663.9,
+      "typeDone": 12608.5,
+      "typeMs": 944.6,
+      "nextFirstChar": 13064.5,
+      "breathMs": 456,
+      "preview": "좋아, 사과파이! 그거면 오늘 시"
+     },
+     {
+      "index": 8,
+      "chars": 39,
+      "typeStart": 13064.5,
+      "typeDone": 14394.6,
+      "typeMs": 1330.1,
+      "nextFirstChar": 14850.6,
+      "breathMs": 456,
+      "preview": "그런데 정말 괜찮으시겠어요? 이번"
+     },
+     {
+      "index": 9,
+      "chars": 44,
+      "typeStart": 14850.6,
+      "typeDone": 16355.7,
+      "typeMs": 1505.1,
+      "nextFirstChar": 16811.4,
+      "breathMs": 455.7,
+      "preview": "긴장 안 됐으면 거짓말이지. 그래"
+     },
+     {
+      "index": 10,
+      "chars": 2,
+      "typeStart": 16811.4,
+      "typeDone": 16846.4,
+      "typeMs": 35,
+      "nextFirstChar": null,
+      "breathMs": null,
+      "preview": "그때"
+     }
+    ]
+   },
+   "text_speed_setting": {
+    "textSpeed": 1,
+    "autoSpeed": 1
+   },
+   "errors": []
+  },
+  "v25_auto_v025_fasttype_nowebgl_1280": {
+   "label": "v25_auto_v025_fasttype_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "settings": {
+    "textSpeed": 2,
+    "autoSpeed": 1
+   },
+   "url": "standalone(file://)",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "auto_on": true,
+   "runs_raw_count": 9,
+   "timing": {
+    "transitions": 8,
+    "min": 432.4,
+    "max": 434,
+    "median": 433.1,
+    "mean": 433.0,
+    "all_within_350_500": true,
+    "lines": [
+     {
+      "index": 0,
+      "chars": 54,
+      "typeStart": 14.9,
+      "typeDone": 649.5,
+      "typeMs": 634.6,
+      "nextFirstChar": 1082,
+      "breathMs": 432.5,
+      "preview": "해가 가장 오래 머무는 계절. 하"
+     },
+     {
+      "index": 1,
+      "chars": 49,
+      "typeStart": 1082,
+      "typeDone": 1658.1,
+      "typeMs": 576.1,
+      "nextFirstChar": 2092.1,
+      "breathMs": 434,
+      "preview": "마을 뒤편 훈련장. 견습 기사 아"
+     },
+     {
+      "index": 2,
+      "chars": 24,
+      "typeStart": 2092.1,
+      "typeDone": 2368.2,
+      "typeMs": 276.1,
+      "nextFirstChar": 2800.6,
+      "breathMs": 432.4,
+      "preview": "좋아. 오늘만큼은 빈틈없이 검을 "
+     },
+     {
+      "index": 3,
+      "chars": 29,
+      "typeStart": 2800.6,
+      "typeDone": 3136.7,
+      "typeMs": 336.1,
+      "nextFirstChar": 3569.8,
+      "breathMs": 433.1,
+      "preview": "훈련장 난간 너머로 햇살처럼 밝은"
+     },
+     {
+      "index": 4,
+      "chars": 31,
+      "typeStart": 3569.8,
+      "typeDone": 3929.8,
+      "typeMs": 360,
+      "nextFirstChar": 4362.9,
+      "breathMs": 433.1,
+      "preview": "아침 기도 마치고 왔어요! 아렌,"
+     },
+     {
+      "index": 5,
+      "chars": 22,
+      "typeStart": 4362.9,
+      "typeDone": 4614.9,
+      "typeMs": 252,
+      "nextFirstChar": 5047.9,
+      "breathMs": 433,
+      "preview": "려, 리에나! 아침부터 놀라게 하"
+     },
+     {
+      "index": 6,
+      "chars": 39,
+      "typeStart": 5047.9,
+      "typeDone": 5503.9,
+      "typeMs": 456,
+      "nextFirstChar": 5936.8,
+      "breathMs": 432.9,
+      "preview": "후후, 오늘 무사히 끝나면 축제에"
+     },
+     {
+      "index": 7,
+      "chars": 28,
+      "typeStart": 5936.8,
+      "typeDone": 6260.8,
+      "typeMs": 324,
+      "nextFirstChar": 6693.9,
+      "breathMs": 433.1,
+      "preview": "좋아, 사과파이! 그거면 오늘 시"
+     },
+     {
+      "index": 8,
+      "chars": 8,
+      "typeStart": 6693.9,
+      "typeDone": 6778.6,
+      "typeMs": 84.7,
+      "nextFirstChar": null,
+      "breathMs": null,
+      "preview": "그런데 정말 괜"
+     }
+    ]
+   },
+   "text_speed_setting": {
+    "textSpeed": 2,
+    "autoSpeed": 1
+   },
+   "errors": []
+  },
+  "v25_auto_v025_instanttype_nowebgl_1280": {
+   "label": "v25_auto_v025_instanttype_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "settings": {
+    "textSpeed": 3,
+    "autoSpeed": 1
+   },
+   "url": "standalone(file://)",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "auto_on": true,
+   "runs_raw_count": 9,
+   "timing": {
+    "transitions": 8,
+    "min": 420.3,
+    "max": 569.9,
+    "median": 420.9,
+    "mean": 439.5,
+    "all_within_350_500": false,
+    "lines": [
+     {
+      "index": 0,
+      "chars": 54,
+      "typeStart": 1.1,
+      "typeDone": 1.1,
+      "typeMs": 0,
+      "nextFirstChar": 571,
+      "breathMs": 569.9,
+      "preview": "해가 가장 오래 머무는 계절. 하"
+     },
+     {
+      "index": 1,
+      "chars": 49,
+      "typeStart": 571,
+      "typeDone": 571,
+      "typeMs": 0,
+      "nextFirstChar": 992.5,
+      "breathMs": 421.5,
+      "preview": "마을 뒤편 훈련장. 견습 기사 아"
+     },
+     {
+      "index": 2,
+      "chars": 24,
+      "typeStart": 992.5,
+      "typeDone": 992.5,
+      "typeMs": 0,
+      "nextFirstChar": 1412.8,
+      "breathMs": 420.3,
+      "preview": "좋아. 오늘만큼은 빈틈없이 검을 "
+     },
+     {
+      "index": 3,
+      "chars": 29,
+      "typeStart": 1412.8,
+      "typeDone": 1412.8,
+      "typeMs": 0,
+      "nextFirstChar": 1834,
+      "breathMs": 421.2,
+      "preview": "훈련장 난간 너머로 햇살처럼 밝은"
+     },
+     {
+      "index": 4,
+      "chars": 31,
+      "typeStart": 1834,
+      "typeDone": 1834,
+      "typeMs": 0,
+      "nextFirstChar": 2254.9,
+      "breathMs": 420.9,
+      "preview": "아침 기도 마치고 왔어요! 아렌,"
+     },
+     {
+      "index": 5,
+      "chars": 22,
+      "typeStart": 2254.9,
+      "typeDone": 2254.9,
+      "typeMs": 0,
+      "nextFirstChar": 2675.7,
+      "breathMs": 420.8,
+      "preview": "려, 리에나! 아침부터 놀라게 하"
+     },
+     {
+      "index": 6,
+      "chars": 39,
+      "typeStart": 2675.7,
+      "typeDone": 2675.7,
+      "typeMs": 0,
+      "nextFirstChar": 3096.5,
+      "breathMs": 420.8,
+      "preview": "후후, 오늘 무사히 끝나면 축제에"
+     },
+     {
+      "index": 7,
+      "chars": 28,
+      "typeStart": 3096.5,
+      "typeDone": 3096.5,
+      "typeMs": 0,
+      "nextFirstChar": 3517.3,
+      "breathMs": 420.8,
+      "preview": "좋아, 사과파이! 그거면 오늘 시"
+     },
+     {
+      "index": 8,
+      "chars": 39,
+      "typeStart": 3517.3,
+      "typeDone": 3517.3,
+      "typeMs": 0,
+      "nextFirstChar": null,
+      "breathMs": null,
+      "preview": "그런데 정말 괜찮으시겠어요? 이번"
+     }
+    ]
+   },
+   "text_speed_setting": {
+    "textSpeed": 3,
+    "autoSpeed": 1
+   },
+   "errors": []
+  },
+  "v25_auto_v025_autospeed_fast_nowebgl_1280": {
+   "label": "v25_auto_v025_autospeed_fast_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "settings": {
+    "textSpeed": 1,
+    "autoSpeed": 2
+   },
+   "url": "standalone(file://)",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "auto_on": true,
+   "runs_raw_count": 9,
+   "timing": {
+    "transitions": 8,
+    "min": 375.6,
+    "max": 376.8,
+    "median": 376.1,
+    "mean": 376.1,
+    "all_within_350_500": true,
+    "lines": [
+     {
+      "index": 0,
+      "chars": 54,
+      "typeStart": 38.4,
+      "typeDone": 1891.4,
+      "typeMs": 1853,
+      "nextFirstChar": 2267,
+      "breathMs": 375.6,
+      "preview": "해가 가장 오래 머무는 계절. 하"
+     },
+     {
+      "index": 1,
+      "chars": 49,
+      "typeStart": 2267,
+      "typeDone": 3947,
+      "typeMs": 1680,
+      "nextFirstChar": 4323.8,
+      "breathMs": 376.8,
+      "preview": "마을 뒤편 훈련장. 견습 기사 아"
+     },
+     {
+      "index": 2,
+      "chars": 24,
+      "typeStart": 4323.8,
+      "typeDone": 5128.9,
+      "typeMs": 805.1,
+      "nextFirstChar": 5504.5,
+      "breathMs": 375.6,
+      "preview": "좋아. 오늘만큼은 빈틈없이 검을 "
+     },
+     {
+      "index": 3,
+      "chars": 29,
+      "typeStart": 5504.5,
+      "typeDone": 6484.5,
+      "typeMs": 980,
+      "nextFirstChar": 6860.9,
+      "breathMs": 376.4,
+      "preview": "훈련장 난간 너머로 햇살처럼 밝은"
+     },
+     {
+      "index": 4,
+      "chars": 31,
+      "typeStart": 6860.9,
+      "typeDone": 7910.9,
+      "typeMs": 1050,
+      "nextFirstChar": 8287,
+      "breathMs": 376.1,
+      "preview": "아침 기도 마치고 왔어요! 아렌,"
+     },
+     {
+      "index": 5,
+      "chars": 22,
+      "typeStart": 8287,
+      "typeDone": 9022.1,
+      "typeMs": 735.1,
+      "nextFirstChar": 9398,
+      "breathMs": 375.9,
+      "preview": "려, 리에나! 아침부터 놀라게 하"
+     },
+     {
+      "index": 6,
+      "chars": 39,
+      "typeStart": 9398,
+      "typeDone": 10728.1,
+      "typeMs": 1330.1,
+      "nextFirstChar": 11104.1,
+      "breathMs": 376,
+      "preview": "후후, 오늘 무사히 끝나면 축제에"
+     },
+     {
+      "index": 7,
+      "chars": 28,
+      "typeStart": 11104.1,
+      "typeDone": 12049.2,
+      "typeMs": 945.1,
+      "nextFirstChar": 12425.3,
+      "breathMs": 376.1,
+      "preview": "좋아, 사과파이! 그거면 오늘 시"
+     },
+     {
+      "index": 8,
+      "chars": 4,
+      "typeStart": 12425.3,
+      "typeDone": 12530.4,
+      "typeMs": 105.1,
+      "nextFirstChar": null,
+      "breathMs": null,
+      "preview": "그런데 "
+     }
+    ]
+   },
+   "text_speed_setting": {
+    "textSpeed": 1,
+    "autoSpeed": 2
+   },
+   "errors": []
+  },
+  "v25_auto_v025_autospeed_slow_nowebgl_1280": {
+   "label": "v25_auto_v025_autospeed_slow_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "settings": {
+    "textSpeed": 1,
+    "autoSpeed": 0
+   },
+   "url": "standalone(file://)",
+   "title_version": "v0.2.5 · 2단계 플레이 테스트",
+   "auto_on": true,
+   "runs_raw_count": 9,
+   "timing": {
+    "transitions": 8,
+    "min": 555.4,
+    "max": 556.6,
+    "median": 556.1,
+    "mean": 556.0,
+    "all_within_350_500": false,
+    "lines": [
+     {
+      "index": 0,
+      "chars": 54,
+      "typeStart": 36.7,
+      "typeDone": 1891.7,
+      "typeMs": 1855,
+      "nextFirstChar": 2447.4,
+      "breathMs": 555.7,
+      "preview": "해가 가장 오래 머무는 계절. 하"
+     },
+     {
+      "index": 1,
+      "chars": 49,
+      "typeStart": 2447.4,
+      "typeDone": 4127.4,
+      "typeMs": 1680,
+      "nextFirstChar": 4684,
+      "breathMs": 556.6,
+      "preview": "마을 뒤편 훈련장. 견습 기사 아"
+     },
+     {
+      "index": 2,
+      "chars": 24,
+      "typeStart": 4684,
+      "typeDone": 5489.2,
+      "typeMs": 805.2,
+      "nextFirstChar": 6044.6,
+      "breathMs": 555.4,
+      "preview": "좋아. 오늘만큼은 빈틈없이 검을 "
+     },
+     {
+      "index": 3,
+      "chars": 29,
+      "typeStart": 6044.6,
+      "typeDone": 7024.7,
+      "typeMs": 980.1,
+      "nextFirstChar": 7580.9,
+      "breathMs": 556.2,
+      "preview": "훈련장 난간 너머로 햇살처럼 밝은"
+     },
+     {
+      "index": 4,
+      "chars": 31,
+      "typeStart": 7580.9,
+      "typeDone": 8631,
+      "typeMs": 1050.1,
+      "nextFirstChar": 9187,
+      "breathMs": 556,
+      "preview": "아침 기도 마치고 왔어요! 아렌,"
+     },
+     {
+      "index": 5,
+      "chars": 22,
+      "typeStart": 9187,
+      "typeDone": 9922.1,
+      "typeMs": 735.1,
+      "nextFirstChar": 10478.2,
+      "breathMs": 556.1,
+      "preview": "려, 리에나! 아침부터 놀라게 하"
+     },
+     {
+      "index": 6,
+      "chars": 39,
+      "typeStart": 10478.2,
+      "typeDone": 11808.2,
+      "typeMs": 1330,
+      "nextFirstChar": 12364.2,
+      "breathMs": 556,
+      "preview": "후후, 오늘 무사히 끝나면 축제에"
+     },
+     {
+      "index": 7,
+      "chars": 28,
+      "typeStart": 12364.2,
+      "typeDone": 13309.3,
+      "typeMs": 945.1,
+      "nextFirstChar": 13865.4,
+      "breathMs": 556.1,
+      "preview": "좋아, 사과파이! 그거면 오늘 시"
+     },
+     {
+      "index": 8,
+      "chars": 1,
+      "typeStart": 13865.4,
+      "typeDone": 13865.4,
+      "typeMs": 0,
+      "nextFirstChar": null,
+      "breathMs": null,
+      "preview": "그"
+     }
+    ]
+   },
+   "text_speed_setting": {
+    "textSpeed": 1,
+    "autoSpeed": 0
+   },
+   "errors": []
+  }
+ },
+ "auto_pass": true,
+ "move": {
+  "v25_move_webgl_1280": {
+   "label": "v25_move_webgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": true,
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "battle_start": {
+    "using2D": false,
+    "uid": "a_arren",
+    "name": "아렌",
+    "x": 2,
+    "y": 4
+   },
+   "target": {
+    "tile": [
+     7,
+     4
+    ],
+    "pathLen": 5,
+    "dist": 5,
+    "logical": {
+     "x": 703.0289870352977,
+     "y": 426.9457236842107
+    }
+   },
+   "after": {
+    "unit": [
+     7,
+     4
+    ],
+    "sp": [
+     7.5,
+     4.5
+    ],
+    "mode": "cmd",
+    "busy": false
+   },
+   "trace": {
+    "frames": 18,
+    "commits": [
+     {
+      "t": 115.5,
+      "unit": "2,4",
+      "pos": [
+       2.5,
+       4.5
+      ]
+     },
+     {
+      "t": 509.7,
+      "unit": "3,4",
+      "pos": [
+       3.5,
+       4.5
+      ]
+     },
+     {
+      "t": 679.6,
+      "unit": "4,4",
+      "pos": [
+       4.5,
+       4.5
+      ]
+     },
+     {
+      "t": 858.6,
+      "unit": "5,4",
+      "pos": [
+       5.5,
+       4.5
+      ]
+     },
+     {
+      "t": 1098.7,
+      "unit": "6,4",
+      "pos": [
+       6.5,
+       4.5
+      ]
+     },
+     {
+      "t": 1446.3,
+      "unit": "7,4",
+      "pos": [
+       7.5,
+       4.5
+      ]
+     }
+    ]
+   },
+   "mismatches_after_move": [],
+   "onstep_calls": 5,
+   "onstep_ok": true,
+   "pass": true,
+   "errors": []
+  },
+  "v25_move_nowebgl_1280": {
+   "label": "v25_move_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "rotation": {
+    "rot": "0",
+    "scale": "1.0000",
+    "forceLandscape": false
+   },
+   "battle_start": {
+    "using2D": true,
+    "uid": "a_arren",
+    "name": "아렌",
+    "x": 2,
+    "y": 4
+   },
+   "target": {
+    "tile": [
+     7,
+     4
+    ],
+    "pathLen": 5,
+    "dist": 5,
+    "logical": {
+     "x": 699,
+     "y": 416
+    }
+   },
+   "after": {
+    "unit": [
+     7,
+     4
+    ],
+    "sp": {
+     "mx": null,
+     "my": null
+    },
+    "mode": "cmd",
+    "busy": false
+   },
+   "trace": {
+    "frames": 169,
+    "commits": [
+     {
+      "t": 2.4,
+      "unit": "2,4",
+      "pos": null
+     },
+     {
+      "t": 152.4,
+      "unit": "3,4",
+      "pos": null
+     },
+     {
+      "t": 285.7,
+      "unit": "4,4",
+      "pos": null
+     },
+     {
+      "t": 419.1,
+      "unit": "5,4",
+      "pos": null
+     },
+     {
+      "t": 552.4,
+      "unit": "6,4",
+      "pos": null
+     },
+     {
+      "t": 687.7,
+      "unit": "7,4",
+      "pos": null
+     }
+    ]
+   },
+   "mismatches_after_move": [],
+   "onstep_calls": 5,
+   "onstep_ok": true,
+   "pass": true,
+   "errors": []
+  },
+  "v25_move_webgl_412x915": {
+   "label": "v25_move_webgl_412x915",
+   "viewport": [
+    412,
+    915
+   ],
+   "webgl": true,
+   "rotation": {
+    "rot": "1",
+    "scale": "0.5722",
+    "forceLandscape": true
+   },
+   "battle_start": {
+    "using2D": false,
+    "uid": "a_arren",
+    "name": "아렌",
+    "x": 2,
+    "y": 4
+   },
+   "target": {
+    "tile": [
+     7,
+     4
+    ],
+    "pathLen": 5,
+    "dist": 5,
+    "logical": {
+     "x": 703.0289870352977,
+     "y": 426.9457236842107
+    }
+   },
+   "after": {
+    "unit": [
+     7,
+     4
+    ],
+    "sp": [
+     7.5,
+     4.5
+    ],
+    "mode": "cmd",
+    "busy": false
+   },
+   "trace": {
+    "frames": 15,
+    "commits": [
+     {
+      "t": 65.4,
+      "unit": "2,4",
+      "pos": [
+       2.5,
+       4.5
+      ]
+     },
+     {
+      "t": 559,
+      "unit": "3,4",
+      "pos": [
+       3.5,
+       4.5
+      ]
+     },
+     {
+      "t": 714.1,
+      "unit": "4,4",
+      "pos": [
+       4.5,
+       4.5
+      ]
+     },
+     {
+      "t": 917,
+      "unit": "5,4",
+      "pos": [
+       5.5,
+       4.5
+      ]
+     },
+     {
+      "t": 1080.2,
+      "unit": "6,4",
+      "pos": [
+       6.5,
+       4.5
+      ]
+     },
+     {
+      "t": 1417,
+      "unit": "7,4",
+      "pos": [
+       7.5,
+       4.5
+      ]
+     }
+    ]
+   },
+   "mismatches_after_move": [],
+   "onstep_calls": 5,
+   "onstep_ok": true,
+   "pass": true,
+   "errors": []
+  },
+  "v25_move_nowebgl_412x915": {
+   "label": "v25_move_nowebgl_412x915",
+   "viewport": [
+    412,
+    915
+   ],
+   "webgl": false,
+   "rotation": {
+    "rot": "1",
+    "scale": "0.5722",
+    "forceLandscape": true
+   },
+   "battle_start": {
+    "using2D": true,
+    "uid": "a_arren",
+    "name": "아렌",
+    "x": 2,
+    "y": 4
+   },
+   "target": {
+    "tile": [
+     7,
+     4
+    ],
+    "pathLen": 5,
+    "dist": 5,
+    "logical": {
+     "x": 699,
+     "y": 416
+    }
+   },
+   "after": {
+    "unit": [
+     7,
+     4
+    ],
+    "sp": {
+     "mx": null,
+     "my": null
+    },
+    "mode": "cmd",
+    "busy": false
+   },
+   "trace": {
+    "frames": 169,
+    "commits": [
+     {
+      "t": 2.5,
+      "unit": "2,4",
+      "pos": null
+     },
+     {
+      "t": 152.7,
+      "unit": "3,4",
+      "pos": null
+     },
+     {
+      "t": 286,
+      "unit": "4,4",
+      "pos": null
+     },
+     {
+      "t": 419.5,
+      "unit": "5,4",
+      "pos": null
+     },
+     {
+      "t": 552.7,
+      "unit": "6,4",
+      "pos": null
+     },
+     {
+      "t": 686,
+      "unit": "7,4",
+      "pos": null
+     }
+    ]
+   },
+   "mismatches_after_move": [],
+   "onstep_calls": 5,
+   "onstep_ok": true,
+   "pass": true,
+   "errors": []
+  }
+ },
+ "move_pass": true,
+ "audio": {
+  "web": {
+   "visibilitychange_hidden": {
+    "pass": true,
+    "state": {
+     "suspended": true,
+     "ctxState": "suspended",
+     "masterGain": 0,
+     "timer": false,
+     "current": "title",
+     "activeName": "title",
+     "elements": {
+      "title": {
+       "paused": true,
+       "volume": 0,
+       "loop": true,
+       "muted": true
+      }
+     }
+    }
+   },
+   "visibilitychange_visible": {
+    "pass": true,
+    "state": {
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "timer": false,
+     "current": "title",
+     "activeName": "title",
+     "elements": {
+      "title": {
+       "paused": false,
+       "volume": 0.63,
+       "loop": true,
+       "muted": false
+      }
+     }
+    }
+   },
+   "blur": {
+    "pass": true,
+    "state": {
+     "suspended": true,
+     "ctxState": "suspended",
+     "masterGain": 0,
+     "timer": false,
+     "current": "title",
+     "activeName": "title",
+     "elements": {
+      "title": {
+       "paused": true,
+       "volume": 0,
+       "loop": true,
+       "muted": true
+      }
+     }
+    }
+   },
+   "focus": {
+    "pass": true,
+    "state": {
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "timer": false,
+     "current": "title",
+     "activeName": "title",
+     "elements": {
+      "title": {
+       "paused": false,
+       "volume": 0.63,
+       "loop": true,
+       "muted": false
+      }
+     }
+    }
+   },
+   "pagehide": {
+    "pass": true,
+    "state": {
+     "suspended": true,
+     "ctxState": "suspended",
+     "masterGain": 0,
+     "timer": false,
+     "current": null,
+     "activeName": "title",
+     "elements": {
+      "title": {
+       "paused": true,
+       "volume": 0,
+       "loop": true,
+       "muted": true
+      }
+     }
+    }
+   },
+   "resume": {
+    "pass": true,
+    "state": {
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "timer": false,
+     "current": "title",
+     "activeName": "title",
+     "elements": {
+      "title": {
+       "paused": false,
+       "volume": 0.63,
+       "loop": true,
+       "muted": false
+      }
+     }
+    }
+   }
+  },
+  "capacitor": {
+   "before": {
+    "play_ok": true,
+    "state": {
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "timer": false,
+     "current": "journey",
+     "activeName": "journey",
+     "elements": {
+      "title": {
+       "paused": true,
+       "volume": 0,
+       "loop": true,
+       "muted": true
+      },
+      "journey": {
+       "paused": false,
+       "volume": 0.63,
+       "loop": true,
+       "muted": false
+      }
+     }
+    }
+   },
+   "appStateChange_false": {
+    "pass": true,
+    "state": {
+     "suspended": true,
+     "ctxState": "suspended",
+     "masterGain": 0,
+     "timer": false,
+     "current": null,
+     "activeName": "journey",
+     "elements": {
+      "title": {
+       "paused": true,
+       "volume": 0,
+       "loop": true,
+       "muted": true
+      },
+      "journey": {
+       "paused": true,
+       "volume": 0,
+       "loop": true,
+       "muted": true
+      }
+     }
+    }
+   },
+   "appStateChange_true": {
+    "pass": true,
+    "state": {
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "timer": false,
+     "current": "journey",
+     "activeName": "journey",
+     "elements": {
+      "title": {
+       "paused": true,
+       "volume": 0,
+       "loop": true,
+       "muted": true
+      },
+      "journey": {
+       "paused": false,
+       "volume": 0.63,
+       "loop": true,
+       "muted": false
+      }
+     }
+    }
+   },
+   "backButton_stop": {
+    "pass": true,
+    "state": {
+     "suspended": true,
+     "ctxState": "suspended",
+     "masterGain": 0,
+     "timer": false,
+     "current": null,
+     "activeName": "journey",
+     "elements": {
+      "title": {
+       "paused": true,
+       "volume": 0,
+       "loop": true,
+       "muted": true
+      },
+      "journey": {
+       "paused": true,
+       "volume": 0,
+       "loop": true,
+       "muted": true
+      }
+     }
+    }
+   },
+   "backButton_autoResume": {
+    "pass": true,
+    "state": {
+     "suspended": false,
+     "ctxState": "running",
+     "masterGain": 1,
+     "timer": false,
+     "current": "journey",
+     "activeName": "journey",
+     "elements": {
+      "title": {
+       "paused": true,
+       "volume": 0,
+       "loop": true,
+       "muted": true
+      },
+      "journey": {
+       "paused": false,
+       "volume": 0.63,
+       "loop": true,
+       "muted": false
+      }
+     }
+    }
+   }
+  },
+  "start": {
+   "play_ok": true,
+   "state": {
+    "suspended": false,
+    "ctxState": "running",
+    "masterGain": 1,
+    "timer": false,
+    "current": "title",
+    "activeName": "title",
+    "elements": {
+     "title": {
+      "paused": false,
+      "volume": 0.63,
+      "loop": true,
+      "muted": false
+     }
+    }
+   }
+  },
+  "pass": true,
+  "errors": []
+ },
+ "versions": {
+  "ko": {
+   "text": "v0.2.5 · 2단계 플레이 테스트",
+   "htmlLang": "ko",
+   "errors": []
+  },
+  "en": {
+   "text": "v0.2.5 · Stage 2 Playtest",
+   "htmlLang": "en",
+   "errors": []
+  },
+  "ja": {
+   "text": "v0.2.5・第2段階プレイテスト",
+   "htmlLang": "ja",
+   "errors": []
+  },
+  "pass": true
+ },
+ "settings_desc": {
+  "ko": {
+   "label": "대화 오토 속도",
+   "desc": "타이핑 완료 후 다음 대사까지의 호흡 (느림 0.52초 · 보통 0.42초 · 빠름 0.34초)",
+   "errors": []
+  },
+  "en": {
+   "label": "Auto-Advance Speed",
+   "desc": "Pause after typing finishes before the next line (Slow 0.52s · Normal 0.42s · Fast 0.34s)",
+   "errors": []
+  },
+  "ja": {
+   "label": "オート送り速度",
+   "desc": "タイピング完了から次の台詞までの間（遅い 0.52秒・普通 0.42秒・速い 0.34秒）",
+   "errors": []
+  },
+  "pass": true
+ }
+}

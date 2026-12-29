@@ -50,7 +50,7 @@ export function openSettings(app, opts = {}) {
       document.documentElement.style.setProperty('--text-size', String(({ small: 1.17, normal: 1.5, large: 1.78 })[v] || 1.5));
     }, 'set-textsize'),
     segRow(t('대화 글자 속도'), t('타이핑 출력 속도 — 느림 75ms · 보통 35ms · 빠름 12ms · 즉시 0ms'), [{ value: 0, label: t('느림') }, { value: 1, label: t('보통') }, { value: 2, label: t('빠름') }, { value: 3, label: t('즉시') }], s.textSpeed, (v) => { s.textSpeed = v; apply(); }, 'set-textspeed'),
-    segRow(t('대화 오토 속도'), t('자동 진행 간격'), [{ value: 0, label: t('느림') }, { value: 1, label: t('보통') }, { value: 2, label: t('빠름') }], s.autoSpeed, (v) => { s.autoSpeed = v; apply(); }, 'set-autospeed'),
+    segRow(t('대화 오토 속도'), t('타이핑 완료 후 다음 대사까지의 호흡 (느림 0.52초 · 보통 0.42초 · 빠름 0.34초)'), [{ value: 0, label: t('느림') }, { value: 1, label: t('보통') }, { value: 2, label: t('빠름') }], s.autoSpeed, (v) => { s.autoSpeed = v; apply(); }, 'set-autospeed'),
     sliderRow(t('마스터 볼륨'), t('전체 소리 크기'), s.master, (v) => { s.master = v; apply(); }),
     sliderRow(t('BGM 볼륨'), t('배경 음악 크기'), s.bgm, (v) => { s.bgm = v; apply(); }),
     sliderRow(t('효과음 볼륨'), t('전투·UI 효과음 크기'), s.sfx, (v) => { s.sfx = v; apply(); app.audio.sfx('select'); }),

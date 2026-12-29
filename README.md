@@ -1,7 +1,8 @@
-# 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 빌드 (v0.2.4 · v2.4 이동 잔상 핫픽스)
+# 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 빌드 (v0.2.5 · v2.5 UX·아이콘 수정)
 
 > 해가 가장 오래 머무는 언덕, 하늘언덕 마을에서 시작되는 왕도 판타지 SRPG.
 > **2단계 범위**: 프롤로그 + 제1장 3스테이지(`1-1` ~ `1-3`) — 대화 9씬 · 동료 합류(니아 · 아엘 · 세라) · 보스 `카르논` · 제1장 엔딩 예고까지의 "작은 완결" 체험판.
+> **v2.5 변경**: **UX 2건 + 앱 아이콘 리디자인** — ① 스테이지 클리어 후 월드맵으로 돌아오면 방금 깬 스테이지가 아니라 **다음 해금 스테이지로 커서·포커스·선택이 자동 이동**(`worldmap.js focusNextStageAfterClear`·`battle_ui.js afterVictory`; 1-1→1-2, 1-2→1-3, 1-3 클리어→엔딩→월드맵 1-3, 모두 클리어면 마지막 노드). 첫 진입 기본 선택도 "개방 & 미클리어 첫 스테이지"로 바로잡음. ② 대화 **AUTO** — 타이핑이 끝난 뒤 글자 수와 무관하게 **짧은 호흡(보통 0.42초 · 느림 0.52초 · 빠름 0.34초, 대화 오토 속도 설정 연동)** 만 두고 다음 대사로 넘어감(기존 1.2초+글자당 40ms, 최대 2.4초 → 실측 중앙값 2,436ms → 456ms). ③ **앱 아이콘 꽉 찬 리디자인** — 바깥 여백 10.2% → 0%, 프레임이 캔버스 가장자리까지 차도록 다시 그리고 `resources/icon.png`(1024) · `icon-48/192/512` · `apple-touch-icon` · `maskable-512`(안전영역 86%) · Android mipmap 15종 일괄 적용 — 상세 `qa/v25_report.md`
 > **v2.4 변경**: **이동 잔상 핫픽스** — WebGL(three.js) 전투에서 유닛을 이동시키면 스프라이트가 출발 타일로 되돌아가 제자리에 멈추고 도착 타일에는 선택 커서·링만 남던 문제를 수정. `BattleScene.animateMove`가 스텝마다 유닛 좌표(`unit.x/y`)를 확정하고 스프라이트를 그 타일에 고정하며, 연출 종료 후 `refreshUnit`으로 한 번 더 맞춘다. Canvas2D 폴백(`FallbackScene2D.animateMove`)도 같은 규약(스텝 확정 + `onStep` 콜백 + `finally` 정리)으로 통일. `Battle.doMove`는 연출이 끊겨도 도착 좌표를 확정한다. 기능·텍스트·오디오 변경 없음 — 상세 `qa/v24_ghost_bug_report.md`.
 > **v2.3 변경**: 한국어 대사·텍스트 전수 검수 — 대화 9씬 124줄(맥락·중복·말줄임표·조사)·전투 말풍선/로그·UI·스킬 47종·직업·스테이지 설명 교정, 주인공 이름·직업명 **조사 자동 선택**(받침 유무로 `은/는` · `을/를` · `으로/로`). 기능·오디오·UI 레이아웃 변경 없음 — 상세 `qa/v23_korean_proofread_report.md`.
 > **v2.2 변경**: BGM을 **오케스트라 5곡**(`title` · `journey` · `battle` · `boss` · `ending`, 64kbps 스테레오 MP3)으로 전면 교체 — `HTMLAudioElement` + **0.65~0.7초 크로스페이드** + `loop` 반복 + 설정 **마스터/BGM 볼륨 실시간 연동** + 라이프사이클 **즉시 정지**(pause/gain 0/suspend). 타격·스킬·UI **SFX는 프로시저럴 합성 그대로 유지**, 패배 `event` 트랙과 MP3 실패 시 폴백도 v2.1 신스 유지.
@@ -62,7 +63,7 @@
 ---
 
 ## 3. 설정(⚙)
-**언어**(한국어 / English / 日本語 — 즉시 반영·저장, 첫 실행 시 OS 언어로 자동 선택), **대화 글씨 크기**(작게 1.17× / 보통 1.5× / 크게 1.78× — 보통이 기본), **대화 글자 속도**(느림 75ms · 보통 35ms · 빠름 12ms · 즉시 0ms/자), 자동 진행 속도, 마스터/BGM/SFX 볼륨, 이펙트 품질(낮음/보통/높음), 적 위협 범위 표시, 진동(햅틱), 전투 중 화면 켜짐 유지, 전투 중 계속하기/재시작/타이틀로.
+**언어**(한국어 / English / 日本語 — 즉시 반영·저장, 첫 실행 시 OS 언어로 자동 선택), **대화 글씨 크기**(작게 1.17× / 보통 1.5× / 크게 1.78× — 보통이 기본), **대화 글자 속도**(느림 75ms · 보통 35ms · 빠름 12ms · 즉시 0ms/자), **대화 오토 속도**(타이핑 완료 후 다음 대사까지의 호흡 — 느림 0.52초 · 보통 0.42초 · 빠름 0.34초), 마스터/BGM/SFX 볼륨, 이펙트 품질(낮음/보통/높음), 적 위협 범위 표시, 진동(햅틱), 전투 중 화면 켜짐 유지, 전투 중 계속하기/재시작/타이틀로.
 
 ### 언어 범위 (솔직한 한계)
 - **UI 전체 3개 국어**: 타이틀·슬롯·이름/난이도·설정·월드맵·편성/전직/장비·대화 UI(로그/오토/스킵/로그 모달/장소명)·전투 HUD·명령·툴팁/프롬프트·스킬/도구 패널·승리/패배 결과·엔딩·토스트·모달, 그리고 데이터 고유명사(인물·직업·스킬·아이템·적·스테이지/챕터 제목·속성/지형·직업 설명·스킬/장비/소모품 설명)까지 번역 사전(445키 × en/ja)으로 전환됩니다.
@@ -101,7 +102,7 @@ vellanor-v2/
 │  └─ js/    main · battle · ai · pathfind · unit · save · audio · i18n(+i18n_data 번역 사전) · render/(scene WebGL, fallback2d) · ui/(dialogue·worldmap·party·battle_ui·settings·modal) · native/bridge
 ├─ tools/   build.py (esbuild 번들 + standalone) · android-configure.py (--mock-test)
 ├─ docs/    design_doc.md (1단계 설계 원문) · PLAYTEST_NOTES.md (2단계 구현·규칙·한계) · ANDROID.md
-├─ qa/      ui_overlap_report.md · v23_korean_proofread_report.md · v24_ghost_bug_report.md · v21_*/v22_*/v23_*/v24_*_results.json · screenshots/ (v21_* 13장 + v22_* 2장 + v23_* 4장 + v24_* 23장)
+├─ qa/      ui_overlap_report.md · v23_korean_proofread_report.md · v24_ghost_bug_report.md · v25_report.md · v25_icon_compare.png · v21_*/v22_*/v23_*/v24_*/v25_*_results.json · screenshots/ (v21_* 13장 + v22_* 2장 + v23_* 4장 + v24_* 23장)
 ├─ resources/icon.png (1024×1024) · capacitor.config.ts · .github/workflows/android-apk.yml · package.json
 └─ README.md
 ```
@@ -136,6 +137,16 @@ BGM 5곡(3.68MB)을 소스·dist·단독 HTML(base64)에 넣으면 전체 소스
 | `vellanor-v24-ghost-fix.patch` | v2.3 → v2.4 변경 unified diff (`vellanor-v2/` 트리 루트에서 `git apply -p1 vellanor-v24-ghost-fix.patch`) |
 | `vellanor-v24-SHA256SUMS.txt` | 산출물 SHA-256 |
 | `qa/v24_ghost_bug_report.md` | 재현 결과 · 근본 원인 · 수정 내용 · 검증 표(WebGL ON/OFF × 1280×720/412×915) |
+
+### v2.5 배포 산출물 (UX·아이콘 수정)
+
+| 파일 | 내용 |
+|---|---|
+| `vellanor-v25-core.zip` | v2.5 반영 소스·dist·문서·QA (MP3 제외, `vellanor-v2/` 트리 — `vellanor-v22-audio.zip` 그대로 호환) |
+| `vellanor-v25-patch.patch` | v2.4 → v2.5 변경 unified diff (`vellanor-v2/` 트리 루트에서 `git apply --binary -p1 vellanor-v25-patch.patch`) |
+| `vellanor-v25-SHA256SUMS.txt` | 산출물 SHA-256 |
+| `qa/v25_report.md` | 3건 수정 내역 · AUTO 텀 실측 · 아이콘 비교 · 회귀 결과 · 용량 |
+| `qa/v25_icon_compare.png` | 기존 vs 신규 아이콘 + Adaptive 원형/둥근사각 미리보기 + 축소 미리보기 |
 
 ---
 
