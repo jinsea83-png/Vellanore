@@ -1,7 +1,8 @@
-# 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 빌드 (v0.2.3 · v2.3 한국어 대사·텍스트 검수)
+# 《벨라노어 연대기 (VELLANOR)》 — 2단계 플레이 테스트 빌드 (v0.2.4 · v2.4 이동 잔상 핫픽스)
 
 > 해가 가장 오래 머무는 언덕, 하늘언덕 마을에서 시작되는 왕도 판타지 SRPG.
 > **2단계 범위**: 프롤로그 + 제1장 3스테이지(`1-1` ~ `1-3`) — 대화 9씬 · 동료 합류(니아 · 아엘 · 세라) · 보스 `카르논` · 제1장 엔딩 예고까지의 "작은 완결" 체험판.
+> **v2.4 변경**: **이동 잔상 핫픽스** — WebGL(three.js) 전투에서 유닛을 이동시키면 스프라이트가 출발 타일로 되돌아가 제자리에 멈추고 도착 타일에는 선택 커서·링만 남던 문제를 수정. `BattleScene.animateMove`가 스텝마다 유닛 좌표(`unit.x/y`)를 확정하고 스프라이트를 그 타일에 고정하며, 연출 종료 후 `refreshUnit`으로 한 번 더 맞춘다. Canvas2D 폴백(`FallbackScene2D.animateMove`)도 같은 규약(스텝 확정 + `onStep` 콜백 + `finally` 정리)으로 통일. `Battle.doMove`는 연출이 끊겨도 도착 좌표를 확정한다. 기능·텍스트·오디오 변경 없음 — 상세 `qa/v24_ghost_bug_report.md`.
 > **v2.3 변경**: 한국어 대사·텍스트 전수 검수 — 대화 9씬 124줄(맥락·중복·말줄임표·조사)·전투 말풍선/로그·UI·스킬 47종·직업·스테이지 설명 교정, 주인공 이름·직업명 **조사 자동 선택**(받침 유무로 `은/는` · `을/를` · `으로/로`). 기능·오디오·UI 레이아웃 변경 없음 — 상세 `qa/v23_korean_proofread_report.md`.
 > **v2.2 변경**: BGM을 **오케스트라 5곡**(`title` · `journey` · `battle` · `boss` · `ending`, 64kbps 스테레오 MP3)으로 전면 교체 — `HTMLAudioElement` + **0.65~0.7초 크로스페이드** + `loop` 반복 + 설정 **마스터/BGM 볼륨 실시간 연동** + 라이프사이클 **즉시 정지**(pause/gain 0/suspend). 타격·스킬·UI **SFX는 프로시저럴 합성 그대로 유지**, 패배 `event` 트랙과 MP3 실패 시 폴백도 v2.1 신스 유지.
 > **v2.1 유지**: 전투 맵 줌/팬(0.7×~1.8×, 핀치·드래그·`+`/`−`/`1×`) · Canvas2D 폴백 맵 디테일 · 3개 국어 UI(한국어/English/日本語, OS 언어 자동 감지) · 대화 글자 속도 4단계 · 대사 글씨 기본 1.5배(작게/보통/크게) · 지문 화자 라벨 제거 · 강제 가로 회전 · WebGL OFF 2D 풀 폴백 · Capacitor 7 Android APK 구조.
@@ -100,7 +101,7 @@ vellanor-v2/
 │  └─ js/    main · battle · ai · pathfind · unit · save · audio · i18n(+i18n_data 번역 사전) · render/(scene WebGL, fallback2d) · ui/(dialogue·worldmap·party·battle_ui·settings·modal) · native/bridge
 ├─ tools/   build.py (esbuild 번들 + standalone) · android-configure.py (--mock-test)
 ├─ docs/    design_doc.md (1단계 설계 원문) · PLAYTEST_NOTES.md (2단계 구현·규칙·한계) · ANDROID.md
-├─ qa/      ui_overlap_report.md · v23_korean_proofread_report.md · v21_*/v22_*/v23_results.json · screenshots/ (v21_* 13장 + v22_* 2장 + v23_* 4장)
+├─ qa/      ui_overlap_report.md · v23_korean_proofread_report.md · v24_ghost_bug_report.md · v21_*/v22_*/v23_*/v24_*_results.json · screenshots/ (v21_* 13장 + v22_* 2장 + v23_* 4장 + v24_* 23장)
 ├─ resources/icon.png (1024×1024) · capacitor.config.ts · .github/workflows/android-apk.yml · package.json
 └─ README.md
 ```
@@ -126,6 +127,15 @@ BGM 5곡(3.68MB)을 소스·dist·단독 HTML(base64)에 넣으면 전체 소스
 | `vellanor-v23-text.patch` | v2.2 → v2.3 텍스트 변경 unified diff (`vellanor-v2/` 트리 루트에서 `patch -p1 < vellanor-v23-text.patch`) |
 | `vellanor-v23-SHA256SUMS.txt` | 산출물 SHA-256 |
 | `qa/v23_korean_proofread_report.md` | 카테고리별 수정 건수 + 전 항목 전/후 비교표 |
+
+### v2.4 배포 산출물 (이동 잔상 핫픽스)
+
+| 파일 | 내용 |
+|---|---|
+| `vellanor-v24-core.zip` | v2.4 핫픽스 반영 소스·dist·문서·QA (MP3 제외, `vellanor-v2/` 트리 — `vellanor-v22-audio.zip` 그대로 호환) |
+| `vellanor-v24-ghost-fix.patch` | v2.3 → v2.4 변경 unified diff (`vellanor-v2/` 트리 루트에서 `git apply -p1 vellanor-v24-ghost-fix.patch`) |
+| `vellanor-v24-SHA256SUMS.txt` | 산출물 SHA-256 |
+| `qa/v24_ghost_bug_report.md` | 재현 결과 · 근본 원인 · 수정 내용 · 검증 표(WebGL ON/OFF × 1280×720/412×915) |
 
 ---
 

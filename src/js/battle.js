@@ -307,14 +307,19 @@ export class Battle {
     const path = buildPath(r.prev, r.start, tk);
     if (!path.length) return false;
     const from = [unit.x, unit.y];
-    if (this.hooks.onMove) await this.hooks.onMove(unit, path, from);
+    try {
+      if (this.hooks.onMove) await this.hooks.onMove(unit, path, from);
+    } finally {
+      // v0.2.4(이동 잔상 핫픽스): 이동 연출이 끝나면(중간에 끊겨도) 유닛 좌표를 도착 타일로 확정한다.
+      //  렌더러(WebGL·2D)는 스텝마다 좌표를 확정하므로 여기서는 같은 값을 다시 쓰는 방어선이다.
+      unit.x = tx; unit.y = ty;
+    }
     // 마지막 이동 방향으로 회전
     const last = path[path.length - 1];
     const prevPos = path.length > 1 ? path[path.length - 2] : from;
     if (last[0] !== prevPos[0] || last[1] !== prevPos[1]) {
       unit.dir = dirFromVector(last[0] - prevPos[0], last[1] - prevPos[1]);
     }
-    unit.x = tx; unit.y = ty;
     this.moved = true;
     if (this.hooks.onAfterMove) await this.hooks.onAfterMove(unit);
     return true;

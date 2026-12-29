@@ -210,10 +210,15 @@ export class BattleUI {
       onMove: async (unit, path, from) => {
         this.scene.clearOverlays(); this.scene.clearPath(); this.scene.setCursor(null); this.hideSub();
         this.audioSfx('step');
-        await this.scene.animateMove(unit, path, () => {
-          this.updateStatusCard(unit); this.updateMinimap();
-        });
-        this.updateMinimap();
+        try {
+          await this.scene.animateMove(unit, path, () => {
+            this.updateStatusCard(unit); this.updateMinimap();
+          });
+        } finally {
+          // v0.2.4(이동 잔상 핫픽스): 연출 종료 후 유닛 좌표에 스프라이트/2D 레코드를 한 번 더 맞춘다(WebGL·Canvas2D 공통)
+          if (this.scene.refreshUnit) this.scene.refreshUnit(unit);
+          this.updateMinimap();
+        }
       },
       onAfterMove: async (unit) => {
         if (unit.team === 'ally' && !unit.isNpc && this.battle.activeUnit === unit) {

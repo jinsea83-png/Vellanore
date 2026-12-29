@@ -45,6 +45,9 @@ export class BattleScene {
     } catch (e) { testGl = null; }
     if (!testGl) throw new Error('WebGL을 사용할 수 없습니다');
     this.renderer = new THREE.WebGLRenderer({ canvas, context: testGl, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    // v0.2.4: 투명(alpha) 캔버스는 매 프레임 완전 투명으로 명시적 클리어 — WebView 합성 잔상 방지
+    this.renderer.autoClear = true;
+    this.renderer.setClearColor(0x000000, 0);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(1280, 720, false);
     this.renderer.shadowMap.enabled = true;
@@ -791,6 +794,15 @@ export class BattleScene {
     }
   }
 
+  // v0.2.4: 한 유닛의 좌표 확정을 스프라이트에 즉시 반영(오프셋 0). 이동 직후 잔상 방지용.
+  refreshUnit(unit) {
+    const rec = this.unitSprites.get(unit.uid);
+    if (!rec) return;
+    rec.unit = unit;
+    rec.offset.set(0, 0, 0);
+    this._placeUnit(unit.uid);
+  }
+
   async animateSpawn(unit) {
     if (this.unitSprites.has(unit.uid)) {
       const rec = this.unitSprites.get(unit.uid);
@@ -812,28 +824,40 @@ export class BattleScene {
     const rec = this.unitSprites.get(unit.uid);
     if (!rec || !path.length) return;
     const per = 0.135;
-    for (let i = 0; i < path.length; i++) {
-      const [nx, ny] = path[i];
-      const fromX = unit.x, fromY = unit.y;
-      const fx = fromX + 0.5, fz = fromY + 0.5, tx = nx + 0.5, tz = ny + 0.5;
-      const fTop = this._tileTop(fromX, fromY), tTop = this._tileTop(nx, ny);
-      const fly = unit.moveType === 'flying';
-      await tween(per * 1000, (t) => {
-        rec.offset.set(lerp(fx, tx, t) - (fromX + 0.5), 0, lerp(fz, tz, t) - (fromY + 0.5));
-        const hop = fly ? Math.sin(t * Math.PI) * 0.12 : Math.sin(t * Math.PI) * 0.22;
-        rec.offset.y = lerp(fTop, tTop, t) - fTop + hop;
-        rec.unit.x = fromX; rec.unit.y = fromY;
-        const ux = lerp(fx, tx, t), uz = lerp(fz, tz, t);
-        const baseY = lerp(fTop, tTop, t) + 0.02 + (fly ? this._hoverOffset(unit) : 0) + hop;
-        rec.sprite.position.set(ux, baseY, uz);
-        const f = fly ? 1 : 0;
-        rec.shadow.position.set(ux + f * 0.16, lerp(fTop, tTop, t) + 0.018, uz + f * 0.12);
-      }, easeInOut);
-      if (onStep) onStep(nx, ny);
+    try {
+      for (let i = 0; i < path.length; i++) {
+        const [nx, ny] = path[i];
+        // 스텝 시작 좌표 = 직전 스텝에서 확정된 현재 유닛 좌표(첫 스텝은 출발 타일)
+        const fromX = unit.x, fromY = unit.y;
+        const fx = fromX + 0.5, fz = fromY + 0.5, tx = nx + 0.5, tz = ny + 0.5;
+        const fTop = this._tileTop(fromX, fromY), tTop = this._tileTop(nx, ny);
+        const fly = unit.moveType === 'flying';
+        await tween(per * 1000, (t) => {
+          rec.offset.set(lerp(fx, tx, t) - (fromX + 0.5), 0, lerp(fz, tz, t) - (fromY + 0.5));
+          const hop = fly ? Math.sin(t * Math.PI) * 0.12 : Math.sin(t * Math.PI) * 0.22;
+          rec.offset.y = lerp(fTop, tTop, t) - fTop + hop;
+          rec.unit.x = fromX; rec.unit.y = fromY;
+          const ux = lerp(fx, tx, t), uz = lerp(fz, tz, t);
+          const baseY = lerp(fTop, tTop, t) + 0.02 + (fly ? this._hoverOffset(unit) : 0) + hop;
+          rec.sprite.position.set(ux, baseY, uz);
+          const f = fly ? 1 : 0;
+          rec.shadow.position.set(ux + f * 0.16, lerp(fTop, tTop, t) + 0.018, uz + f * 0.12);
+        }, easeInOut);
+        // v0.2.4(이동 잔상 핫픽스): 스텝이 끝난 시점에 유닛 좌표를 그 타일로 확정하고 스프라이트를 즉시 고정한다.
+        //  - 이전에는 스텝마다 출발 좌표(unit.x/y)를 그대로 읽어 2스텝째부터 경로가 출발 타일 기준으로 되감겼고,
+        //  - 루프 뒤 _placeUnit()이 아직 갱신 전인 출발 타일 좌표를 읽어 스프라이트를 출발 타일로 되돌려 놓았다.
+        //    (doMove가 unit.x/y를 도착 타일로 바꾸는 건 onMove가 끝난 뒤이며, 이후 syncUnits가 불릴 때까지
+        //     스프라이트가 출발 타일에 남아 "이동 잔상만 남은" 것처럼 보였다)
+        unit.x = nx; unit.y = ny; rec.unit.x = nx; rec.unit.y = ny;
+        rec.offset.set(0, 0, 0);
+        this._placeUnit(unit.uid);
+        if (onStep) onStep(nx, ny);
+      }
+    } finally {
+      // 연출이 중간에 끊겨도 오프셋을 남기지 않고, 확정된 유닛 좌표에 스프라이트를 맞춘다
       rec.offset.set(0, 0, 0);
+      this._placeUnit(unit.uid);
     }
-    rec.offset.set(0, 0, 0);
-    this._placeUnit(unit.uid);
   }
 
   async animateLunge(unit, target) {

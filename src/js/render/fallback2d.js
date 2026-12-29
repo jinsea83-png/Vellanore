@@ -225,6 +225,13 @@ export class FallbackScene2D {
     for (const [uid, rec] of Array.from(this.units)) if (!units.find(u => u.uid === uid)) this.units.delete(uid);
   }
 
+  // v0.2.4: 한 유닛의 좌표 확정을 2D 레코드에 즉시 반영(보간 좌표 초기화). 이동 직후 잔상 방지용.
+  refreshUnit(unit) {
+    const rec = this.units.get(unit.uid);
+    if (!rec) return;
+    rec.unit = unit; rec.mx = null; rec.my = null; rec.hop = 0;
+  }
+
   async animateSpawn(unit) {
     const rec = this.addUnit(unit);
     rec.alpha = 0.2;
@@ -232,16 +239,23 @@ export class FallbackScene2D {
     rec.alpha = 1;
   }
 
-  async animateMove(unit, path) {
+  async animateMove(unit, path, onStep) {
     const rec = this.units.get(unit.uid) || this.addUnit(unit);
     const per = 130;
-    for (const [nx, ny] of path) {
-      const fx = unit.x, fy = unit.y;
-      await tween(per, (t) => {
-        rec.mx = (fx + (nx - fx) * t); rec.my = (fy + (ny - fy) * t);
-        rec.hop = Math.sin(t * Math.PI) * (unit.moveType === 'flying' ? 10 : 18);
-      }, easeInOut);
-      unit.x = nx; unit.y = ny; rec.mx = null; rec.my = null; rec.hop = 0;
+    try {
+      for (const [nx, ny] of path) {
+        const fx = unit.x, fy = unit.y;
+        await tween(per, (t) => {
+          rec.mx = (fx + (nx - fx) * t); rec.my = (fy + (ny - fy) * t);
+          rec.hop = Math.sin(t * Math.PI) * (unit.moveType === 'flying' ? 10 : 18);
+        }, easeInOut);
+        // v0.2.4: 스텝 완료 시점에 좌표를 확정 — WebGL 경로와 동일한 규약(연속 스텝이 직전 타일에서 이어진다)
+        unit.x = nx; unit.y = ny; rec.mx = null; rec.my = null; rec.hop = 0;
+        if (onStep) onStep(nx, ny);
+      }
+    } finally {
+      // 연출이 중간에 끊겨도 보간 좌표를 남기지 않는다
+      rec.mx = null; rec.my = null; rec.hop = 0;
     }
   }
 

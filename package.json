@@ -1,8 +1,8 @@
 {
   "name": "vellanor-chronicle",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
-  "description": "《벨라노어 연대기 (VELLANOR)》 2단계 v2.3 한국어 대사·텍스트 검수 빌드 — 대화 9씬·전투 말풍선·UI·스킬/직업/스테이지 설명 전수 교정 + 주인공 이름 조사 자동 선택(은/는·을/를·으로/로) / v2.2 오케스트라 BGM 5곡·오디오 엔진·강제 가로·Canvas2D 폴백·Capacitor 7 구조 유지",
+  "description": "《벨라노어 연대기 (VELLANOR)》 2단계 v2.4 이동 잔상 핫픽스 — WebGL(three.js) 이동 애니메이션에서 유닛 좌표를 스텝마다 확정하고 스프라이트를 도착 타일에 고정(이동해도 제자리/잔상만 남던 버그 수정) + Canvas2D 폴백 onStep·좌표 확정 통일 / v2.3 한국어 검수·v2.2 오케스트라 BGM 5곡·오디오 엔진·강제 가로·Canvas2D 폴백·Capacitor 7 구조 유지",
   "license": "UNLICENSED",
   "scripts": {
     "serve": "python3 -m http.server 5173 --directory dist",

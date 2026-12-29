@@ -1,0 +1,2378 @@
+{
+ "meta": {
+  "version": "v0.2.4",
+  "time": "2026-12-29 08:38:03",
+  "device": "Playwright headless Chromium (SwiftShader WebGL)"
+ },
+ "cases": {
+  "webgl_1280_standalone": {
+   "label": "v24_move_webgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": true,
+   "url": "standalone(file://)",
+   "title_version": "v0.2.4 · 2단계 플레이 테스트",
+   "battle_start": {
+    "using2D": false,
+    "uid": "a_arren",
+    "name": "아렌",
+    "x": 2,
+    "y": 4
+   },
+   "target": {
+    "tile": [
+     7,
+     4
+    ],
+    "pathLen": 5,
+    "dist": 5,
+    "logical": {
+     "x": 703.0289870352977,
+     "y": 426.9457236842107
+    }
+   },
+   "after": {
+    "uid": "a_arren",
+    "name": "아렌",
+    "unit": [
+     7,
+     4
+    ],
+    "mode": "cmd",
+    "busy": false,
+    "sp": [
+     7.5,
+     4.5
+    ],
+    "prompt": "명령 선택: 공격 · 마법 · 도구 · 대기"
+   },
+   "trace": {
+    "frames": 21,
+    "commits": [
+     {
+      "t": 45.7,
+      "unit": "2,4",
+      "pos": [
+       2.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 250.5,
+      "unit": "3,4",
+      "pos": [
+       3.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 567.9,
+      "unit": "4,4",
+      "pos": [
+       4.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 588.6,
+      "unit": "5,4",
+      "pos": [
+       5.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 930.4,
+      "unit": "6,4",
+      "pos": [
+       6.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 1020.9,
+      "unit": "7,4",
+      "pos": [
+       7.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     }
+    ],
+    "first": {
+     "t": 45.7,
+     "mode": "move",
+     "busy": true,
+     "turn": 1,
+     "phase": "ally",
+     "unit": "2,4",
+     "pos": [
+      2.5,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "vis": true,
+     "kids": 1302
+    },
+    "last": {
+     "t": 2496.6,
+     "mode": "cmd",
+     "busy": false,
+     "turn": 1,
+     "phase": "ally",
+     "unit": "7,4",
+     "pos": [
+      7.5,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "vis": true,
+     "kids": 1302
+    }
+   },
+   "sprites_after_move": [
+    {
+     "uid": "a_arren",
+     "unit": [
+      7,
+      4
+     ],
+     "pos": [
+      7.5,
+      0.02,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "a_riena",
+     "unit": [
+      1,
+      5
+     ],
+     "pos": [
+      1.5,
+      0.02,
+      5.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "n_nia",
+     "unit": [
+      3,
+      6
+     ],
+     "pos": [
+      3.5,
+      0.02,
+      6.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_scout_5_1",
+     "unit": [
+      5,
+      1
+     ],
+     "pos": [
+      5.5,
+      0.02,
+      1.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_scout_4_3",
+     "unit": [
+      4,
+      3
+     ],
+     "pos": [
+      4.5,
+      0.02,
+      3.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_goblin_raider_5_2",
+     "unit": [
+      5,
+      2
+     ],
+     "pos": [
+      5.5,
+      0.02,
+      2.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_goblin_raider_6_4",
+     "unit": [
+      6,
+      4
+     ],
+     "pos": [
+      6.5,
+      0.02,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": false,
+     "alive": false,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_archer_9_3",
+     "unit": [
+      9,
+      3
+     ],
+     "pos": [
+      9.5,
+      0.48,
+      3.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    }
+   ],
+   "mismatches_after_move": [],
+   "onstep_calls": [
+    {
+     "x": 3,
+     "y": 4,
+     "ux": 3,
+     "uy": 4,
+     "t": 13058.3
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "ux": 4,
+     "uy": 4,
+     "t": 13247.3
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "ux": 5,
+     "uy": 4,
+     "t": 13398.4
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "ux": 6,
+     "uy": 4,
+     "t": 13602.3
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "ux": 7,
+     "uy": 4,
+     "t": 13760.8
+    }
+   ],
+   "onstep_ok": true,
+   "move_ok": true,
+   "steps_ok": true,
+   "second_move": {
+    "start": {
+     "uid": "a_riena",
+     "name": "리에나",
+     "x": 1,
+     "y": 5
+    },
+    "target": {
+     "tile": [
+      5,
+      5
+     ],
+     "pathLen": 4,
+     "dist": 4,
+     "logical": {
+      "x": 576.971012964701,
+      "y": 402.685855263158
+     }
+    },
+    "after": {
+     "uid": "a_riena",
+     "name": "리에나",
+     "unit": [
+      5,
+      5
+     ],
+     "mode": "cmd",
+     "busy": false,
+     "sp": [
+      5.5,
+      5.5
+     ],
+     "prompt": "명령 선택: 공격 · 마법 · 도구 · 대기"
+    },
+    "frames": 30,
+    "commits": [
+     "7,4",
+     "1,5",
+     "7,4",
+     "1,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "3,5",
+     "7,4",
+     "4,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5"
+    ],
+    "mismatches": [],
+    "onstep_calls": 4,
+    "onstep_ok": true,
+    "ok": true
+   },
+   "visibility_move": {
+    "hidden": {
+     "hidden": true,
+     "state": "hidden",
+     "screen": "battle"
+    },
+    "visible": {
+     "hidden": false,
+     "state": "visible",
+     "screen": "battle"
+    },
+    "result": {
+     "uid": "a_riena",
+     "before": [
+      5,
+      5
+     ],
+     "tile": [
+      8,
+      6
+     ],
+     "unit": [
+      8,
+      6
+     ],
+     "sp": [
+      8.5,
+      6.5
+     ],
+     "mismatches": [],
+     "ok": true
+    }
+   },
+   "enemy_phase": {
+    "sprites": [
+     {
+      "uid": "a_arren",
+      "unit": [
+       7,
+       4
+      ],
+      "pos": [
+       7.5,
+       0.02,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ],
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "a_riena",
+      "unit": [
+       8,
+       6
+      ],
+      "pos": [
+       8.5,
+       0.02,
+       6.5
+      ],
+      "off": [
+       0,
+       0
+      ],
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "n_nia",
+      "unit": [
+       1,
+       5
+      ],
+      "pos": [
+       1.5,
+       0.02,
+       5.5
+      ],
+      "off": [
+       0,
+       0
+      ],
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "e_mask_scout_5_1",
+      "unit": [
+       7,
+       3
+      ],
+      "pos": [
+       7.5,
+       0.02,
+       3.5
+      ],
+      "off": [
+       0,
+       0
+      ],
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "e_mask_scout_4_3",
+      "unit": [
+       3,
+       7
+      ],
+      "pos": [
+       3.5,
+       0.02,
+       7.5
+      ],
+      "off": [
+       0,
+       0
+      ],
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "e_goblin_raider_5_2",
+      "unit": [
+       5,
+       2
+      ],
+      "pos": [
+       5.5,
+       0.02,
+       2.5
+      ],
+      "off": [
+       0,
+       0
+      ],
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "e_goblin_raider_6_4",
+      "unit": [
+       6,
+       4
+      ],
+      "pos": [
+       6.5,
+       0.02,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ],
+      "visible": true,
+      "alive": false,
+      "mismatch": false
+     },
+     {
+      "uid": "e_mask_archer_9_3",
+      "unit": [
+       10,
+       3
+      ],
+      "pos": [
+       10.5,
+       0.48,
+       3.5
+      ],
+      "off": [
+       0,
+       0
+      ],
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     }
+    ],
+    "mismatches": [],
+    "state": {
+     "screen": "battle",
+     "phase": "ally",
+     "turn": 2,
+     "ended": false
+    }
+   },
+   "errors": [],
+   "logs_tail": []
+  },
+  "webgl_412x915_standalone": {
+   "label": "v24_move_webgl_phone",
+   "viewport": [
+    412,
+    915
+   ],
+   "webgl": true,
+   "url": "standalone(file://)",
+   "title_version": "v0.2.4 · 2단계 플레이 테스트",
+   "battle_start": {
+    "using2D": false,
+    "uid": "a_arren",
+    "name": "아렌",
+    "x": 2,
+    "y": 4
+   },
+   "target": {
+    "tile": [
+     7,
+     4
+    ],
+    "pathLen": 5,
+    "dist": 5,
+    "logical": {
+     "x": 703.0289870352977,
+     "y": 426.9457236842107
+    }
+   },
+   "after": {
+    "uid": "a_arren",
+    "name": "아렌",
+    "unit": [
+     7,
+     4
+    ],
+    "mode": "cmd",
+    "busy": false,
+    "sp": [
+     7.5,
+     4.5
+    ],
+    "prompt": "명령 선택: 공격 · 마법 · 도구 · 대기"
+   },
+   "trace": {
+    "frames": 20,
+    "commits": [
+     {
+      "t": 71.5,
+      "unit": "2,4",
+      "pos": [
+       2.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 445,
+      "unit": "3,4",
+      "pos": [
+       3.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 464.8,
+      "unit": "4,4",
+      "pos": [
+       4.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 985.2,
+      "unit": "5,4",
+      "pos": [
+       5.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 1017.9,
+      "unit": "6,4",
+      "pos": [
+       6.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 1316.1,
+      "unit": "7,4",
+      "pos": [
+       7.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     }
+    ],
+    "first": {
+     "t": 71.5,
+     "mode": "move",
+     "busy": true,
+     "turn": 1,
+     "phase": "ally",
+     "unit": "2,4",
+     "pos": [
+      2.5,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "vis": true,
+     "kids": 1302
+    },
+    "last": {
+     "t": 2573.7,
+     "mode": "cmd",
+     "busy": false,
+     "turn": 1,
+     "phase": "ally",
+     "unit": "7,4",
+     "pos": [
+      7.5,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "vis": true,
+     "kids": 1302
+    }
+   },
+   "sprites_after_move": [
+    {
+     "uid": "a_arren",
+     "unit": [
+      7,
+      4
+     ],
+     "pos": [
+      7.5,
+      0.02,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "a_riena",
+     "unit": [
+      1,
+      5
+     ],
+     "pos": [
+      1.5,
+      0.02,
+      5.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "n_nia",
+     "unit": [
+      3,
+      6
+     ],
+     "pos": [
+      3.5,
+      0.02,
+      6.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_scout_5_1",
+     "unit": [
+      5,
+      1
+     ],
+     "pos": [
+      5.5,
+      0.02,
+      1.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_scout_4_3",
+     "unit": [
+      4,
+      3
+     ],
+     "pos": [
+      4.5,
+      0.02,
+      3.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_goblin_raider_5_2",
+     "unit": [
+      5,
+      2
+     ],
+     "pos": [
+      5.5,
+      0.02,
+      2.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_goblin_raider_6_4",
+     "unit": [
+      6,
+      4
+     ],
+     "pos": [
+      6.5,
+      0.02,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": false,
+     "alive": false,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_archer_9_3",
+     "unit": [
+      9,
+      3
+     ],
+     "pos": [
+      9.5,
+      0.48,
+      3.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    }
+   ],
+   "mismatches_after_move": [],
+   "onstep_calls": [
+    {
+     "x": 3,
+     "y": 4,
+     "ux": 3,
+     "uy": 4,
+     "t": 12248
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "ux": 4,
+     "uy": 4,
+     "t": 12421.8
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "ux": 5,
+     "uy": 4,
+     "t": 12630.5
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "ux": 6,
+     "uy": 4,
+     "t": 12962
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "ux": 7,
+     "uy": 4,
+     "t": 13287.4
+    }
+   ],
+   "onstep_ok": true,
+   "move_ok": true,
+   "steps_ok": true,
+   "errors": [],
+   "logs_tail": []
+  },
+  "webgl_1280_dist": {
+   "label": "v24_move_webgl_1280_dist",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": true,
+   "url": "dist(http)",
+   "title_version": "v0.2.4 · 2단계 플레이 테스트",
+   "battle_start": {
+    "using2D": false,
+    "uid": "a_arren",
+    "name": "아렌",
+    "x": 2,
+    "y": 4
+   },
+   "target": {
+    "tile": [
+     7,
+     4
+    ],
+    "pathLen": 5,
+    "dist": 5,
+    "logical": {
+     "x": 703.0289870352977,
+     "y": 426.9457236842107
+    }
+   },
+   "after": {
+    "uid": "a_arren",
+    "name": "아렌",
+    "unit": [
+     7,
+     4
+    ],
+    "mode": "cmd",
+    "busy": false,
+    "sp": [
+     7.5,
+     4.5
+    ],
+    "prompt": "명령 선택: 공격 · 마법 · 도구 · 대기"
+   },
+   "trace": {
+    "frames": 20,
+    "commits": [
+     {
+      "t": 90.1,
+      "unit": "2,4",
+      "pos": [
+       2.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 400.8,
+      "unit": "3,4",
+      "pos": [
+       3.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 609.1,
+      "unit": "4,4",
+      "pos": [
+       4.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 701.6,
+      "unit": "5,4",
+      "pos": [
+       5.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 797,
+      "unit": "6,4",
+      "pos": [
+       6.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     },
+     {
+      "t": 1092.9,
+      "unit": "7,4",
+      "pos": [
+       7.5,
+       4.5
+      ],
+      "off": [
+       0,
+       0
+      ]
+     }
+    ],
+    "first": {
+     "t": 90.1,
+     "mode": "move",
+     "busy": true,
+     "turn": 1,
+     "phase": "ally",
+     "unit": "2,4",
+     "pos": [
+      2.5,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "vis": true,
+     "kids": 1302
+    },
+    "last": {
+     "t": 2560.4,
+     "mode": "cmd",
+     "busy": false,
+     "turn": 1,
+     "phase": "ally",
+     "unit": "7,4",
+     "pos": [
+      7.5,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "vis": true,
+     "kids": 1302
+    }
+   },
+   "sprites_after_move": [
+    {
+     "uid": "a_arren",
+     "unit": [
+      7,
+      4
+     ],
+     "pos": [
+      7.5,
+      0.02,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "a_riena",
+     "unit": [
+      1,
+      5
+     ],
+     "pos": [
+      1.5,
+      0.02,
+      5.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "n_nia",
+     "unit": [
+      3,
+      6
+     ],
+     "pos": [
+      3.5,
+      0.02,
+      6.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_scout_5_1",
+     "unit": [
+      5,
+      1
+     ],
+     "pos": [
+      5.5,
+      0.02,
+      1.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_scout_4_3",
+     "unit": [
+      4,
+      3
+     ],
+     "pos": [
+      4.5,
+      0.02,
+      3.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_goblin_raider_5_2",
+     "unit": [
+      5,
+      2
+     ],
+     "pos": [
+      5.5,
+      0.02,
+      2.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_goblin_raider_6_4",
+     "unit": [
+      6,
+      4
+     ],
+     "pos": [
+      6.5,
+      0.02,
+      4.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": false,
+     "alive": false,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_archer_9_3",
+     "unit": [
+      9,
+      3
+     ],
+     "pos": [
+      9.5,
+      0.48,
+      3.5
+     ],
+     "off": [
+      0,
+      0
+     ],
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    }
+   ],
+   "mismatches_after_move": [],
+   "onstep_calls": [
+    {
+     "x": 3,
+     "y": 4,
+     "ux": 3,
+     "uy": 4,
+     "t": 12440.3
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "ux": 4,
+     "uy": 4,
+     "t": 12615.1
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "ux": 5,
+     "uy": 4,
+     "t": 12797
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "ux": 6,
+     "uy": 4,
+     "t": 12953.3
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "ux": 7,
+     "uy": 4,
+     "t": 13127.5
+    }
+   ],
+   "onstep_ok": true,
+   "move_ok": true,
+   "steps_ok": true,
+   "errors": [],
+   "logs_tail": []
+  },
+  "nowebgl_1280_standalone": {
+   "label": "v24_move_nowebgl_1280",
+   "viewport": [
+    1280,
+    720
+   ],
+   "webgl": false,
+   "url": "standalone(file://)",
+   "title_version": "v0.2.4 · 2단계 플레이 테스트",
+   "battle_start": {
+    "using2D": true,
+    "uid": "a_arren",
+    "name": "아렌",
+    "x": 2,
+    "y": 4
+   },
+   "target": {
+    "tile": [
+     7,
+     4
+    ],
+    "pathLen": 5,
+    "dist": 5,
+    "logical": {
+     "x": 699,
+     "y": 416
+    }
+   },
+   "after": {
+    "uid": "a_arren",
+    "name": "아렌",
+    "unit": [
+     7,
+     4
+    ],
+    "mode": "cmd",
+    "busy": false,
+    "sp": {
+     "mx": null,
+     "my": null
+    },
+    "prompt": "명령 선택: 공격 · 마법 · 도구 · 대기"
+   },
+   "trace": {
+    "frames": 157,
+    "commits": [
+     {
+      "t": 2.7,
+      "unit": "2,4",
+      "pos": null,
+      "off": null
+     },
+     {
+      "t": 152.8,
+      "unit": "3,4",
+      "pos": null,
+      "off": null
+     },
+     {
+      "t": 286,
+      "unit": "4,4",
+      "pos": null,
+      "off": null
+     },
+     {
+      "t": 419.3,
+      "unit": "5,4",
+      "pos": null,
+      "off": null
+     },
+     {
+      "t": 552.7,
+      "unit": "6,4",
+      "pos": null,
+      "off": null
+     },
+     {
+      "t": 686.1,
+      "unit": "7,4",
+      "pos": null,
+      "off": null
+     }
+    ],
+    "first": {
+     "t": 2.7,
+     "mode": "move",
+     "busy": true,
+     "turn": 1,
+     "phase": "ally",
+     "unit": "2,4",
+     "mx": null,
+     "my": null,
+     "vis": true
+    },
+    "last": {
+     "t": 2602.6,
+     "mode": "cmd",
+     "busy": false,
+     "turn": 1,
+     "phase": "ally",
+     "unit": "7,4",
+     "mx": null,
+     "my": null,
+     "vis": true
+    }
+   },
+   "sprites_after_move": [
+    {
+     "uid": "a_arren",
+     "unit": [
+      7,
+      4
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "a_riena",
+     "unit": [
+      1,
+      5
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "n_nia",
+     "unit": [
+      3,
+      6
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_scout_5_1",
+     "unit": [
+      5,
+      1
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_scout_4_3",
+     "unit": [
+      4,
+      3
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_goblin_raider_5_2",
+     "unit": [
+      5,
+      2
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_goblin_raider_6_4",
+     "unit": [
+      6,
+      4
+     ],
+     "mx": null,
+     "my": null,
+     "visible": false,
+     "alive": false,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_archer_9_3",
+     "unit": [
+      9,
+      3
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    }
+   ],
+   "mismatches_after_move": [],
+   "onstep_calls": [
+    {
+     "x": 3,
+     "y": 4,
+     "ux": 3,
+     "uy": 4,
+     "t": 7096.2
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "ux": 4,
+     "uy": 4,
+     "t": 7229.4
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "ux": 5,
+     "uy": 4,
+     "t": 7362.8
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "ux": 6,
+     "uy": 4,
+     "t": 7496
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "ux": 7,
+     "uy": 4,
+     "t": 7629.4
+    }
+   ],
+   "onstep_ok": true,
+   "move_ok": true,
+   "steps_ok": true,
+   "second_move": {
+    "start": {
+     "uid": "a_riena",
+     "name": "리에나",
+     "x": 1,
+     "y": 5
+    },
+    "target": {
+     "tile": [
+      5,
+      5
+     ],
+     "pathLen": 4,
+     "dist": 4,
+     "logical": {
+      "x": 561,
+      "y": 393
+     }
+    },
+    "after": {
+     "uid": "a_riena",
+     "name": "리에나",
+     "unit": [
+      5,
+      5
+     ],
+     "mode": "cmd",
+     "busy": false,
+     "sp": {
+      "mx": null,
+      "my": null
+     },
+     "prompt": "명령 선택: 공격 · 마법 · 도구 · 대기"
+    },
+    "frames": 314,
+    "commits": [
+     "7,4",
+     "1,5",
+     "7,4",
+     "1,5",
+     "7,4",
+     "1,5",
+     "7,4",
+     "1,5",
+     "7,4",
+     "1,5",
+     "7,4",
+     "1,5",
+     "7,4",
+     "1,5",
+     "7,4",
+     "1,5",
+     "7,4",
+     "1,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "2,5",
+     "7,4",
+     "3,5",
+     "7,4",
+     "3,5",
+     "7,4",
+     "3,5",
+     "7,4",
+     "3,5",
+     "7,4",
+     "3,5",
+     "7,4",
+     "3,5",
+     "7,4",
+     "3,5",
+     "7,4",
+     "3,5",
+     "7,4",
+     "4,5",
+     "7,4",
+     "4,5",
+     "7,4",
+     "4,5",
+     "7,4",
+     "4,5",
+     "7,4",
+     "4,5",
+     "7,4",
+     "4,5",
+     "7,4",
+     "4,5",
+     "7,4",
+     "4,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5",
+     "7,4",
+     "5,5"
+    ],
+    "mismatches": [],
+    "onstep_calls": 4,
+    "onstep_ok": true,
+    "ok": true
+   },
+   "visibility_move": {
+    "hidden": {
+     "hidden": true,
+     "state": "hidden",
+     "screen": "battle"
+    },
+    "visible": {
+     "hidden": false,
+     "state": "visible",
+     "screen": "battle"
+    },
+    "result": {
+     "uid": "a_riena",
+     "before": [
+      5,
+      5
+     ],
+     "tile": [
+      8,
+      6
+     ],
+     "unit": [
+      8,
+      6
+     ],
+     "sp": null,
+     "mismatches": [],
+     "ok": true
+    }
+   },
+   "enemy_phase": {
+    "sprites": [
+     {
+      "uid": "a_arren",
+      "unit": [
+       7,
+       4
+      ],
+      "mx": null,
+      "my": null,
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "a_riena",
+      "unit": [
+       8,
+       6
+      ],
+      "mx": null,
+      "my": null,
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "n_nia",
+      "unit": [
+       1,
+       2
+      ],
+      "mx": null,
+      "my": null,
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "e_mask_scout_5_1",
+      "unit": [
+       7,
+       3
+      ],
+      "mx": null,
+      "my": null,
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "e_mask_scout_4_3",
+      "unit": [
+       3,
+       7
+      ],
+      "mx": null,
+      "my": null,
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     },
+     {
+      "uid": "e_goblin_raider_5_2",
+      "unit": [
+       5,
+       2
+      ],
+      "mx": null,
+      "my": null,
+      "visible": false,
+      "alive": false,
+      "mismatch": false
+     },
+     {
+      "uid": "e_goblin_raider_6_4",
+      "unit": [
+       6,
+       4
+      ],
+      "mx": null,
+      "my": null,
+      "visible": true,
+      "alive": false,
+      "mismatch": false
+     },
+     {
+      "uid": "e_mask_archer_9_3",
+      "unit": [
+       10,
+       3
+      ],
+      "mx": null,
+      "my": null,
+      "visible": true,
+      "alive": true,
+      "mismatch": false
+     }
+    ],
+    "mismatches": [],
+    "state": {
+     "screen": "battle",
+     "phase": "ally",
+     "turn": 2,
+     "ended": false
+    }
+   },
+   "errors": [],
+   "logs_tail": [
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ]
+   ]
+  },
+  "nowebgl_412x915_standalone": {
+   "label": "v24_move_nowebgl_phone",
+   "viewport": [
+    412,
+    915
+   ],
+   "webgl": false,
+   "url": "standalone(file://)",
+   "title_version": "v0.2.4 · 2단계 플레이 테스트",
+   "battle_start": {
+    "using2D": true,
+    "uid": "a_arren",
+    "name": "아렌",
+    "x": 2,
+    "y": 4
+   },
+   "target": {
+    "tile": [
+     7,
+     4
+    ],
+    "pathLen": 5,
+    "dist": 5,
+    "logical": {
+     "x": 699,
+     "y": 416
+    }
+   },
+   "after": {
+    "uid": "a_arren",
+    "name": "아렌",
+    "unit": [
+     7,
+     4
+    ],
+    "mode": "cmd",
+    "busy": false,
+    "sp": {
+     "mx": null,
+     "my": null
+    },
+    "prompt": "명령 선택: 공격 · 마법 · 도구 · 대기"
+   },
+   "trace": {
+    "frames": 157,
+    "commits": [
+     {
+      "t": 2.9,
+      "unit": "2,4",
+      "pos": null,
+      "off": null
+     },
+     {
+      "t": 153.1,
+      "unit": "3,4",
+      "pos": null,
+      "off": null
+     },
+     {
+      "t": 286.3,
+      "unit": "4,4",
+      "pos": null,
+      "off": null
+     },
+     {
+      "t": 419.5,
+      "unit": "5,4",
+      "pos": null,
+      "off": null
+     },
+     {
+      "t": 553,
+      "unit": "6,4",
+      "pos": null,
+      "off": null
+     },
+     {
+      "t": 686.4,
+      "unit": "7,4",
+      "pos": null,
+      "off": null
+     }
+    ],
+    "first": {
+     "t": 2.9,
+     "mode": "move",
+     "busy": true,
+     "turn": 1,
+     "phase": "ally",
+     "unit": "2,4",
+     "mx": null,
+     "my": null,
+     "vis": true
+    },
+    "last": {
+     "t": 2602.8,
+     "mode": "cmd",
+     "busy": false,
+     "turn": 1,
+     "phase": "ally",
+     "unit": "7,4",
+     "mx": null,
+     "my": null,
+     "vis": true
+    }
+   },
+   "sprites_after_move": [
+    {
+     "uid": "a_arren",
+     "unit": [
+      7,
+      4
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "a_riena",
+     "unit": [
+      1,
+      5
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "n_nia",
+     "unit": [
+      3,
+      6
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_scout_5_1",
+     "unit": [
+      5,
+      1
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_scout_4_3",
+     "unit": [
+      4,
+      3
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_goblin_raider_5_2",
+     "unit": [
+      5,
+      2
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    },
+    {
+     "uid": "e_goblin_raider_6_4",
+     "unit": [
+      6,
+      4
+     ],
+     "mx": null,
+     "my": null,
+     "visible": false,
+     "alive": false,
+     "mismatch": false
+    },
+    {
+     "uid": "e_mask_archer_9_3",
+     "unit": [
+      9,
+      3
+     ],
+     "mx": null,
+     "my": null,
+     "visible": true,
+     "alive": true,
+     "mismatch": false
+    }
+   ],
+   "mismatches_after_move": [],
+   "onstep_calls": [
+    {
+     "x": 3,
+     "y": 4,
+     "ux": 3,
+     "uy": 4,
+     "t": 6644.9
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "ux": 4,
+     "uy": 4,
+     "t": 6778.2
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "ux": 5,
+     "uy": 4,
+     "t": 6911.5
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "ux": 6,
+     "uy": 4,
+     "t": 7044.9
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "ux": 7,
+     "uy": 4,
+     "t": 7178.2
+    }
+   ],
+   "onstep_ok": true,
+   "move_ok": true,
+   "steps_ok": true,
+   "errors": [],
+   "logs_tail": [
+    [
+     "warning",
+     "[VELLANOR] WebGL 초기화 실패 → Canvas2D 폴백: WebGL을 사용할 수 없습니다"
+    ]
+   ]
+  }
+ },
+ "versions": {
+  "ko": {
+   "text": "v0.2.4 · 2단계 플레이 테스트",
+   "htmlLang": "ko",
+   "errors": []
+  },
+  "en": {
+   "text": "v0.2.4 · Stage 2 Playtest",
+   "htmlLang": "en",
+   "errors": []
+  },
+  "ja": {
+   "text": "v0.2.4・第2段階プレイテスト",
+   "htmlLang": "ja",
+   "errors": []
+  },
+  "pass": true
+ },
+ "audio_same_as_v22": {
+  "src/assets/audio/title.mp3": true,
+  "dist/assets/audio/title.mp3": true,
+  "src/assets/audio/journey.mp3": true,
+  "dist/assets/audio/journey.mp3": true,
+  "src/assets/audio/battle.mp3": true,
+  "dist/assets/audio/battle.mp3": true,
+  "src/assets/audio/boss.mp3": true,
+  "dist/assets/audio/boss.mp3": true,
+  "src/assets/audio/ending.mp3": true,
+  "dist/assets/audio/ending.mp3": true,
+  "pass": true
+ },
+ "src_changed_vs_v23": [
+  "src/index.html",
+  "src/js/battle.js",
+  "src/js/i18n_data.js",
+  "src/js/render/fallback2d.js",
+  "src/js/render/scene.js",
+  "src/js/ui/battle_ui.js",
+  "src/sw.js"
+ ]
+}

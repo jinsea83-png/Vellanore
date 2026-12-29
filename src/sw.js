@@ -1,5 +1,5 @@
 // 《벨라노어 연대기 (VELLANOR)》 Service Worker — 앱 셸 프리캐시(오프라인 실행)
-const CACHE = 'vellanor-v0.2.3';
+const CACHE = 'vellanor-v0.2.4';
 const CORE = ['./', './index.html', './css/style.css', './js/game.js', './manifest.webmanifest',
   './assets/audio/title.mp3', './assets/audio/journey.mp3', './assets/audio/battle.mp3', './assets/audio/boss.mp3', './assets/audio/ending.mp3'];
 

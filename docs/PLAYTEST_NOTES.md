@@ -111,3 +111,13 @@
 2. **조사 자동 선택**: `util.js`의 `hasBatchim()/pickJosa()` — 이름·직업명 끝 글자의 받침 유무로 `은/는`·`이/가`·`을/를`·`과/와`·`아/야`·`으로/로`를 고른다. 대화 `{PLAYER}은/는`(dialogue.js `lineText`)과 i18n 템플릿 `{name}을/를`, `{cls}으로/로`(i18n.js `t()`)에 적용(아렌→은/을/으로, 리아→는/를/로, 명궁→으로).
 3. **버전 표기**: `v0.2.3` — `package.json`, `src/index.html`(data-i18n 포함), `i18n_data.js` ko/en/ja, `sw.js` 캐시 `vellanor-v0.2.3`.
 4. **검증**: `qa/v23_results.json` · `qa/v23_korean_proofread_report.md` — Playwright(WebGL OFF) dist(HTTP)·단독 HTML(file://) 콘솔 에러 0, 타이틀 `v0.2.3`(ko/en/ja), 대화 9씬 × 글씨 크기 4조건(작게/보통/크게/크게+8자 이름) 전 496페이지 넘침·잘림·겹침 0, 나레이션 이름표 숨김, 전투 2D 폴백, MP3 5곡·audio.js 해시 v2.2와 동일·크로스페이드 유지.
+
+---
+
+## v2.4 이동 잔상 핫픽스 메모 (2026-12-29 · v0.2.4)
+
+1. **증상**: WebGL 전투에서 유닛을 이동시키면 이동 연출 뒤 스프라이트가 출발 타일로 되돌아가 그 자리에 남고, 도착 타일에는 선택 커서(황금 검)·활성 링만 남았다("이동 잔상만 남고 안 움직임").
+2. **원인**: `src/js/battle.js doMove()`가 `hooks.onMove`(= `BattleScene.animateMove`)를 await 한 뒤에야 `unit.x/y`를 도착 타일로 바꾸는데, `BattleScene.animateMove()`는 (a) 스텝마다 `unit.x/y`(출발 타일)를 시작 좌표로 읽어 2스텝째부터 경로가 출발 타일 기준으로 되감겼고, (b) 루프 끝의 `_placeUnit()`이 아직 갱신 전인 출발 좌표를 읽어 스프라이트를 출발 타일로 되돌려 놓았으며, (c) 이동 직후 스프라이트를 다시 배치하는 호출(`syncUnits` 등)이 없었다. Canvas2D 폴백은 스텝마다 `unit.x/y`를 확정해 정상 동작했으나 `onStep` 콜백은 받지 않았다.
+3. **수정**: `scene.js animateMove`(스텝 확정·`_placeUnit`·`onStep`·`try/finally`·`refreshUnit`·`autoClear/setClearColor(0,0)` 명시), `fallback2d.js animateMove`(`onStep`·스텝 확정·`try/finally`·`refreshUnit`), `battle.js doMove`(`try/finally` 좌표 확정), `battle_ui.js onMove`(종료 `finally`에서 `refreshUnit`+미니맵).
+4. **버전 표기**: `v0.2.4` — `package.json`, `src/index.html`(data-i18n 포함), `i18n_data.js` ko/en/ja, `sw.js` 캐시 `vellanor-v0.2.4`.
+5. **검증**: `qa/v24_results.json` · `qa/v24_ghost_bug_report.md` — Playwright(WebGL ON=SwiftShader / OFF) × 1280×720 · 412×915 강제 가로, `file://` 단독 HTML·dist(HTTP)에서 1-1 전투 이동 추적, 연속 2회 이동, `visibilitychange` 복귀 후 이동, 콘솔 에러 0.
