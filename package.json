@@ -1,8 +1,8 @@
 {
   "name": "vellanor-chronicle",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
-  "description": "《벨라노어 연대기 (VELLANOR)》 v0.3.2 — 중국어 번체(zh-TW, 台灣正體) 언어팩: UI·스토리·대화·선택지·NG+·분기·진 엔딩·스킬/아이템/유닛·오류/확인 모달 전수 번역, zh-Hant/zh-TW/zh-HK/zh-MO 자동 매핑, 繁體中文 언어 선택, Noto Sans/Serif TC 번들 폰트(오프라인 두부 0), zh-TW 풀블리드 메뉴 9종 베이크 — v0.3.1 기능·밸런스·자산 전원 유지",
+  "description": "《벨라노어 연대기 (VELLANOR)》 v0.3.3 — 보안·QA 훅 정리(프로덕션 전역 디버그 훅 제거) · 크레딧 임시 표기 제거 · en/ja 숨은 별 챕터명 번역 누락 수정 · 월드맵 우측 패널 flex 스크롤 구조(출격 버튼 겹침 0) — v0.3.2 기능·자산 전원 유지",
   "license": "UNLICENSED",
   "scripts": {
     "serve": "python3 -m http.server 5173 --directory dist",
@@ -28,5 +28,5 @@
     "esbuild": "^0.28.2",
     "typescript": "~5.9.3"
   },
-  "androidVersionCode": 14
+  "androidVersionCode": 15
 }

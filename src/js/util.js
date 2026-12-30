@@ -72,9 +72,9 @@ export function formatDate(iso) {
   return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
-// 에셋 URL 해석 (단독 HTML에서는 __VELLANOR_ASSET_MAP의 data URI 사용)
+// 에셋 URL 해석 (단독 HTML에서는 VELLANOR_ASSET_MAP의 data URI 사용)
 export function assetUrl(path) {
-  const map = window.__VELLANOR_ASSET_MAP__;
+  const map = window.VELLANOR_ASSET_MAP;
   if (map && map[path]) return map[path];
   return './' + path.replace(/^\.\//, '');
 }

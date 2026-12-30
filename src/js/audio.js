@@ -319,7 +319,7 @@ export class AudioEngine {
     }
   }
 
-  // QA·디버그용 상태 스냅샷
+  // 오디오 상태 스냅샷 (내부 모니터링용)
   getState() {
     const elements = {};
     for (const n in this._elMap) {

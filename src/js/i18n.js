@@ -6,13 +6,14 @@
 import DICT from './i18n_data.js';
 import DICT_V030 from './i18n_v030.js';
 import DICT_V031 from './i18n_v031.js';
+import DICT_V033 from './i18n_v033.js';
 import ZH_TW, { DIALOGUE_ZH_TW } from './i18n_zh_tw.js';
 import { pickJosa, setPlayTimeLang } from './util.js';
 
 // v0.3.0 · v0.3.1 추가 번역 병합 (기존 키는 건드리지 않고 누락 키만 채운다)
 for (const lang of ['en', 'ja']) {
   DICT[lang] = DICT[lang] || {};
-  for (const add of [DICT_V030, DICT_V031]) {
+  for (const add of [DICT_V030, DICT_V031, DICT_V033]) {
     const src = (add && add[lang]) || {};
     for (const k in src) if (!(k in DICT[lang])) DICT[lang][k] = src[k];
   }

@@ -331,26 +331,29 @@ input[type=range].vol { width: 220px; height: 28px; accent-color: #C9962E; touch
 .wm-node .node-lock { position: absolute; right: -4px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%; background: #2b2b2b; border: 2px solid #c9c3b2; color: #f0e6c8; font-size: 14px; display: flex; align-items: center; justify-content: center; }
 .wm-node .node-badge { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); height: 32px; padding: 0 12px; border-radius: 15px; background: linear-gradient(180deg, #FBE7A8, #E0A53A); border: 2px solid #FFE9A8; color: #3A2408; font-family: var(--font-sans); font-size: 17px; font-weight: 900; display: flex; align-items: center; white-space: nowrap; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 212, 92, 0.6); }
 .wm-node .node-stars { position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%); font-size: 15px; color: #FFE08A; text-shadow: 0 1px 2px #000; white-space: nowrap; }
-.wm-card { left: 888px; top: 112px; width: 360px; height: 590px; padding: 8px 10px 10px 10px; display: flex; flex-direction: column; }
-/* v0.3.2: 출격 버튼이 하단 행(H5 스테이지·입장 조건)을 가리지 않도록 카드를 세로 flex로 정리.
-   출격 버튼은 흐름 하단(가운데)에 두고, 스테이지 목록만 남는 높이에서 필요 시 스크롤한다. */
-.wm-card > * { flex: 0 0 auto; }
-.wm-card .wm-thumb { height: 88px; }
-.wm-card .wm-stars { line-height: 1; margin-top: 2px; }
-.wm-card .wm-stages { flex: 0 1 auto; min-height: 0; overflow-y: auto; gap: 2px; }
-.wm-card .wm-launch { position: relative; left: auto; bottom: auto; transform: none; margin: auto auto 0 auto; }
-.wm-card .wm-launch:active { transform: translateY(2px) scale(0.985); }
-.wm-card .panel-header { height: 44px; font-size: 21px; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wm-thumb { display: block; width: 240px; height: 104px; margin: 8px auto 0 auto; border-radius: 8px; border: 2px solid var(--gold); object-fit: cover; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
-.wm-stars { text-align: center; font-size: 24px; letter-spacing: 4px; color: #D9A93A; line-height: 1.1; margin-top: 4px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
-.wm-rows { margin: 4px 4px 0 4px; }
-.wm-row { display: flex; align-items: center; justify-content: space-between; height: 26px; border-bottom: 1px solid rgba(140, 110, 60, 0.25); font-size: 17px; }
-.wm-row .k { color: var(--ink); font-weight: 800; }
-.wm-row .v { color: var(--navy); font-weight: 800; }
+/* v0.3.3: 월드맵 우측 패널 — 헤더/하단 출격 버튼 고정 + 본문만 스크롤(flex) 구조.
+   H5·입장 조건 등으로 내용이 길어져도 출격 버튼이 행을 가리지 않는다. */
+.wm-card { left: 888px; top: 124px; width: 360px; height: 552px; padding: 8px 10px 10px 10px; display: flex; flex-direction: column; overflow: hidden; }
+.wm-card .panel-header { flex: 0 0 auto; height: 42px; font-size: 21px; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wm-card .panel-header.wrap { white-space: normal; line-height: 1.15; }
+.wm-card .panel-header.wrap span { display: block; max-width: 100%; overflow-wrap: anywhere; }
+.wm-card-body { position: relative; flex: 1 1 auto; min-height: 0; margin-top: 4px; padding: 0 2px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--gold) rgba(140, 110, 60, 0.18); }
+.wm-card-body::-webkit-scrollbar { width: 6px; }
+.wm-card-body::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+.wm-card-body::-webkit-scrollbar-track { background: rgba(140, 110, 60, 0.14); border-radius: 3px; }
+.wm-card-foot { flex: 0 0 auto; display: flex; justify-content: center; padding-top: 6px; }
+.wm-thumb { display: block; width: 240px; height: 88px; margin: 2px auto 0 auto; border-radius: 8px; border: 2px solid var(--gold); object-fit: cover; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+.wm-stars { text-align: center; font-size: 22px; letter-spacing: 4px; color: #D9A93A; line-height: 1.1; margin-top: 2px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
+.wm-rows { margin: 2px 2px 0 2px; }
+.wm-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 25px; padding: 2px 0; border-bottom: 1px solid rgba(140, 110, 60, 0.25); font-size: 17px; }
+.wm-row .k { flex: 0 0 auto; color: var(--ink); font-weight: 800; white-space: nowrap; }
+.wm-row .v { min-width: 0; color: var(--navy); font-weight: 800; text-align: right; line-height: 1.25; overflow-wrap: anywhere; }
+.wm-require-row { align-items: flex-start; border-bottom: none; }
+.wm-require-row .v { white-space: normal; }
 .wm-attrs { display: flex; gap: 4px; }
 .attr-dot { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #FFF6E0; font-size: 12px; font-weight: 800; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3); }
-.wm-stages { display: flex; flex-direction: column; gap: 3px; margin: 6px 4px 0 4px; }
-.wm-stage-btn { height: 44px; border-radius: 8px; border: 1.5px solid var(--parch-3); background: rgba(255, 255, 255, 0.55); display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 15.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.wm-stages { display: flex; flex-direction: column; gap: 2px; margin: 4px 2px 4px 2px; }
+.wm-stage-btn { height: 42px; border-radius: 8px; border: 1.5px solid var(--parch-3); background: rgba(255, 255, 255, 0.55); display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 15px; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .wm-stage-btn .st-name { overflow: hidden; text-overflow: ellipsis; }
 .wm-stage-btn.on { background: linear-gradient(180deg, #2B4474, var(--navy)); color: var(--goldtext); border-color: var(--gold); }
 .wm-stage-btn.locked { opacity: 0.55; filter: grayscale(0.7); }
@@ -359,8 +362,9 @@ input[type=range].vol { width: 220px; height: 28px; accent-color: #C9962E; touch
 /* v2.5: 스테이지 클리어 후 다음 스테이지 자동 선택 강조 (1회 펄스) */
 @keyframes wmFocusPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 224, 138, 0); } 35% { box-shadow: 0 0 0 4px rgba(255, 224, 138, 0.9); } }
 .wm-stage-btn.focus-next { animation: wmFocusPulse 0.8s ease-in-out 2; outline: none; }
-.wm-launch { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: 240px; height: 52px; font-size: 23px; }
-.wm-locked-overlay { position: absolute; left: 14px; right: 14px; top: 128px; bottom: 70px; border-radius: 10px; background: rgba(21, 35, 63, 0.82); color: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 16px; z-index: 4; }
+.wm-launch { position: static; left: auto; bottom: auto; transform: none; width: 240px; height: 52px; font-size: 23px; flex: 0 0 auto; }
+.wm-launch::after { inset: 0; }
+.wm-locked-overlay { position: absolute; inset: 0; border-radius: 10px; background: rgba(21, 35, 63, 0.82); color: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 16px; z-index: 4; }
 .wm-locked-overlay .lk-title { font-family: var(--font-serif); font-size: 26px; font-weight: 800; color: var(--goldtext); }
 .wm-locked-overlay .lk-desc { font-size: 17px; line-height: 1.5; opacity: 0.95; }
 .wm-bottom { position: absolute; left: 0; bottom: 0; z-index: 12; padding: 0 0 14px 8px; display: flex; gap: 10px; }

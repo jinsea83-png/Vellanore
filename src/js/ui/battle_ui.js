@@ -76,7 +76,7 @@ export class BattleUI {
 
     if (!this.scene) {
       // WebGL 실패·지연 대비: 실패하면 Canvas2D 폴백 렌더러로 전환(빈 화면 방지)
-      const force2d = !!(window.__VELLANOR_FORCE_2D__ || app.settings.force2d);
+      const force2d = !!app.settings.force2d;
       let scene = null;
       if (!force2d) {
         try { scene = new BattleScene(this.canvas); }

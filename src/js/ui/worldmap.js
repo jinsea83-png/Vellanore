@@ -120,26 +120,48 @@ function selectDefaultStage(app, ch) {
   state.stageId = firstOpen;
 }
 
+// v0.3.3: 장 제목이 길어도(특히 en/ja) 헤더 한 줄 안에 들어오도록 글씨 크기를 단계적으로 줄인다(최소 14px).
+// 실제 레이아웃 폭을 재어 조정하므로 번역 길이와 무관하게 모든 국어에서 오버플로 0.
+function fitHeaderText(headEl, text) {
+  const span = headEl.querySelector('span');
+  if (!span) return;
+  const sizes = [21, 19, 17, 15.5, 14];
+  for (const size of sizes) {
+    headEl.style.fontSize = size + 'px';
+    if (span.scrollWidth <= headEl.clientWidth - 16) return;
+  }
+  // 최소 크기에서도 넘치면(주로 긴 영문 장 제목) 두 줄 허용 — 잘림 없이 헤더 안에 담는다.
+  headEl.classList.add('wrap');
+  headEl.style.fontSize = '13px';
+}
+
 function renderCard(app) {
   const save = app.save;
   const card = $('#wm-card');
   card.innerHTML = '';
   const ch = app.data.chapters.chapters.find(c => c.id === state.chapterId);
   const unlocked = chapterUnlocked(save, ch);
-  card.appendChild(h('div', { class: 'panel-header' }, [h('span', { text: t(ch.title) })]));
-  card.appendChild(h('img', { class: 'wm-thumb', src: assetUrl(ch.thumbnail), alt: '' }));
+  // v0.3.3: 헤더(고정) · 본문(스크롤) · 하단 출격 버튼(고정) 3단 flex 구조 — 스테이지가 많아도 버튼이 내용을 가리지 않는다.
+  const body = h('div', { class: 'wm-card-body', 'data-ui': 'wm-card-body' });
+  const foot = h('div', { class: 'wm-card-foot', 'data-ui': 'wm-card-foot' });
+  const head = h('div', { class: 'panel-header' }, [h('span', { text: t(ch.title) })]);
+  card.appendChild(head);
+  fitHeaderText(head, t(ch.title));
+  card.appendChild(body);
+  card.appendChild(foot);
+  body.appendChild(h('img', { class: 'wm-thumb', src: assetUrl(ch.thumbnail), alt: '' }));
 
   let clearedCount = 0;
   if (unlocked) clearedCount = ch.stages.filter(s => save.clearedStages.includes(s)).length;
   const starN = ch.stages.length >= 4 ? Math.min(3, Math.round(clearedCount / ch.stages.length * 3)) : Math.min(3, clearedCount);
-  card.appendChild(h('div', { class: 'wm-stars', text: '★'.repeat(starN) + '☆'.repeat(3 - starN) }));
+  body.appendChild(h('div', { class: 'wm-stars', text: '★'.repeat(starN) + '☆'.repeat(3 - starN) }));
 
   const stageDef = unlocked ? app.data.stages[state.stageId] : null;
   const attrRow = h('div', { class: 'wm-attrs' }, ch.attributes.map(a => {
     const el = ELEMENTS[a] || ELEMENTS.fire;
     return h('span', { class: 'attr-dot', style: { background: `linear-gradient(180deg, ${el.color}, ${el.core})` }, text: el.glyph });
   }));
-  card.appendChild(h('div', { class: 'wm-rows' }, [
+  body.appendChild(h('div', { class: 'wm-rows' }, [
     h('div', { class: 'wm-row' }, [h('span', { class: 'k', text: t('권장 Lv') }), h('span', { class: 'v', text: ch.recLevel })]),
     h('div', { class: 'wm-row' }, [h('span', { class: 'k', text: t('속성') }), attrRow]),
     h('div', { class: 'wm-row' }, [h('span', { class: 'k', text: t('승리 조건') }), h('span', { class: 'v', text: stageDef ? t(stageDef.win.text) : t(ch.winText) })])
@@ -147,13 +169,13 @@ function renderCard(app) {
 
   if (!unlocked) {
     const hidden = ch.id === 'hidden';
-    card.appendChild(h('div', { class: 'wm-locked-overlay' }, [
+    body.appendChild(h('div', { class: 'wm-locked-overlay' }, [
       h('div', { class: 'lk-title', text: t(hidden ? '숨은 별' : '잠금') }),
       h('div', { class: 'lk-desc', text: t(ch.desc) }),
       h('div', { class: 'lk-desc', text: t(hidden ? '4-4에서 공작의 진의를 밝히고 4-5를 클리어하면 숨은 별이 열립니다.' : '앞 장의 스테이지를 클리어하면 개방됩니다.') })
     ]));
     const btn = h('button', { class: 'btn btn-gold wm-launch disabled', 'data-ui': 'wm-launch', 'data-anchor': 'BC', 'data-interactive': '1', text: t('출격') });
-    card.appendChild(btn);
+    foot.appendChild(btn);
     return;
   }
 
@@ -177,14 +199,14 @@ function renderCard(app) {
     });
     list.appendChild(b);
   }
-  card.appendChild(list);
+  body.appendChild(list);
 
   // 요구 동료 안내 (H3 — 레오날드)
   if (stageDef && stageDef.requireCompanion) {
     const needId = stageDef.requireCompanion;
     const has = (save.recruited || []).includes(needId);
     const nm = t(app.data.classes.characters[needId] ? app.data.classes.characters[needId].name : needId);
-    card.appendChild(h('div', { class: 'wm-row', style: { marginTop: '4px' }, 'data-ui': 'wm-require' }, [
+    body.appendChild(h('div', { class: 'wm-row wm-require-row', style: { marginTop: '4px' }, 'data-ui': 'wm-require' }, [
       h('span', { class: 'k', text: t('입장 조건') }),
       h('span', { class: 'v', text: has ? t('{name} 동행 중', { name: nm }) : t('{name} 필요 — 3-5 비밀 수로 분기에서 합류', { name: nm }) })
     ]));
@@ -201,7 +223,7 @@ function renderCard(app) {
     app.audio.sfx('ui_ok');
     app.runStage(state.stageId);
   });
-  card.appendChild(launch);
+  foot.appendChild(launch);
 }
 
 export function bindWorldmap(app) {

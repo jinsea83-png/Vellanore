@@ -123,7 +123,7 @@ def build_standalone(html: str):
     out = re.sub(r'\./(assets/[A-Za-z0-9_\-/\.]+\.(?:webp|png|jpg|svg|woff2))', repl_attr, out)
 
     out = out.replace('<script type="module" src="./js/game.js"></script>',
-                      f'<script>window.__VELLANOR_ASSET_MAP__={amap_js};</script>\n<script type="module">\n{js}\n</script>')
+                      f'<script>window.VELLANOR_ASSET_MAP={amap_js};</script>\n<script type="module">\n{js}\n</script>')
     target = ROOT / 'vellanor-playtest-standalone.html'
     target.write_text(out, encoding='utf-8')
     print(f'[standalone] {target.name} ({target.stat().st_size / 1024 / 1024:.2f} MB)')
