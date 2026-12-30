@@ -1,7 +1,7 @@
 // 동료/편성 · 전직 · 장비 슬롯 화면 — 시안 04 레이아웃 (v0.3.0: 최대 14인 6+6+2 페이지 · 비행 배지 · 2회차 배지)
 import { $, h, assetUrl, escapeHtml } from '../util.js';
 import { openModal, closeModal, toast } from './modal.js';
-import { t, applyI18n } from '../i18n.js';
+import { t, applyI18n, getLang } from '../i18n.js';
 import {
   computeStats, className, displayName, classOf, equipCandidates, canEquip, nextMoveUp, characterOf, skillsAtLevel
 } from '../unit.js';
@@ -26,8 +26,19 @@ function classNeedLevel(save) {
   return (save.ngPlus && save.ngPlusState && (save.ngPlusState.medalCount || 0) >= 1) ? 8 : 10;
 }
 
+// v0.3.2: zh-TW 전용 보조 라벨(기존 ko·en·ja 표기는 그대로 유지)
+const STAT_LABEL_TW = { fireBonus: '불꽃', waterBonus: '물결', windBonus: '바람결' };
+
+function statLabel(k) {
+  const raw = STAT_LABEL[k];
+  const tw = STAT_LABEL_TW[k];
+  if (getLang() === 'zh-TW') return t(raw || tw || k);
+  if (raw) return (raw.length <= 3 && /[a-z]/.test(k)) ? raw : t(raw);
+  return k;
+}
+
 function modText(it, sep = ' ') {
-  return Object.entries(it.mods).map(([k, v]) => `${STAT_LABEL[k] ? (STAT_LABEL[k].length <= 3 && /[a-z]/.test(k) ? STAT_LABEL[k] : t(STAT_LABEL[k])) : k}${v > 0 ? '+' : ''}${['fireResist', 'lightBonus', 'grassDef', 'goldBonus', 'fireBonus', 'waterBonus', 'windBonus'].includes(k) ? Math.round(v * 100) + '%' : v}`).join(sep);
+  return Object.entries(it.mods).map(([k, v]) => `${statLabel(k)}${v > 0 ? '+' : ''}${['fireResist', 'lightBonus', 'grassDef', 'goldBonus', 'fireBonus', 'waterBonus', 'windBonus'].includes(k) ? Math.round(v * 100) + '%' : v}`).join(sep);
 }
 
 export function renderParty(app) {

@@ -38,7 +38,7 @@ def run(cmd):
     if r.returncode != 0:
         sys.exit(r.returncode)
 
-MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp3': 'audio/mpeg'}
+MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2'}
 
 def data_uri(p: pathlib.Path) -> str:
     mime = MIME.get(p.suffix.lower()) or mimetypes.guess_type(str(p))[0] or 'application/octet-stream'
@@ -120,7 +120,7 @@ def build_standalone(html: str):
             return amap[rel]
         print('  [warn] missing asset for standalone:', rel)
         return m.group(0)
-    out = re.sub(r'\./(assets/[A-Za-z0-9_\-/\.]+\.(?:webp|png|jpg|svg))', repl_attr, out)
+    out = re.sub(r'\./(assets/[A-Za-z0-9_\-/\.]+\.(?:webp|png|jpg|svg|woff2))', repl_attr, out)
 
     out = out.replace('<script type="module" src="./js/game.js"></script>',
                       f'<script>window.__VELLANOR_ASSET_MAP__={amap_js};</script>\n<script type="module">\n{js}\n</script>')

@@ -1,3 +1,13 @@
+/* v0.3.2: 繁體中文(zh-TW) 번들 웹폰트 — 오프라인에서도 □(두부) 없이 台灣正體 글꼴로 표시.
+   Noto Sans/Serif TC(OFL)에서 게임 수록 문구에 쓰인 글자만 서브셋한 woff2(약 1.3MB). */
+@font-face { font-family: 'Noto Sans TC'; src: url(../assets/fonts/NotoSansTC-Regular.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans TC'; src: url(../assets/fonts/NotoSansTC-Bold.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Serif TC'; src: url(../assets/fonts/NotoSerifTC-Regular.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Serif TC'; src: url(../assets/fonts/NotoSerifTC-Bold.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+html[lang="zh-Hant"] {
+  --font-sans: 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-serif: 'Noto Serif TC', 'Noto Serif CJK TC', 'PingFang TC', 'Microsoft JhengHei', serif;
+}
 /* 《벨라노어 연대기 (VELLANOR)》 — v0.2.7 UI
    논리 좌표 1280×720 · 양피지/골드/네이비 클래식 SRPG 테마 */
 :root {
@@ -144,6 +154,9 @@ html[lang="en"] #btn-title-settings { background-image: url(../assets/ui/en/titl
 html[lang="ja"] #btn-title-new { background-image: url(../assets/ui/ja/title_new.webp); }
 html[lang="ja"] #btn-title-continue { background-image: url(../assets/ui/ja/title_continue.webp); }
 html[lang="ja"] #btn-title-settings { background-image: url(../assets/ui/ja/title_settings.webp); }
+html[lang="zh-Hant"] #btn-title-new { background-image: url(../assets/ui/zh-TW/title_new.webp); }
+html[lang="zh-Hant"] #btn-title-continue { background-image: url(../assets/ui/zh-TW/title_continue.webp); }
+html[lang="zh-Hant"] #btn-title-settings { background-image: url(../assets/ui/zh-TW/title_settings.webp); }
 /* 비활성: 불투명한 회색 남색으로만 표현하고 투명도는 낮추지 않는다 (뒤 배경 문구 비침 0) */
 .btn-title:disabled, .btn-title.disabled { filter: grayscale(0.85) brightness(0.62); opacity: 1; }
 #title-version { position: absolute; right: 20px; bottom: 14px; z-index: 3; color: #FFF6E0; font-size: 15px; font-weight: 700; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.8); opacity: 0.9; }
@@ -230,8 +243,10 @@ html[lang="ja"] #btn-title-settings { background-image: url(../assets/ui/ja/titl
 .set-label { font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .set-desc { font-size: 14px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 .set-ctl { display: flex; align-items: center; gap: 8px; }
-.seg { display: flex; gap: 6px; }
-.seg-btn { height: 44px; min-width: 62px; padding: 0 12px; border-radius: 9px; font-size: 18px; font-weight: 700; background: rgba(255, 255, 255, 0.55); border: 2px solid var(--parch-3); color: var(--ink); }
+.seg { display: flex; gap: 6px; flex-wrap: nowrap; }
+.seg-btn { height: 44px; min-width: 62px; padding: 0 12px; border-radius: 9px; font-size: 18px; font-weight: 700; background: rgba(255, 255, 255, 0.55); border: 2px solid var(--parch-3); color: var(--ink); white-space: nowrap; flex: none; }
+/* v0.3.2: 언어 4종(한국어·English·日本語·繁體中文) 버튼 한 줄 유지 — 줄바꿈·오버플로 없이 44px 터치 타깃 유지 */
+.seg-lang .seg-btn { min-width: 0; padding: 0 10px; font-size: 17px; }
 .seg-btn.on { background: linear-gradient(180deg, #2B4474, var(--navy)); color: var(--goldtext); border-color: var(--gold); }
 .slider-wrap { display: flex; align-items: center; gap: 10px; }
 .slider-val { width: 42px; text-align: right; font-size: 20px; font-weight: 800; color: var(--navy); }
@@ -316,7 +331,15 @@ input[type=range].vol { width: 220px; height: 28px; accent-color: #C9962E; touch
 .wm-node .node-lock { position: absolute; right: -4px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%; background: #2b2b2b; border: 2px solid #c9c3b2; color: #f0e6c8; font-size: 14px; display: flex; align-items: center; justify-content: center; }
 .wm-node .node-badge { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); height: 32px; padding: 0 12px; border-radius: 15px; background: linear-gradient(180deg, #FBE7A8, #E0A53A); border: 2px solid #FFE9A8; color: #3A2408; font-family: var(--font-sans); font-size: 17px; font-weight: 900; display: flex; align-items: center; white-space: nowrap; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 212, 92, 0.6); }
 .wm-node .node-stars { position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%); font-size: 15px; color: #FFE08A; text-shadow: 0 1px 2px #000; white-space: nowrap; }
-.wm-card { left: 888px; top: 124px; width: 360px; height: 548px; padding: 8px 10px 10px 10px; }
+.wm-card { left: 888px; top: 112px; width: 360px; height: 590px; padding: 8px 10px 10px 10px; display: flex; flex-direction: column; }
+/* v0.3.2: 출격 버튼이 하단 행(H5 스테이지·입장 조건)을 가리지 않도록 카드를 세로 flex로 정리.
+   출격 버튼은 흐름 하단(가운데)에 두고, 스테이지 목록만 남는 높이에서 필요 시 스크롤한다. */
+.wm-card > * { flex: 0 0 auto; }
+.wm-card .wm-thumb { height: 88px; }
+.wm-card .wm-stars { line-height: 1; margin-top: 2px; }
+.wm-card .wm-stages { flex: 0 1 auto; min-height: 0; overflow-y: auto; gap: 2px; }
+.wm-card .wm-launch { position: relative; left: auto; bottom: auto; transform: none; margin: auto auto 0 auto; }
+.wm-card .wm-launch:active { transform: translateY(2px) scale(0.985); }
 .wm-card .panel-header { height: 44px; font-size: 21px; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wm-thumb { display: block; width: 240px; height: 104px; margin: 8px auto 0 auto; border-radius: 8px; border: 2px solid var(--gold); object-fit: cover; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
 .wm-stars { text-align: center; font-size: 24px; letter-spacing: 4px; color: #D9A93A; line-height: 1.1; margin-top: 4px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
@@ -524,6 +547,12 @@ html[lang="ja"] .cmd-btn[data-ui="cmd-attack"] { background-image: url(../assets
 html[lang="ja"] .cmd-btn[data-ui="cmd-magic"] { background-image: url(../assets/ui/ja/cmd_skill.webp); }
 html[lang="ja"] .cmd-btn[data-ui="cmd-item"] { background-image: url(../assets/ui/ja/cmd_item.webp); }
 html[lang="ja"] .cmd-btn[data-ui="cmd-wait"] { background-image: url(../assets/ui/ja/cmd_wait.webp); }
+html[lang="zh-Hant"] .cmd-btn[data-ui="cmd-move"] { background-image: url(../assets/ui/zh-TW/cmd_move.webp); }
+html[lang="zh-Hant"] .cmd-btn[data-ui="cmd-undo"] { background-image: url(../assets/ui/zh-TW/cmd_undo.webp); }
+html[lang="zh-Hant"] .cmd-btn[data-ui="cmd-attack"] { background-image: url(../assets/ui/zh-TW/cmd_attack.webp); }
+html[lang="zh-Hant"] .cmd-btn[data-ui="cmd-magic"] { background-image: url(../assets/ui/zh-TW/cmd_skill.webp); }
+html[lang="zh-Hant"] .cmd-btn[data-ui="cmd-item"] { background-image: url(../assets/ui/zh-TW/cmd_item.webp); }
+html[lang="zh-Hant"] .cmd-btn[data-ui="cmd-wait"] { background-image: url(../assets/ui/zh-TW/cmd_wait.webp); }
 .cmd-btn[hidden] { display: none; }
 .cmd-btn::after { content: ''; position: absolute; inset: -12px; }
 /* 라벨 DOM 텍스트: 시각적으로만 숨기고(스크린리더·i18n 갱신용) 이미지 아트 라벨이 화면에 보인다 */

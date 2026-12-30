@@ -15,7 +15,7 @@ function sliderRow(label, desc, value, onInput) {
 }
 
 function segRow(label, desc, options, value, onPick, uiKey) {
-  const wrap = h('div', { class: 'seg' });
+  const wrap = h('div', { class: 'seg' + (uiKey === 'set-lang' ? ' seg-lang' : '') });
   for (const opt of options) {
     const b = h('button', { class: 'seg-btn' + (opt.value === value ? ' on' : ''), 'data-ui': uiKey ? uiKey + '-' + opt.value : null, 'data-interactive': '1', text: opt.label });
     b.addEventListener('click', () => {

@@ -585,13 +585,13 @@ function renderEnding() {
     card.appendChild(h('div', { class: 'ending-eyebrow', text: t('1회차 엔딩 「해가 머무는 언덕」') }));
     card.appendChild(h('div', { class: 'ending-title', text: t('해가 머무는 언덕') }));
     const txt = h('div', { class: 'ending-text' });
-    for (const line of teaser.lines) txt.appendChild(h('p', { text: line }));
+    for (const line of teaser.lines) txt.appendChild(h('p', { text: t(line) }));
     card.appendChild(txt);
   } else {
     card.appendChild(h('div', { class: 'ending-eyebrow', text: t('제1장 「햇살 드는 초원」 완료') }));
     card.appendChild(h('div', { class: 'ending-title', text: t('다음 이야기 — {ch} 「{title}」', { ch: t(teaser.chapter), title: t(teaser.title) }) }));
     const txt = h('div', { class: 'ending-text' });
-    for (const line of teaser.lines) txt.appendChild(h('p', { text: line }));
+    for (const line of teaser.lines) txt.appendChild(h('p', { text: t(line) }));
     card.appendChild(txt);
   }
   // 엔딩 갤러리 (dawn / dusk / oath)

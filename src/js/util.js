@@ -49,9 +49,17 @@ export function makeRng(seed = 12345) {
   };
 }
 
+// v0.3.2: zh-TW에서는 플레이 시간 단위를 번체 중국어로 표시한다. ko·en·ja는 기존 표기(한국어 단위) 그대로 유지.
+let PLAY_TIME_LANG = 'ko';
+export function setPlayTimeLang(lang) { PLAY_TIME_LANG = lang || 'ko'; }
+
 export function formatPlayTime(sec) {
   sec = Math.max(0, Math.floor(sec || 0));
   const hh = Math.floor(sec / 3600), mm = Math.floor((sec % 3600) / 60);
+  if (PLAY_TIME_LANG === 'zh-TW') {
+    if (hh > 0) return `${hh}小時 ${mm}分`;
+    return `${mm}分`;
+  }
   if (hh > 0) return `${hh}시간 ${mm}분`;
   return `${mm}분`;
 }

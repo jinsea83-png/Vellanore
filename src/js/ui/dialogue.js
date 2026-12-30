@@ -2,7 +2,7 @@
 import { $, h, assetUrl, clamp, escapeHtml, pickJosa } from '../util.js';
 import { openModal, closeModal, toast } from './modal.js';
 import { TEXT_SIZE_MULT } from '../save.js';
-import { t, getLang, applyI18n } from '../i18n.js';
+import { t, tDialogue, getLang, applyI18n } from '../i18n.js';
 
 const SPEAKER_PORTRAIT = {
   '리에나': 'riena', '니아': 'nia', '세라': 'sera', '아엘': 'ael', '촌장': 'elder', '카르논': 'karnon',
@@ -96,8 +96,10 @@ export function playDialogue(app, sceneId) {
     applyI18n(screenEl);
     const noteEl = $('#dlg-lang-note');
     if (noteEl) {
-      noteEl.hidden = getLang() === 'ko';
-      noteEl.textContent = getLang() === 'ko' ? '' : t('※ 대화 본문은 한국어로 제공됩니다 (UI만 선택 언어로 전환)');
+      // v0.3.2: zh-TW는 대화 본문도 번역 제공하므로 안내를 숨긴다(ko·en·ja 기존 동작 유지).
+      const noNote = getLang() === 'ko' || getLang() === 'zh-TW';
+      noteEl.hidden = noNote;
+      noteEl.textContent = noNote ? '' : t('※ 대화 본문은 한국어로 제공됩니다 (UI만 선택 언어로 전환)');
     }
 
     // 배경 전환
@@ -147,8 +149,10 @@ export function playDialogue(app, sceneId) {
 
     function lineText(line) {
       const nm = (app.save && app.save.name) || t('아렌');
+      // v0.3.2: zh-TW는 대화 원문(한국어 키)을 번체 중국어로 치환한다. ko·en·ja는 원문 그대로.
+      const raw = tDialogue(line.text || '');
       // '{PLAYER}은/는' 처럼 조사 선택 표기가 붙으면 이름의 받침 유무로 맞는 조사를 고른다(아렌→은, 리아→는).
-      return String(line.text || '')
+      return String(raw)
         .replace(/\{PLAYER\}(은\/는|이\/가|을\/를|과\/와|아\/야|으로\/로)/g, (m, pair) => nm + pickJosa(nm, pair))
         .replace(/\{PLAYER\}/g, nm);
     }
@@ -270,7 +274,7 @@ export function playDialogue(app, sceneId) {
       waitingChoice = true;
       choicesEl.innerHTML = '';
       for (const c of line.choices) {
-        const b = h('button', { class: 'btn btn-gold dlg-choice', text: c.text, 'data-interactive': '1' });
+        const b = h('button', { class: 'btn btn-gold dlg-choice', text: tDialogue(c.text), 'data-interactive': '1' });
         b.addEventListener('click', (e) => {
           e.stopPropagation();
           waitingChoice = false;
@@ -278,7 +282,7 @@ export function playDialogue(app, sceneId) {
           if (c.bond && app.save) app.save.flags.bond = (app.save.flags.bond || 0) + c.bond;
           if (c.set && app.save) { for (const k in c.set) app.save.flags[k] = c.set[k]; }
           choicesEl.classList.remove('show'); choicesEl.innerHTML = '';
-          addLog(t('선택'), c.text);
+          addLog(t('선택'), tDialogue(c.text));
           advance();
         });
         choicesEl.appendChild(b);
