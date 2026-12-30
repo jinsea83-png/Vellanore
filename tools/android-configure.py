@@ -88,6 +88,8 @@ def patch_manifest():
     # application: 하드웨어 가속(WebGL 실패 시에도 Canvas2D 폴백이 동작하도록 기본값 유지)
     if 'android:hardwareAccelerated' not in s:
         s = re.sub(r'<application\b', '<application\n        android:hardwareAccelerated="true"', s, count=1)
+    # 보안: allowBackup=false · debuggable 제거
+    s = patch_release_manifest(s)
     MANIFEST.write_text(s, encoding='utf-8')
     print('[ok] AndroidManifest.xml — sensorLandscape / configChanges / keepScreenOn')
 
@@ -295,6 +297,63 @@ def make_splash_icons():
         src.resize((size, size), Image.LANCZOS).save(folder / 'splash_icon.png', optimize=True)
     print('[ok] Android 12+ 스플래시 아이콘 — drawable-*/splash_icon.png 5 (투명 · 원형 마크 없음)')
 
+
+RELEASE_GRADLE_BLOCK = """    // 릴리스 서명: 환경변수 4종(RELEASE_STORE_FILE / RELEASE_STORE_PASSWORD / RELEASE_KEY_ALIAS / RELEASE_KEY_PASSWORD)이
+    // 모두 있을 때만 적용한다. 없으면 서명 설정을 비워 두어 debug 빌드·무서명 release 빌드가 깨지지 않는다.
+    // 키스토어 파일·비밀번호는 저장소에 커밋하지 않는다(CI 시크릿/로컬 환경변수로만 주입).
+    def releaseStoreFile = System.getenv("RELEASE_STORE_FILE")
+    def releaseStorePassword = System.getenv("RELEASE_STORE_PASSWORD")
+    def releaseKeyAlias = System.getenv("RELEASE_KEY_ALIAS")
+    def releaseKeyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+    def hasReleaseSigning = releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword && new File(releaseStoreFile).exists()
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile new File(releaseStoreFile)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+"""
+
+def patch_release_manifest(s):
+    """보안: allowBackup=false 강제 · debuggable 속성 제거."""
+    if 'android:allowBackup=' in s:
+        s = re.sub(r'android:allowBackup="[^"]*"', 'android:allowBackup="false"', s)
+    else:
+        s = re.sub(r'<application\b', '<application\n        android:allowBackup="false"', s, count=1)
+    s = re.sub(r'\s*android:debuggable="[^"]*"', '', s)
+    return s
+
+def patch_release_gradle():
+    """build.gradle: release 서명(환경변수) · debuggable false · minify/shrink false."""
+    if not GRADLE.exists():
+        print('[warn] android/app/build.gradle 없음 — 릴리스 서명 설정 건너뜀')
+        return
+    s = GRADLE.read_text(encoding='utf-8')
+    if 'hasReleaseSigning' in s:
+        return
+    m = re.search(r'    buildTypes \{\n        release \{\n(?:.*?\n)*?        \}\n    \}\n', s)
+    if not m:
+        print('[warn] buildTypes.release 블록을 찾지 못해 릴리스 서명 설정을 건너뜀')
+        return
+    s = s[:m.start()] + RELEASE_GRADLE_BLOCK + s[m.end():]
+    GRADLE.write_text(s, encoding='utf-8')
+    print('[ok] build.gradle — release 서명(환경변수) · debuggable false · minifyEnabled/shrinkResources false')
+
 # ---------------- 모의 검증 ----------------
 MOCK_MANIFEST = '''<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -450,6 +509,7 @@ if __name__ == '__main__':
     patch_styles()
     patch_strings()
     patch_build_gradle()
+    patch_release_gradle()
     make_icons()
     make_splashes()
     make_splash_icons()
