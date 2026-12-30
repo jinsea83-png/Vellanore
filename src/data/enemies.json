@@ -1,73 +1,1171 @@
 {
   "goblin_raider": {
-    "id": "goblin_raider", "name": "고블린 약탈자", "kind": "normal", "sprite": "u_goblin", "portrait": null,
-    "level": 1, "hp": 34, "mp": 0, "atk": 14, "def": 6, "agi": 10, "mov": 4, "moveType": "walk",
-    "weapon": { "name": "곤봉", "rangeMin": 1, "rangeMax": 1, "element": "earth" },
-    "attackSkill": "club_smash", "skills": [], "ai": "aggressive", "size": 1.0,
-    "exp": 14, "gold": 12, "drops": [ { "id": "potion_s", "chance": 15 } ]
+    "id": "goblin_raider",
+    "name": "고블린 약탈자",
+    "kind": "normal",
+    "sprite": "u_goblin",
+    "portrait": null,
+    "level": 1,
+    "hp": 34,
+    "mp": 0,
+    "atk": 14,
+    "def": 6,
+    "agi": 10,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "곤봉",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "earth"
+    },
+    "attackSkill": "club_smash",
+    "skills": [],
+    "ai": "aggressive",
+    "size": 1.0,
+    "exp": 14,
+    "gold": 12,
+    "drops": [
+      {
+        "id": "potion_s",
+        "chance": 15
+      }
+    ]
   },
   "mask_scout": {
-    "id": "mask_scout", "name": "가면 정찰병", "kind": "normal", "sprite": "u_scout", "portrait": null,
-    "level": 1, "hp": 30, "mp": 0, "atk": 15, "def": 8, "agi": 12, "mov": 5, "moveType": "skirmisher",
-    "weapon": { "name": "단창", "rangeMin": 1, "rangeMax": 1, "element": "none" },
-    "attackSkill": "spear_thrust", "skills": [], "ai": "aggressive", "size": 1.0,
-    "exp": 15, "gold": 14, "drops": []
+    "id": "mask_scout",
+    "name": "가면 정찰병",
+    "kind": "normal",
+    "sprite": "u_scout",
+    "portrait": null,
+    "level": 1,
+    "hp": 30,
+    "mp": 0,
+    "atk": 15,
+    "def": 8,
+    "agi": 12,
+    "mov": 5,
+    "moveType": "skirmisher",
+    "weapon": {
+      "name": "단창",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "none"
+    },
+    "attackSkill": "spear_thrust",
+    "skills": [],
+    "ai": "aggressive",
+    "size": 1.0,
+    "exp": 15,
+    "gold": 14,
+    "drops": []
   },
   "mask_archer": {
-    "id": "mask_archer", "name": "가면 궁병", "kind": "normal", "sprite": "u_archer_enemy", "portrait": null,
-    "level": 1, "hp": 25, "mp": 8, "atk": 15, "def": 6, "agi": 13, "mov": 4, "moveType": "walk",
-    "weapon": { "name": "곡궁", "rangeMin": 2, "rangeMax": 5, "element": "none" },
-    "attackSkill": "cult_arrow", "skills": [], "ai": "highground", "size": 1.0,
-    "exp": 16, "gold": 14, "drops": []
+    "id": "mask_archer",
+    "name": "가면 궁병",
+    "kind": "normal",
+    "sprite": "u_archer_enemy",
+    "portrait": null,
+    "level": 1,
+    "hp": 25,
+    "mp": 8,
+    "atk": 15,
+    "def": 6,
+    "agi": 13,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "곡궁",
+      "rangeMin": 2,
+      "rangeMax": 5,
+      "element": "none"
+    },
+    "attackSkill": "cult_arrow",
+    "skills": [],
+    "ai": "highground",
+    "size": 1.0,
+    "exp": 16,
+    "gold": 14,
+    "drops": []
   },
   "bandit": {
-    "id": "bandit", "name": "검은발톱 도적", "kind": "normal", "sprite": "u_bandit", "portrait": null,
-    "level": 2, "hp": 38, "mp": 0, "atk": 17, "def": 8, "agi": 12, "mov": 5, "moveType": "skirmisher",
-    "weapon": { "name": "손도끼", "rangeMin": 1, "rangeMax": 1, "element": "none" },
-    "attackSkill": "axe_chop", "skills": [], "ai": "aggressive", "size": 1.0,
-    "exp": 18, "gold": 16, "drops": [ { "id": "potion_s", "chance": 15 } ]
+    "id": "bandit",
+    "name": "검은발톱 도적",
+    "kind": "normal",
+    "sprite": "u_bandit",
+    "portrait": null,
+    "level": 2,
+    "hp": 38,
+    "mp": 0,
+    "atk": 17,
+    "def": 8,
+    "agi": 12,
+    "mov": 5,
+    "moveType": "skirmisher",
+    "weapon": {
+      "name": "손도끼",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "none"
+    },
+    "attackSkill": "axe_chop",
+    "skills": [],
+    "ai": "aggressive",
+    "size": 1.0,
+    "exp": 18,
+    "gold": 16,
+    "drops": [
+      {
+        "id": "potion_s",
+        "chance": 15
+      }
+    ]
   },
   "wolf": {
-    "id": "wolf", "name": "숲의 늑대", "kind": "normal", "sprite": "u_wolf", "portrait": null,
-    "level": 2, "hp": 30, "mp": 0, "atk": 16, "def": 6, "agi": 17, "mov": 6, "moveType": "skirmisher",
-    "weapon": { "name": "이빨", "rangeMin": 1, "rangeMax": 1, "element": "none" },
-    "attackSkill": "bite", "skills": [], "ai": "aggressive", "size": 0.95,
-    "exp": 17, "gold": 10, "drops": []
+    "id": "wolf",
+    "name": "숲의 늑대",
+    "kind": "normal",
+    "sprite": "u_wolf",
+    "portrait": null,
+    "level": 2,
+    "hp": 30,
+    "mp": 0,
+    "atk": 16,
+    "def": 6,
+    "agi": 17,
+    "mov": 6,
+    "moveType": "skirmisher",
+    "weapon": {
+      "name": "이빨",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "none"
+    },
+    "attackSkill": "bite",
+    "skills": [],
+    "ai": "aggressive",
+    "size": 0.95,
+    "exp": 17,
+    "gold": 10,
+    "drops": []
   },
   "bandit_boss": {
-    "id": "bandit_boss", "name": "도적 두목 검은발톱", "kind": "mid", "sprite": "u_bandit_boss", "portrait": null,
-    "level": 3, "hp": 90, "mp": 12, "atk": 22, "def": 12, "agi": 13, "mov": 5, "moveType": "skirmisher",
-    "weapon": { "name": "대형 도끼", "rangeMin": 1, "rangeMax": 1, "element": "none" },
-    "attackSkill": "claw_strike", "skills": ["whirlwind"], "ai": "aggressive", "size": 1.2,
-    "exp": 60, "gold": 80, "drops": [ { "id": "potion_s", "chance": 100 } ]
+    "id": "bandit_boss",
+    "name": "도적 두목 검은발톱",
+    "kind": "mid",
+    "sprite": "u_bandit_boss",
+    "portrait": null,
+    "level": 3,
+    "hp": 90,
+    "mp": 12,
+    "atk": 22,
+    "def": 12,
+    "agi": 13,
+    "mov": 5,
+    "moveType": "skirmisher",
+    "weapon": {
+      "name": "대형 도끼",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "none"
+    },
+    "attackSkill": "claw_strike",
+    "skills": [
+      "whirlwind"
+    ],
+    "ai": "aggressive",
+    "size": 1.2,
+    "exp": 60,
+    "gold": 80,
+    "drops": [
+      {
+        "id": "potion_s",
+        "chance": 100
+      }
+    ]
   },
   "mask_knight": {
-    "id": "mask_knight", "name": "가면 기사", "kind": "normal", "sprite": "u_darkknight", "portrait": null,
-    "level": 3, "hp": 54, "mp": 0, "atk": 22, "def": 14, "agi": 10, "mov": 4, "moveType": "walk",
-    "weapon": { "name": "미늘창", "rangeMin": 1, "rangeMax": 2, "element": "none" },
-    "attackSkill": "halberd_cleave", "skills": [], "ai": "aggressive", "size": 1.1,
-    "exp": 32, "gold": 25, "drops": []
+    "id": "mask_knight",
+    "name": "가면 기사",
+    "kind": "normal",
+    "sprite": "u_darkknight",
+    "portrait": null,
+    "level": 3,
+    "hp": 54,
+    "mp": 0,
+    "atk": 22,
+    "def": 14,
+    "agi": 10,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "미늘창",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "none"
+    },
+    "attackSkill": "halberd_cleave",
+    "skills": [],
+    "ai": "aggressive",
+    "size": 1.1,
+    "exp": 32,
+    "gold": 25,
+    "drops": []
   },
   "dark_shaman": {
-    "id": "dark_shaman", "name": "암흑 주술사", "kind": "normal", "sprite": "u_shaman", "portrait": null,
-    "level": 3, "hp": 36, "mp": 26, "atk": 21, "def": 8, "agi": 12, "mov": 4, "moveType": "walk",
-    "weapon": { "name": "저주 지팡이", "rangeMin": 1, "rangeMax": 4, "element": "dark" },
-    "attackSkill": "dark_bolt", "skills": ["dark_heal", "curse_weaken"], "ai": "healer", "size": 1.0,
-    "exp": 34, "gold": 26, "drops": [ { "id": "ether_s", "chance": 30 } ]
+    "id": "dark_shaman",
+    "name": "암흑 주술사",
+    "kind": "normal",
+    "sprite": "u_shaman",
+    "portrait": null,
+    "level": 3,
+    "hp": 36,
+    "mp": 26,
+    "atk": 21,
+    "def": 8,
+    "agi": 12,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "저주 지팡이",
+      "rangeMin": 1,
+      "rangeMax": 4,
+      "element": "dark"
+    },
+    "attackSkill": "dark_bolt",
+    "skills": [
+      "dark_heal",
+      "curse_weaken"
+    ],
+    "ai": "healer",
+    "size": 1.0,
+    "exp": 34,
+    "gold": 26,
+    "drops": [
+      {
+        "id": "ether_s",
+        "chance": 30
+      }
+    ]
   },
   "wind_harpy": {
-    "id": "wind_harpy", "name": "창공 정찰병 하피", "kind": "normal", "sprite": "u_harpy", "portrait": null,
-    "level": 2, "hp": 32, "mp": 8, "atk": 17, "def": 8, "agi": 16, "mov": 7, "moveType": "flying",
-    "weapon": { "name": "바람 칼날", "rangeMin": 1, "rangeMax": 1, "element": "wind" },
-    "attackSkill": "sky_dive", "skills": [], "ai": "highground", "size": 1.0,
-    "exp": 24, "gold": 20, "drops": []
+    "id": "wind_harpy",
+    "name": "창공 정찰병 하피",
+    "kind": "normal",
+    "sprite": "u_harpy",
+    "portrait": null,
+    "level": 2,
+    "hp": 32,
+    "mp": 8,
+    "atk": 17,
+    "def": 8,
+    "agi": 16,
+    "mov": 7,
+    "moveType": "flying",
+    "weapon": {
+      "name": "바람 칼날",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "wind"
+    },
+    "attackSkill": "sky_dive",
+    "skills": [],
+    "ai": "highground",
+    "size": 1.0,
+    "exp": 24,
+    "gold": 20,
+    "drops": []
   },
   "karnon": {
-    "id": "karnon", "name": "잿빛 가면의 기사 카르논", "shortName": "카르논", "kind": "boss", "sprite": "u_karnon", "portrait": "karnon",
-    "level": 5, "hp": 180, "mp": 30, "atk": 26, "def": 16, "agi": 12, "mov": 4, "moveType": "walk",
-    "weapon": { "name": "잿불 대검", "rangeMin": 1, "rangeMax": 1, "element": "fire" },
-    "attackSkill": "ember_slash", "skills": ["flame_wave", "ember_roar"], "ai": "boss", "size": 1.35,
-    "exp": 150, "gold": 200, "drops": [ { "id": "revive_tear", "chance": 100 } ],
-    "phase2": { "hpPct": 0.5, "healPct": 0.25, "atkMult": 1.1, "unlock": ["flame_wave"], "line": "……아직이다! 이 몸의 잿불은 꺼지지 않는다!" }
+    "id": "karnon",
+    "name": "잿빛 가면의 기사 카르논",
+    "shortName": "카르논",
+    "kind": "boss",
+    "sprite": "u_karnon",
+    "portrait": "karnon",
+    "level": 5,
+    "hp": 180,
+    "mp": 30,
+    "atk": 26,
+    "def": 16,
+    "agi": 12,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "잿불 대검",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "fire"
+    },
+    "attackSkill": "ember_slash",
+    "skills": [
+      "flame_wave",
+      "ember_roar"
+    ],
+    "ai": "boss",
+    "size": 1.35,
+    "exp": 150,
+    "gold": 200,
+    "drops": [
+      {
+        "id": "revive_tear",
+        "chance": 100
+      }
+    ],
+    "phase2": {
+      "hpPct": 0.5,
+      "healPct": 0.25,
+      "atkMult": 1.1,
+      "unlock": [
+        "flame_wave"
+      ],
+      "line": "……아직이다! 이 몸의 잿불은 꺼지지 않는다!"
+    }
+  },
+  "frost_sentinel": {
+    "id": "frost_sentinel",
+    "name": "서리 파수꾼",
+    "kind": "normal",
+    "sprite": "u_darkknight",
+    "portrait": null,
+    "level": 30,
+    "hp": 128,
+    "mp": 0,
+    "atk": 44,
+    "def": 30,
+    "agi": 16,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "서리 미늘창",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "water"
+    },
+    "attackSkill": "halberd_cleave",
+    "skills": [],
+    "ai": "aggressive",
+    "size": 1.05,
+    "exp": 60,
+    "gold": 90,
+    "drops": []
+  },
+  "glacier_mage": {
+    "id": "glacier_mage",
+    "name": "빙갑 주술사",
+    "kind": "normal",
+    "sprite": "u_shaman",
+    "portrait": null,
+    "level": 30,
+    "hp": 92,
+    "mp": 40,
+    "atk": 42,
+    "def": 20,
+    "agi": 15,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "빙갑 주문",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "water"
+    },
+    "attackSkill": "dark_bolt",
+    "skills": [
+      "frost_breath"
+    ],
+    "ai": "healer",
+    "size": 1.0,
+    "exp": 62,
+    "gold": 100,
+    "drops": []
+  },
+  "ice_wisp": {
+    "id": "ice_wisp",
+    "name": "얼음 정령",
+    "kind": "normal",
+    "sprite": "u_harpy",
+    "portrait": null,
+    "level": 30,
+    "hp": 78,
+    "mp": 20,
+    "atk": 40,
+    "def": 12,
+    "agi": 24,
+    "mov": 5,
+    "moveType": "skirmisher",
+    "weapon": {
+      "name": "한기",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "water"
+    },
+    "attackSkill": "water_arrow",
+    "skills": [],
+    "ai": "highground",
+    "size": 0.95,
+    "exp": 58,
+    "gold": 80,
+    "drops": []
+  },
+  "sky_wyvern": {
+    "id": "sky_wyvern",
+    "name": "하늘 와이번",
+    "kind": "normal",
+    "sprite": "u_harpy",
+    "portrait": null,
+    "level": 32,
+    "hp": 130,
+    "mp": 0,
+    "atk": 46,
+    "def": 22,
+    "agi": 22,
+    "mov": 6,
+    "moveType": "flying",
+    "weapon": {
+      "name": "와이번 발톱",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "wind"
+    },
+    "attackSkill": "sky_dive",
+    "skills": [
+      "sky_charge"
+    ],
+    "ai": "aggressive",
+    "size": 1.1,
+    "exp": 70,
+    "gold": 110,
+    "drops": []
+  },
+  "storm_harpy": {
+    "id": "storm_harpy",
+    "name": "폭풍 하피",
+    "kind": "normal",
+    "sprite": "u_harpy",
+    "portrait": null,
+    "level": 32,
+    "hp": 108,
+    "mp": 30,
+    "atk": 44,
+    "def": 18,
+    "agi": 24,
+    "mov": 6,
+    "moveType": "flying",
+    "weapon": {
+      "name": "폭풍 깃",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "wind"
+    },
+    "attackSkill": "wind_pierce",
+    "skills": [
+      "sky_charge"
+    ],
+    "ai": "highground",
+    "size": 1.0,
+    "exp": 68,
+    "gold": 110,
+    "drops": []
+  },
+  "sky_seraph": {
+    "id": "sky_seraph",
+    "name": "천공 수호자",
+    "kind": "normal",
+    "sprite": "u_ael",
+    "portrait": null,
+    "level": 36,
+    "hp": 150,
+    "mp": 40,
+    "atk": 50,
+    "def": 30,
+    "agi": 22,
+    "mov": 6,
+    "moveType": "flying",
+    "weapon": {
+      "name": "성광 검격",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "light"
+    },
+    "attackSkill": "sky_charge",
+    "skills": [
+      "holy_judgment"
+    ],
+    "ai": "aggressive",
+    "size": 1.05,
+    "exp": 88,
+    "gold": 140,
+    "drops": []
+  },
+  "gilded_golem": {
+    "id": "gilded_golem",
+    "name": "황금 골렘",
+    "kind": "normal",
+    "sprite": "u_darkknight",
+    "portrait": null,
+    "level": 34,
+    "hp": 190,
+    "mp": 0,
+    "atk": 48,
+    "def": 36,
+    "agi": 10,
+    "mov": 3,
+    "moveType": "walk",
+    "weapon": {
+      "name": "황금 주먹",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "earth"
+    },
+    "attackSkill": "axe_chop",
+    "skills": [
+      "club_smash"
+    ],
+    "ai": "aggressive",
+    "size": 1.25,
+    "exp": 84,
+    "gold": 130,
+    "drops": []
+  },
+  "tomb_knight": {
+    "id": "tomb_knight",
+    "name": "묘소 기사",
+    "kind": "normal",
+    "sprite": "u_darkknight",
+    "portrait": null,
+    "level": 34,
+    "hp": 140,
+    "mp": 0,
+    "atk": 46,
+    "def": 30,
+    "agi": 16,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "묘비 검",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "earth"
+    },
+    "attackSkill": "slash",
+    "skills": [
+      "guard_stance"
+    ],
+    "ai": "aggressive",
+    "size": 1.05,
+    "exp": 80,
+    "gold": 120,
+    "drops": []
+  },
+  "void_priest": {
+    "id": "void_priest",
+    "name": "공허 사제",
+    "kind": "normal",
+    "sprite": "u_shaman",
+    "portrait": null,
+    "level": 34,
+    "hp": 104,
+    "mp": 50,
+    "atk": 44,
+    "def": 22,
+    "agi": 16,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "공허 기도",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "dark"
+    },
+    "attackSkill": "dark_bolt",
+    "skills": [
+      "dark_heal"
+    ],
+    "ai": "healer",
+    "size": 1.0,
+    "exp": 82,
+    "gold": 130,
+    "drops": []
+  },
+  "twilight_knight": {
+    "id": "twilight_knight",
+    "name": "황혼 기사",
+    "kind": "normal",
+    "sprite": "u_darkknight",
+    "portrait": null,
+    "level": 38,
+    "hp": 170,
+    "mp": 0,
+    "atk": 56,
+    "def": 32,
+    "agi": 18,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "황혼 검",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "dark"
+    },
+    "attackSkill": "slash",
+    "skills": [
+      "drain_slash"
+    ],
+    "ai": "aggressive",
+    "size": 1.1,
+    "exp": 96,
+    "gold": 150,
+    "drops": []
+  },
+  "twilight_priest": {
+    "id": "twilight_priest",
+    "name": "황혼 사제",
+    "kind": "normal",
+    "sprite": "u_shaman",
+    "portrait": null,
+    "level": 38,
+    "hp": 118,
+    "mp": 60,
+    "atk": 50,
+    "def": 24,
+    "agi": 16,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "황혼 주문",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "dark"
+    },
+    "attackSkill": "dark_bolt",
+    "skills": [
+      "dark_heal",
+      "curse_weaken"
+    ],
+    "ai": "healer",
+    "size": 1.0,
+    "exp": 94,
+    "gold": 150,
+    "drops": []
+  },
+  "apostle_frost": {
+    "id": "apostle_frost",
+    "name": "서리의 사도 리프",
+    "kind": "boss",
+    "sprite": "u_darkknight",
+    "portrait": null,
+    "level": 31,
+    "hp": 600,
+    "mp": 80,
+    "atk": 56,
+    "def": 34,
+    "agi": 18,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "서리 별의 창",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "water"
+    },
+    "attackSkill": "frost_breath",
+    "skills": [
+      "absolute_zero",
+      "glacial_field"
+    ],
+    "ai": "boss",
+    "size": 1.3,
+    "exp": 300,
+    "gold": 900,
+    "drops": [],
+    "phases": [
+      {
+        "hp": 600,
+        "name": "서리의 사도 리프",
+        "line": "한파여, 이 성소를 얼려라!"
+      },
+      {
+        "hp": 600,
+        "hpPct": 0.5,
+        "atkMult": 1.15,
+        "invuln": 1,
+        "line": "빙결 숨결이 숨을 멈추게 하리라.",
+        "unlock": [
+          "frost_breath",
+          "absolute_zero"
+        ]
+      }
+    ]
+  },
+  "apostle_wind": {
+    "id": "apostle_wind",
+    "name": "바람의 사도 젠",
+    "kind": "boss",
+    "sprite": "u_harpy",
+    "portrait": null,
+    "level": 33,
+    "hp": 640,
+    "mp": 80,
+    "atk": 58,
+    "def": 28,
+    "agi": 26,
+    "mov": 7,
+    "moveType": "flying",
+    "weapon": {
+      "name": "바람 별의 창",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "wind"
+    },
+    "attackSkill": "gust_lance",
+    "skills": [
+      "thunder_dive",
+      "storm_talons"
+    ],
+    "ai": "boss",
+    "size": 1.3,
+    "exp": 320,
+    "gold": 950,
+    "drops": [],
+    "phases": [
+      {
+        "hp": 640,
+        "name": "바람의 사도 젠",
+        "line": "상승기류를 타고 도망쳐라!"
+      },
+      {
+        "hp": 640,
+        "hpPct": 0.5,
+        "atkMult": 1.15,
+        "invuln": 1,
+        "line": "하늘은 내 영역이다!",
+        "unlock": [
+          "thunder_dive",
+          "thunder_talons"
+        ]
+      }
+    ]
+  },
+  "apostle_gold": {
+    "id": "apostle_gold",
+    "name": "황금의 사도 오르",
+    "kind": "boss",
+    "sprite": "u_darkknight",
+    "portrait": null,
+    "level": 35,
+    "hp": 680,
+    "mp": 80,
+    "atk": 60,
+    "def": 40,
+    "agi": 16,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "황금 별의 망치",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "earth"
+    },
+    "attackSkill": "axe_chop",
+    "skills": [
+      "club_smash",
+      "whirlwind"
+    ],
+    "ai": "boss",
+    "size": 1.3,
+    "exp": 340,
+    "gold": 1000,
+    "drops": [],
+    "phases": [
+      {
+        "hp": 680,
+        "name": "황금의 사도 오르",
+        "line": "황금 갑주는 무적이다!"
+      },
+      {
+        "hp": 680,
+        "hpPct": 0.5,
+        "atkMult": 1.15,
+        "invuln": 1,
+        "line": "아직 갑주가 빛난다!",
+        "unlock": [
+          "whirlwind",
+          "club_smash"
+        ]
+      }
+    ]
+  },
+  "apostle_sky": {
+    "id": "apostle_sky",
+    "name": "하늘의 사도 카엘",
+    "kind": "boss",
+    "sprite": "u_ael",
+    "portrait": null,
+    "level": 37,
+    "hp": 740,
+    "mp": 100,
+    "atk": 62,
+    "def": 30,
+    "agi": 24,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "하늘 별의 검",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "light"
+    },
+    "attackSkill": "holy_judgment",
+    "skills": [
+      "holy_slash",
+      "guard_light"
+    ],
+    "ai": "boss",
+    "size": 1.3,
+    "exp": 360,
+    "gold": 1100,
+    "drops": [],
+    "phases": [
+      {
+        "hp": 740,
+        "name": "하늘의 사도 카엘",
+        "line": "별은 하늘에 있으되, 땅을 비추지……"
+      },
+      {
+        "hp": 740,
+        "hpPct": 0.66,
+        "atkMult": 1.1,
+        "invuln": 1,
+        "line": "심판의 광선을 받아라.",
+        "unlock": [
+          "holy_judgment"
+        ]
+      },
+      {
+        "hp": 740,
+        "hpPct": 0.33,
+        "atkMult": 1.2,
+        "invuln": 1,
+        "line": "성광 좌대가 여럿인들!",
+        "unlock": [
+          "holy_judgment",
+          "light_of_justice"
+        ]
+      }
+    ]
+  },
+  "nyx_true": {
+    "id": "nyx_true",
+    "name": "황혼의 별 녹티스",
+    "kind": "boss",
+    "sprite": "u_karnon",
+    "portrait": null,
+    "level": 40,
+    "hp": 1200,
+    "mp": 120,
+    "atk": 68,
+    "def": 34,
+    "agi": 22,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "황혼의 검",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "dark"
+    },
+    "attackSkill": "dark_bolt",
+    "skills": [
+      "flame_wave",
+      "curse_weaken"
+    ],
+    "ai": "boss",
+    "size": 1.45,
+    "exp": 500,
+    "gold": 3000,
+    "drops": [],
+    "spawns": "twilight_knight",
+    "phases": [
+      {
+        "hp": 1200,
+        "name": "검은 해의 강림",
+        "line": "검은 해가 오른다.",
+        "unlock": [
+          "flame_wave"
+        ]
+      },
+      {
+        "hp": 1400,
+        "hpPct": 0.75,
+        "atkMult": 1.05,
+        "invuln": 1,
+        "line": "일곱 별이 갈라진다.",
+        "unlock": [
+          "curse_weaken",
+          "flame_wave"
+        ]
+      },
+      {
+        "hp": 1600,
+        "hpPct": 0.5,
+        "atkMult": 1.1,
+        "invuln": 1,
+        "line": "황혼의 하늘이 너희를 덮는다.",
+        "unlock": [
+          "ember_roar"
+        ]
+      },
+      {
+        "hp": 1800,
+        "hpPct": 0.25,
+        "atkMult": 1.15,
+        "invuln": 1,
+        "line": "별을 삼키는 자 — 영원한 황혼이 시작된다.",
+        "unlock": [
+          "ember_roar"
+        ]
+      }
+    ]
+  },
+  "frost_mask_knight": {
+    "id": "frost_mask_knight",
+    "name": "서리 가면의 기사",
+    "kind": "boss",
+    "sprite": "u_darkknight",
+    "portrait": null,
+    "level": 18,
+    "hp": 320,
+    "mp": 60,
+    "atk": 44,
+    "def": 28,
+    "agi": 16,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "서리 가면의 창",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "water"
+    },
+    "attackSkill": "frost_breath",
+    "skills": [
+      "absolute_zero",
+      "glacial_field"
+    ],
+    "ai": "boss",
+    "size": 1.3,
+    "exp": 220,
+    "gold": 600,
+    "drops": [],
+    "phases": [
+      {
+        "hp": 320,
+        "name": "서리 가면의 기사",
+        "hpPct": 0.5,
+        "atkMult": 1.1,
+        "invuln": 0,
+        "line": "공작…… 님은…… 이미…….",
+        "unlock": [
+          "absolute_zero"
+        ]
+      }
+    ]
+  },
+  "royal_captain": {
+    "id": "royal_captain",
+    "name": "공작의 친위대장",
+    "kind": "boss",
+    "sprite": "u_darkknight",
+    "portrait": null,
+    "level": 21,
+    "hp": 380,
+    "mp": 30,
+    "atk": 46,
+    "def": 30,
+    "agi": 17,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "친위대 미늘창",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "none"
+    },
+    "attackSkill": "halberd_cleave",
+    "skills": [
+      "whirlwind"
+    ],
+    "ai": "boss",
+    "size": 1.3,
+    "exp": 250,
+    "gold": 700,
+    "drops": [],
+    "phases": [
+      {
+        "hp": 380,
+        "name": "공작의 친위대장",
+        "hpPct": 0.5,
+        "atkMult": 1.1,
+        "invuln": 0,
+        "line": "대성당을 나갈 수는 없다!",
+        "unlock": [
+          "whirlwind"
+        ]
+      }
+    ]
+  },
+  "cult_bishop": {
+    "id": "cult_bishop",
+    "name": "교단 대주교",
+    "kind": "boss",
+    "sprite": "u_shaman",
+    "portrait": null,
+    "level": 24,
+    "hp": 420,
+    "mp": 80,
+    "atk": 48,
+    "def": 24,
+    "agi": 16,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "그늘별의 기도",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "dark"
+    },
+    "attackSkill": "dark_bolt",
+    "skills": [
+      "dark_heal",
+      "curse_weaken"
+    ],
+    "ai": "boss_caster",
+    "size": 1.25,
+    "exp": 280,
+    "gold": 800,
+    "drops": [],
+    "phases": [
+      {
+        "hp": 420,
+        "name": "교단 대주교",
+        "hpPct": 0.5,
+        "atkMult": 1.1,
+        "invuln": 0,
+        "line": "봉인은 이미 풀렸다……!",
+        "unlock": [
+          "curse_weaken",
+          "dark_heal"
+        ]
+      }
+    ]
+  },
+  "valdren": {
+    "id": "valdren",
+    "name": "발드렌 공작",
+    "kind": "boss",
+    "sprite": "u_darkknight",
+    "portrait": null,
+    "level": 28,
+    "hp": 560,
+    "mp": 60,
+    "atk": 54,
+    "def": 34,
+    "agi": 18,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "공작의 성검",
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "element": "none"
+    },
+    "attackSkill": "slash",
+    "skills": [
+      "whirlwind",
+      "curse_weaken"
+    ],
+    "ai": "boss",
+    "size": 1.4,
+    "exp": 320,
+    "gold": 900,
+    "drops": [],
+    "phases": [
+      {
+        "hp": 560,
+        "name": "발드렌 공작",
+        "line": "나는 왕국을 구하려 했다."
+      },
+      {
+        "hp": 560,
+        "hpPct": 0.5,
+        "atkMult": 1.15,
+        "invuln": 1,
+        "line": "……늦었다. 이미…… 별이 깨어났다.",
+        "unlock": [
+          "whirlwind",
+          "curse_weaken"
+        ]
+      }
+    ]
+  },
+  "nyx": {
+    "id": "nyx",
+    "name": "황혼의 별 녹티스",
+    "kind": "boss",
+    "sprite": "u_karnon",
+    "portrait": null,
+    "level": 30,
+    "hp": 700,
+    "mp": 100,
+    "atk": 58,
+    "def": 30,
+    "agi": 20,
+    "mov": 4,
+    "moveType": "walk",
+    "weapon": {
+      "name": "황혼의 검",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "element": "dark"
+    },
+    "attackSkill": "dark_bolt",
+    "skills": [
+      "flame_wave",
+      "curse_weaken"
+    ],
+    "ai": "boss",
+    "size": 1.4,
+    "exp": 400,
+    "gold": 1500,
+    "drops": [],
+    "phases": [
+      {
+        "hp": 700,
+        "name": "녹티스 · 1페이즈",
+        "line": "검은 해가 강림한다."
+      },
+      {
+        "hp": 800,
+        "hpPct": 0.66,
+        "atkMult": 1.1,
+        "invuln": 1,
+        "line": "황혼이 하늘을 덮는다.",
+        "unlock": [
+          "flame_wave",
+          "curse_weaken"
+        ]
+      },
+      {
+        "hp": 900,
+        "hpPct": 0.33,
+        "atkMult": 1.2,
+        "invuln": 1,
+        "line": "그늘별은 영원하다!",
+        "unlock": [
+          "ember_roar"
+        ]
+      }
+    ]
   }
 }

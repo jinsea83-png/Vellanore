@@ -6,8 +6,22 @@ import { t, getLang, applyI18n } from '../i18n.js';
 
 const SPEAKER_PORTRAIT = {
   '리에나': 'riena', '니아': 'nia', '세라': 'sera', '아엘': 'ael', '촌장': 'elder', '카르논': 'karnon',
+  '레오날드': 'leonard', '에른': 'ern', '시엘': 'ciel',
   '{PLAYER}': 'arren'
 };
+
+// v0.3.0: 조건부 대사 — 합류 여부(requireRecruited / requireNotRecruited) · 호감도(requireBond)에 따라 줄을 건너뛴다.
+export function lineVisible(line, save) {
+  const s = save || {};
+  const rec = s.recruited || [];
+  if (line.requireRecruited && !rec.includes(line.requireRecruited)) return false;
+  if (line.requireNotRecruited && rec.includes(line.requireNotRecruited)) return false;
+  if (line.requireBond) {
+    const bonds = (s.ngPlusState && s.ngPlusState.companionBonds) || {};
+    for (const k in line.requireBond) if ((bonds[k] || 0) < line.requireBond[k]) return false;
+  }
+  return true;
+}
 const EMOTION_LABEL = { normal: '기본', happy: '기쁨', surprised: '놀람', angry: '분노', sad: '슬픔', resolve: '결의', flustered: '당황' };
 // 타자기 출력 간격(ms/자): 느림 ~75ms · 보통 ~35ms · 빠름 ~12ms · 즉시 0ms
 const CHAR_MS = [75, 35, 12, 0];
@@ -68,7 +82,7 @@ export function playDialogue(app, sceneId) {
     const slotWrap = { left: $('.dlg-slot-left'), right: $('.dlg-slot-right'), center: $('.dlg-slot-center') };
 
     app.showScreen('dialogue');
-    const lines = scene.lines || [];
+    const lines = (scene.lines || []).filter(l => lineVisible(l, app.save));
     let idx = 0, pageIdx = 0, pages = [''];
     let typing = false, typeTimer = null, typeDone = null;
     let autoOn = false, autoTimer = null;
@@ -260,8 +274,9 @@ export function playDialogue(app, sceneId) {
         b.addEventListener('click', (e) => {
           e.stopPropagation();
           waitingChoice = false;
-          if (c.flag) app.save.flags[c.flag] = true;
-          if (c.bond) app.save.flags.bond = (app.save.flags.bond || 0) + c.bond;
+          if (c.flag && app.save) app.save.flags[c.flag] = true;
+          if (c.bond && app.save) app.save.flags.bond = (app.save.flags.bond || 0) + c.bond;
+          if (c.set && app.save) { for (const k in c.set) app.save.flags[k] = c.set[k]; }
           choicesEl.classList.remove('show'); choicesEl.innerHTML = '';
           addLog(t('선택'), c.text);
           advance();

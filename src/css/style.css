@@ -620,3 +620,74 @@ body.phone #loading-tip { font-size: 22px; }
 /* 세로 폰 강제 가로(90° 회전)에서도 스플래시가 화면 전체를 꽉 채우도록 같이 회전 */
 body.force-landscape #app-splash { inset: auto; left: 50%; top: 50%; width: 100vh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
 body.splash-on #screen-loading .bg-bleed { visibility: hidden; }
+
+/* ================= v0.3.0 NG+ · 숨은 별 · 보물상자 UI ================= */
+.cmd-interact-btn {
+  position: absolute; left: 1064px; top: 348px; width: 200px; height: 40px; z-index: 5;
+  border-radius: 11px; border: 2px solid var(--gold-2); background: linear-gradient(180deg, #FBE7A8 0%, #F6D377 45%, #C98A1F 100%);
+  color: #3A2408; font-weight: 900; font-size: 19px; font-family: var(--font-serif);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45); white-space: nowrap;
+}
+.cmd-interact-btn[hidden] { display: none; }
+.cmd-interact-btn:active { transform: scale(0.96); }
+.cmd-interact-btn.seal { background: linear-gradient(180deg, #FFF0B8 0%, #FFD45C 45%, #C9962E 100%); }
+.cmd-interact-btn.purify { background: linear-gradient(180deg, #D8F1FF 0%, #8FD2F2 45%, #3F8FE0 100%); color: #102446; }
+.cmd-interact-btn.door { background: linear-gradient(180deg, #FBE7A8 0%, #D9A6FF 45%, #8A4FD8 100%); color: #22103A; }
+
+.hud-seals {
+  position: absolute; left: 16px; top: 100px; min-width: 300px; max-width: 500px; height: 44px; z-index: 3;
+  display: flex; align-items: center; gap: 8px; padding: 0 10px;
+  background: linear-gradient(180deg, rgba(24, 28, 58, 0.94) 0%, rgba(14, 18, 40, 0.94) 100%);
+  border: 2px solid var(--gold); border-radius: 11px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+.hud-seals[hidden] { display: none; }
+.hud-seals-icons { display: flex; align-items: center; gap: 5px; }
+.seal-chip { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; border: 2px solid #FFE08A; color: #FFE08A; background: #1E2B52; }
+.seal-chip.sealed { background: linear-gradient(180deg, #FFEAA8, #E0A020); color: #3A2408; box-shadow: 0 0 8px rgba(255, 212, 92, 0.85); }
+.seal-chip.corrupted { background: linear-gradient(180deg, #8A4FD8, #3B1E6E); color: #E3CCFF; border-color: #C79BFF; }
+.seal-chip.empty { opacity: 0.78; }
+.hud-eclipse { font-size: 15px; font-weight: 900; color: #FFB15C; white-space: nowrap; text-shadow: 0 1px 2px #000; }
+.hud-eclipse[hidden] { display: none; }
+.hud-eclipse.danger { color: #FF6B4A; }
+.hud-eclipse.negated { color: #9FE6FF; }
+
+.ngplus-badge {
+  display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 15px;
+  background: linear-gradient(180deg, #FBE7A8 0%, #F6D377 45%, #C98A1F 100%); color: #3A2408;
+  font-weight: 900; font-size: 16px; border: 2px solid #FFE9A8; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.ngplus-badge[hidden] { display: none; }
+.ngp-star { color: #7B3F00; }
+.ngp-medal { font-size: 13px; font-weight: 800; color: #4A2A06; }
+.wm-ngplus { position: absolute; left: 50%; transform: translateX(-50%); margin-top: 6px; z-index: 5; }
+
+.slot-badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
+.slot-ngp { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 10px; font-size: 13px; font-weight: 900; background: linear-gradient(180deg, #FBE7A8, #C98A1F); color: #3A2408; border: 1.5px solid #FFE9A8; }
+.slot-cleared { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 10px; font-size: 13px; font-weight: 900; background: #2B4474; color: #FFD45C; border: 1.5px solid #FFD45C; }
+
+.carry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.carry-box { border: 1.5px solid var(--gold); border-radius: 10px; background: rgba(251, 242, 222, 0.75); padding: 8px 10px; }
+.carry-box h4 { margin: 0 0 4px; font-size: 15px; color: var(--gold-3); }
+.carry-box .carry-line { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.carry-modes { display: flex; gap: 10px; }
+.carry-mode { flex: 1; border-radius: 10px; border: 2px solid var(--gold); background: linear-gradient(180deg, #FBF3E2, #E9D6AE); padding: 10px; text-align: left; color: var(--ink); cursor: pointer; }
+.carry-mode.on { border-color: #FFD45C; box-shadow: 0 0 0 2px #C98A1F, 0 0 12px rgba(255, 212, 92, 0.65); background: linear-gradient(180deg, #FFF0B8, #F6D377); }
+.carry-mode .cm-name { font-weight: 900; font-size: 18px; color: var(--navy); }
+.carry-mode .cm-desc { font-size: 13px; font-weight: 700; margin-top: 3px; }
+.slot-picks { display: flex; gap: 8px; }
+.slot-pick { flex: 1; height: 52px; border-radius: 10px; border: 2px solid var(--gold); background: #FBF3E2; font-weight: 900; color: var(--navy); font-size: 15px; cursor: pointer; }
+.slot-pick.on { background: linear-gradient(180deg, #FFF0B8, #F6D377); border-color: #FFD45C; box-shadow: 0 0 0 2px #C98A1F; }
+.slot-pick .sp-sub { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2, #6F6A5C); }
+
+.party-pager { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+.party-pager button { width: 44px; height: 34px; border-radius: 9px; border: 2px solid var(--gold); background: #FBF3E2; font-weight: 900; color: var(--navy); cursor: pointer; }
+.party-pager button.on { background: linear-gradient(180deg, #FFF0B8, #F6D377); border-color: #FFD45C; }
+.party-fly-badge { position: absolute; right: 4px; bottom: 4px; padding: 1px 6px; border-radius: 8px; font-size: 11px; font-weight: 900; background: linear-gradient(180deg, #B7F0C8, #4FCF8E); color: #0F3B27; border: 1.5px solid #2E8A5C; }
+.party-card { position: relative; }
+
+.ending-gallery { display: flex; gap: 10px; margin-top: 10px; }
+.ending-badge-card { flex: 1; border-radius: 10px; border: 2px solid var(--gold); background: rgba(251, 242, 222, 0.85); padding: 8px 10px; text-align: center; }
+.ending-badge-card.locked { filter: grayscale(0.8) brightness(0.9); opacity: 0.72; }
+.ending-badge-card .eb-code { font-size: 12px; font-weight: 900; color: var(--gold-3); letter-spacing: 0.6px; }
+.ending-badge-card .eb-name { font-size: 16px; font-weight: 900; color: var(--navy); font-family: var(--font-serif); }
+.ending-badge-card .eb-tag { display: inline-block; margin-top: 3px; padding: 1px 7px; border-radius: 8px; font-size: 11px; font-weight: 900; background: #2B4474; color: #FFD45C; }

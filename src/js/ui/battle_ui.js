@@ -10,6 +10,7 @@ import { computeStats, characterOf, expNeed } from '../unit.js';
 import { t, applyI18n } from '../i18n.js';
 import { TEXT_SIZE_MULT } from '../save.js';
 import { focusNextStageAfterClear } from './worldmap.js';
+import { refreshUnlocks, saveMeta, writeMeta } from '../save.js';
 import { playSkillFx, playSkillHitFx, triggerSkillHitstop, hasSkillFx } from '../skillfx.js';
 
 const SIDE_COLOR = { side: '#FFD45C', rear: '#FF9A4A', frontal: null };
@@ -105,6 +106,8 @@ export class BattleUI {
     });
     this.scene.syncUnits(this.battle.units);
     for (const u of this.battle.units) if (u.alive) this.scene.addUnit(u);
+    this.syncChests();
+    this.updateSealsHud();
 
     // HUD 초기화
     $('#hud-objective-text').textContent = t('승리 조건: {x}', { x: t(this.stage.win.text) });
@@ -168,7 +171,13 @@ export class BattleUI {
 
   destroy() {
     this.destroyed = true;
-    if (this.scene) { this.scene.stop(); }
+    if (this.scene) {
+      try { this.scene.stop(); } catch (e) { /* ignore */ }
+      if (!this.using2D && this.scene.dispose) { try { this.scene.dispose(); } catch (e) { /* ignore */ } }
+      this.scene = null;
+      if (this.app && this.app.currentScene === this.scene) this.app.currentScene = null;
+    }
+    if (this.app && this.app.currentScene) this.app.currentScene = null;
     if (this._inputAbort) this._inputAbort.abort();
     if (this._fxRaf) cancelAnimationFrame(this._fxRaf);
   }
@@ -294,6 +303,8 @@ export class BattleUI {
         }
       },
       onActHit: async (att, def, sk, res) => {
+        if (res.invuln) { this.floatText(def, t('무적'), '#BFD7FF', 22); this.audioSfx('miss'); await sleep(90); return; }
+        if (res.shield) { this.floatText(def, t('빙결의 벽'), '#9FE6FF', 22); this.audioSfx('magic_ice'); await sleep(90); return; }
         if (res.miss) {
           this.audioSfx('miss');
           this.floatText(def, t('회피!'), '#DCE6F5', 22);
@@ -348,14 +359,94 @@ export class BattleUI {
         toast(t('{name} 합류!', { name: this.dispName(unit) }));
         this.renderOrder();
       },
-      onBossPhase: async (unit, line, heal) => {
+      onBossPhase: async (unit, line, phaseName, phase, totalPhases, dlgScene) => {
         this.scene.shake(0.12, 420);
         this.audioSfx('flare');
         this.showBubble(unit, line || t('……아직이다!'));
-        this.floatText(unit, '+' + heal, '#7BF29A', 28);
-        toast(t('{name} 각성 — 페이즈 2!', { name: this.dispShort(unit) }));
+        if (typeof phaseName === 'number') {
+          // v0.2.9 기존 시그니처 (unit, line, heal)
+          this.floatText(unit, '+' + phaseName, '#7BF29A', 28);
+          toast(t('{name} 각성 — 페이즈 2!', { name: this.dispShort(unit) }));
+        } else {
+          if (phaseName) unit.phaseName = phaseName;
+          toast(t('{name} — 페이즈 {p}/{n}', { name: this.dispShort(unit), p: phase || unit.phase, n: totalPhases || unit.phases.length }));
+        }
         this.updateBossBar();
+        this.updateSealsHud();
         await sleep(500);
+      },
+      onBranch: async (tag, outcome) => {
+        if (outcome === 'saved') toast(t('2회차 분기 — {tag} 성공!', { tag }));
+        else if (outcome === 'cut') toast(t('2회차 분기 — {tag} 기존 진행', { tag }));
+        else if (outcome === 'fail') toast(t('증거가 부족해 공작이 입을 열지 않았습니다.'), 'warn');
+        this.updateBossBar();
+      },
+      onPedestal: async (ped, list) => {
+        this.updateSealsHud();
+        if (ped) {
+          this.audioSfx(ped.state === 'sealed' ? 'join' : 'error');
+          toast(ped.state === 'sealed' ? t('별의 좌대 {n} 봉인!', { n: ped.index + 1 }) : t('별의 좌대 {n} 잠식!', { n: ped.index + 1 }), ped.state === 'sealed' ? undefined : 'warn');
+        }
+      },
+      onEclipse: async (kind) => {
+        if (kind === 'strike') { this.scene.shake(0.16, 500); this.audioSfx('flare'); toast(t('황혼의 총식 — 전장에 어둠이 쏟아진다!'), 'warn'); }
+        else if (kind === 'negated') { this.audioSfx('victory'); toast(t('일곱 좌대 봉인 — 황혼의 총식 무효! 녹티스가 무방비 상태가 되었다.')); }
+        else if (kind === 'fail') { this.scene.shake(0.2, 600); toast(t('총식: 영원한 황혼 — 황혼이 모든 것을 삼켰다.'), 'warn'); }
+        this.updateSealsHud();
+        this.updateBossBar();
+        await sleep(320);
+      },
+      onEclipseCount: async (n) => { this.updateSealsHud(); },
+      onSupport: async (unit, name, kind) => {
+        this.audioSfx('buff');
+        this.floatText(unit, name, '#FFE08A', 24, false, 1);
+        this.scene.ringBurst(unit.x, unit.y, '#FFE08A', 1.4);
+        toast(t('{name} 서포트 — {sup}', { name: this.dispName(unit), sup: t(name) }));
+        this.updateStatusCard();
+        await sleep(220);
+      },
+      onRevive: async (unit) => {
+        if (this.scene.addUnit) { try { this.scene.addUnit(unit); await this.scene.animateSpawn(unit); } catch (e) { /* ignore */ } }
+        toast(t('불씨의 재생 — {name} 부활!', { name: this.dispName(unit) }));
+        this.renderOrder();
+      },
+      onDoorOpen: async (door, opened, total) => {
+        this.audioSfx('ui_ok');
+        this.scene.ringBurst(door.x, door.y, '#FFD45C', 1.2);
+        toast(t('봉인문 개방 ({a}/{b})', { a: opened, b: total }));
+        this.updateBossBar();
+        await sleep(160);
+      },
+      onTerrainChange: async (tiles, ch) => {
+        if (tiles && tiles.length) {
+          for (const [x, y] of tiles) this.scene.ringBurst(x, y, ch === 'i' ? '#7FD3FF' : '#FFB15C', 0.9);
+        }
+      },
+      onChestOpen: async (chest, loot, unit) => {
+        this.audioSfx('item');
+        if (this.scene.setChestOpened) this.scene.setChestOpened(chest.id, true);
+        const parts = Object.entries(loot.items).map(([id, n]) => {
+          const d = this.app.data.items.consumables[id] || this.app.data.items.equipment[id] || this.app.data.items.keyItems[id];
+          return `${t(d ? d.name : id)} ×${n}`;
+        });
+        if (loot.gold) parts.push(t('금화 {n}', { n: loot.gold }));
+        const txt = parts.join(' · ') || t('빈 상자');
+        this.showBubble(unit, t('보물상자!'), 1800);
+        this.floatText(unit, t('보물상자!'), '#FFD45C', 24, true, 1);
+        toast(t('보물상자 획득 — {items}', { items: txt }));
+        this.openChestPopup(chest, loot, txt);
+      },
+      onChestRevert: async (pc) => {
+        if (this.scene.setChestOpened) this.scene.setChestOpened(pc.chestId, false);
+        toast(t('이동 취소 — 보물상자를 닫았습니다.'));
+      },
+      onChestCommitted: async (pc) => {
+        if (this.app.saveAuto) this.app.saveAuto();
+      },
+      onChestState: (chest) => { if (this.scene.setChestOpened) this.scene.setChestOpened(chest.id, chest.opened); },
+      onUnitAdded: async (unit) => {
+        if (this.scene && unit.alive) this.scene.addUnit(unit);
+        this.renderOrder();
       },
       onDialogue: async (sceneId) => {
         this.scene.stop();
@@ -381,6 +472,52 @@ export class BattleUI {
   audioSfx(n) {
     if (typeof n === 'string' && n.startsWith('sk:')) { this.app.audio.sfxSkill(n.slice(3)); return; }
     this.app.audio.sfx(n);
+  }
+
+  syncChests() {
+    if (!this.scene || !this.scene.setChests) return;
+    this.scene.setChests(this.battle ? this.battle.chests : (this.stage.chests || []));
+  }
+
+  // 보물상자 획득 팝업 (자동 획득 — 이동 직후 표시, 되돌리기 시 닫힘 안내)
+  openChestPopup(chest, loot, txt) {
+    const old = document.getElementById('chest-popup');
+    if (old) old.remove();
+    const el = h('div', { id: 'chest-popup', class: 'chest-popup', 'data-ui': 'chest-popup' }, [
+      h('div', { class: 'cp-title', text: t('보물상자 획득!') }),
+      h('div', { class: 'cp-items', text: txt }),
+      h('div', { class: 'cp-hint', text: t('되돌리기 시 획득이 취소됩니다') })
+    ]);
+    el.style.cssText = 'position:absolute;left:50%;top:150px;transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:12px;background:linear-gradient(180deg,rgba(30,48,88,0.97),rgba(21,35,63,0.97));border:2px solid #FFD45C;color:#FFF6E0;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,0.5);pointer-events:none;';
+    el.querySelector('.cp-title').style.cssText = 'font-weight:900;font-size:19px;color:#FFD45C;';
+    el.querySelector('.cp-items').style.cssText = 'font-weight:800;font-size:16px;margin-top:2px;';
+    el.querySelector('.cp-hint').style.cssText = 'font-size:12px;color:#B9C7E2;margin-top:2px;';
+    ($('#battle-hud') || document.body).appendChild(el);
+    clearTimeout(this._chestPopupTimer);
+    this._chestPopupTimer = setTimeout(() => { try { el.remove(); } catch (e) { /* */ } }, 2600);
+  }
+
+  updateSealsHud() {
+    const wrap = $('#hud-seals');
+    if (!wrap || !this.battle) return;
+    const g = this.battle.gimmick || {};
+    const peds = this.battle.pedestals || [];
+    const show = (g.type === 'pedestals' || g.type === 'radiance') && peds.length > 0;
+    wrap.hidden = !show;
+    const icons = $('#hud-seals-icons');
+    if (!show) return;
+    icons.innerHTML = '';
+    peds.forEach((p, i) => {
+      const cls = p.state === 'sealed' ? 'sealed' : (p.state === 'corrupted' ? 'corrupted' : 'empty');
+      icons.appendChild(h('span', { class: 'seal-chip ' + cls, 'data-seal': String(i), title: t('별의 좌대 {n}', { n: i + 1 }), text: String(i + 1) }));
+    });
+    const ec = $('#hud-eclipse');
+    if (ec) {
+      if (this.battle.eclipseNegated) { ec.hidden = false; ec.className = 'hud-eclipse negated'; ec.textContent = t('총식 무효 · 무방비'); }
+      else if (this.battle.eclipseCount !== null) { ec.hidden = false; ec.className = 'hud-eclipse danger'; ec.textContent = t('총식: 영원한 황혼 {n}턴', { n: Math.max(0, this.battle.eclipseCount) }); }
+      else if (g.type === 'radiance') { ec.hidden = false; ec.className = 'hud-eclipse'; ec.textContent = t('성광 좌대 {a}/{b}', { a: peds.filter(p => { const u = this.battle.units.find(x => x.alive && x.team === 'ally' && !x.isNpc && x.x === p.x && x.y === p.y); return !!u; }).length, b: g.need || 3 }); }
+      else { ec.hidden = true; ec.textContent = ''; }
+    }
   }
 
   // ===================== 모드 전환 =====================
@@ -506,6 +643,25 @@ export class BattleUI {
     this.updateCmds();
   }
 
+  // v0.3.0: 별의 좌대 봉인/정화 · 봉인문 열기
+  async doInteractAction() {
+    if (!this.isMyTurn() || this.busy) return;
+    const u = this.active;
+    const act = this.battle.interactableFor(u);
+    if (!act) return;
+    this.busy = true;
+    this.scene.clearOverlays(); this.hideSub(); this.hidePrompt();
+    try {
+      await this.battle.doInteract(u, act);
+      this.updateSealsHud();
+      this.updateBossBar();
+      this.updateStatusCard();
+      await sleep(160);
+    } finally { this.busy = false; }
+    if (this.battle.ended) return;
+    this.finishUnitTurn();
+  }
+
   cancelMode() {
     if (this.busy) return;
     if (this.mode === 'attack' || this.mode === 'skill' || this.mode === 'item') {
@@ -577,8 +733,14 @@ export class BattleUI {
     const atkTargets = candidateTiles(this.battle, u, basic);
     if (!atkTargets.length) btns.attack.classList.add('disabled');
     // 마법
-    const skills = (u.skills || []).map(id => this.app.data.skills[id]).filter(Boolean);
+    const skills = (u.skills || []).map(id => this.app.data.skills[id]).filter(Boolean).filter(s => s.kind !== 'passive');
     if (!skills.length) btns.magic.classList.add('disabled');
+    const ib = $('#cmd-interact');
+    if (ib) {
+      const act = (u && my) ? this.battle.interactableFor(u) : null;
+      ib.hidden = !act;
+      if (act) { ib.textContent = t(act.label); ib.dataset.kind = act.kind; ib.className = 'cmd-interact-btn ' + act.kind; }
+    }
     // 도구
     const items = this.consumableList();
     if (!items.length) btns.item.classList.add('disabled');
@@ -618,7 +780,7 @@ export class BattleUI {
     const head = h('div', { class: 'sub-head' }, [h('span', { text: t('스킬 · MP {cur}/{max}', { cur: u.mp, max: u.maxMp }) }), h('button', { class: 'sub-close', 'data-ui': 'sub-close', 'data-interactive': '1', text: '✕', onclick: () => this.cancelMode() })]);
     sub.appendChild(head);
     const list = h('div', { class: 'sub-list' });
-    const skills = (u.skills || []).map(id => this.app.data.skills[id]).filter(Boolean).filter(s => s.id !== u.attackSkill);
+    const skills = (u.skills || []).map(id => this.app.data.skills[id]).filter(Boolean).filter(s => s.kind !== 'passive' && s.id !== u.attackSkill);
     if (!skills.length) list.appendChild(h('div', { class: 'sub-tip', text: t('사용할 수 있는 스킬이 없습니다.') }));
     for (const sk of skills) {
       const lack = (sk.mp || 0) > u.mp;
@@ -794,6 +956,8 @@ export class BattleUI {
       if (!this.isMyTurn()) return;
       this.undoMove();
     }, sig);
+    const ib = $('#cmd-interact');
+    if (ib) ib.addEventListener('click', () => { this.doInteractAction(); }, sig);
     $('#cmd-wait').addEventListener('click', async () => {
       if (!this.isMyTurn()) return;
       const u = this.active;
@@ -1032,6 +1196,7 @@ export class BattleUI {
     const terrName = t(terr.short || terr.name || '—');
     const parts = [t('지형 보너스 {v}% 방어', { v: (terr.def >= 0 ? '+' : '') + terr.def }), t(u.moveTypeName || '도보'), t('이동 {n}', { n: u.mov })];
     if (u.guarding) parts.push(t('방어 자세'));
+    if (u.flyingTurns > 0 || (u.statuses && u.statuses.some(s2 => s2.type === 'fly'))) parts.push(t('비행'));
     if (u.statuses && u.statuses.length) parts.push(...u.statuses.map(s => t({ weaken: '약화', def_up: '방어↑', atk_up: '공격↑', evade_up: '회피↑', taunt: '도발', def_down: '방어↓' }[s.type] || s.type)));
     const el = $('#hud-terrain');
     el.textContent = parts.join(' · ');
@@ -1072,8 +1237,11 @@ export class BattleUI {
     const el = $('#hud-boss');
     if (!boss) { el.hidden = true; return; }
     el.hidden = false;
-    $('#hud-boss-name').textContent = t('보스 · {name}', { name: t(boss.name) });
-    $('#hud-boss-phase').textContent = boss.phase >= 2 ? t('페이즈 2 · 격노') : t('페이즈 1');
+    $('#hud-boss-name').textContent = t('보스 · {name}', { name: t(boss.phaseName || boss.name) });
+    const total = boss.phases ? boss.phases.length : 2;
+    let phTxt = boss.phase >= 2 ? t('페이즈 {p}/{n}', { p: boss.phase, n: total }) : t('페이즈 1/{n}', { n: total });
+    if (this.battle.isInvulnerable(boss)) phTxt += ' · ' + t('무적');
+    $('#hud-boss-phase').textContent = phTxt;
     const pct = clamp(boss.hp / boss.maxHp * 100, 0, 100);
     $('#hud-boss-fill').style.width = pct + '%';
     $('#hud-boss-hp').textContent = boss.alive ? `${boss.hp} / ${boss.maxHp}` : t('격파');
@@ -1185,27 +1353,66 @@ export class BattleUI {
     if (result === 'victory') {
       app.audio.playBgm('ending');
       app.audio.sfx('victory');
-      // 합류 적용(전투 중 합류 포함)
+      // 합류 적용(전투 중 합류 포함) — v0.3.0: 분기 합류(카르논·에른·레오날드) + 4-2 시엘
+      const save = app.save;
       const joins = [];
       const joinList = [];
       if (this.stageId === '1-1') joinList.push('nia');
       if (this.stageId === '1-2') joinList.push('ael');
       if (this.stageId === '1-3') joinList.push('sera');
+      if (this.stageId === '4-2') joinList.push('ciel');
+      if (this.stageId === '1-3' && save.ngPlus && save.flags.ch1_3_karnon_saved) joinList.push('karnon');
+      if (this.stageId === '3-3' && save.ngPlus && save.flags.ch3_3_ern_saved) joinList.push('ern');
+      if (this.stageId === '3-5' && save.ngPlus && save.flags.ch3_5_leonard_rescued) joinList.push('leonard');
       for (const j of joinList) if (applyJoin(app, j)) joins.push(j);
       for (const j of (this.battle.joined || [])) if (!joinList.includes(j) && applyJoin(app, j)) joins.push(j);
+      // 분기 보상 핵심 아이템 (B1 카르논의 반지 · B2 비밀 수로의 열쇠 · B3 공작의 인장 지도)
+      if (this.stageId === '1-3' && save.ngPlus && save.flags.ch1_3_karnon_saved && joins.includes('karnon')) {
+        save.flags.keyItems.karnon_ring = (save.flags.keyItems.karnon_ring || 0) + 1;
+      }
+      if (this.stageId === '3-5' && save.ngPlus && save.flags.ch3_5_leonard_rescued) {
+        save.flags.keyItems.sewer_key = (save.flags.keyItems.sewer_key || 0) + 1;
+      }
+      if (this.stageId === '4-4' && save.ngPlus && save.flags.ch4_4_valdren_exposed) {
+        save.flags.keyItems.valdren_map = (save.flags.keyItems.valdren_map || 0) + 1;
+      }
       const rewards = this.battle.settleRewards();
       this.rewards = rewards; this.joins = joins;
       // 진행 저장
-      const save = app.save;
       const firstClear = !save.clearedStages.includes(this.stageId);
       if (firstClear) {
         save.clearedStages.push(this.stageId);
-        const order = ['P', '1-1', '1-2', '1-3'];
-        const i = order.indexOf(this.stageId);
-        if (i >= 0 && i + 1 < order.length && !save.unlockedStages.includes(order[i + 1])) save.unlockedStages.push(order[i + 1]);
-        save.chapter = 1;
+        // 인장 획득
+        if (this.stage.sealOnClear) {
+          for (const sl of [].concat(this.stage.sealOnClear)) {
+            if (!save.flags.seals.includes(sl)) save.flags.seals.push(sl);
+            if (String(this.stageId).startsWith('H') && save.ngPlusState && save.ngPlusState.hiddenStages) {
+              if (!save.ngPlusState.hiddenStages.seals.includes(sl)) save.ngPlusState.hiddenStages.seals.push(sl);
+            }
+          }
+        }
+        if (String(this.stageId).startsWith('H') && save.ngPlusState && save.ngPlusState.hiddenStages) {
+          if (!save.ngPlusState.hiddenStages.cleared.includes(this.stageId)) save.ngPlusState.hiddenStages.cleared.push(this.stageId);
+        }
+        // 엔딩 등록 · 메타 갱신
+        if (this.stageId === '4-5' || this.stageId === 'H5') {
+          const m = saveMeta();
+          m.cleared = true; m.clearCount = (m.clearCount || 0) + 1; m.ngPlusUnlocked = true;
+          const ec = this.stageId === 'H5' ? 'oath' : (save.ngPlus ? 'dusk' : 'dawn');
+          if (!m.endings.includes(ec)) m.endings.push(ec);
+          writeMeta(m);
+          if (save.ngPlusState) {
+            if (!save.ngPlusState.endings.includes(ec)) save.ngPlusState.endings.push(ec);
+          }
+        }
+        if (String(this.stageId).startsWith('H') && save.ngPlusState && save.ngPlusState.hiddenStages && !save.ngPlusState.hiddenStages.cleared.length) {
+          /* noop */
+        }
+        refreshUnlocks(save, app.data);
+        const ch = app.data.chapters.chapters.find(c => (c.stages || []).includes(this.stageId));
+        if (ch && ch.id !== 'hidden') save.chapter = ch.id;
       }
-      const nextStage = save.unlockedStages.find(s => !save.clearedStages.includes(s)) || this.stageId;
+      const nextStage = save.unlockedStages.find(s2 => !save.clearedStages.includes(s2)) || this.stageId;
       save.stageNext = nextStage;
       if (app.flushPlayTime) app.flushPlayTime();
       if (app.saveAuto) app.saveAuto();
@@ -1292,12 +1499,29 @@ export class BattleUI {
   async afterVictory(firstClear) {
     const app = this.app;
     const stage = this.stage;
+    const save = app.save;
     // v2.5: 클리어 후 월드맵 복귀 시 방금 깬 스테이지가 아니라 다음 해금 스테이지로 커서 자동 이동
     focusNextStageAfterClear(app, this.stageId);
-    if (firstClear && stage.post) {
-      const end = await this.playPostDialogue(stage.post);
+    let postScene = stage.post;
+    if (save.ngPlus) {
+      if (this.stageId === '1-3' && save.flags.ch1_3_karnon_saved) postScene = 'nv_ch1_3_post';
+      else if (this.stageId === '3-3' && save.flags.ch3_3_ern_saved) postScene = 'nv_ch3_3_post';
+      else if (this.stageId === '3-5' && save.flags.ch3_5_leonard_rescued) postScene = 'nv_ch3_5_post';
+      else if (this.stageId === '4-4' && save.flags.ch4_4_valdren_exposed) postScene = 'nv_ch4_4_post';
+      else if (this.stageId === '4-2') postScene = 'nv_ch4_2_post';
+    }
+    if (firstClear && postScene) {
+      const end = await this.playPostDialogue(postScene);
       if (this.destroyed) return;
-      if (end && end.type === 'ending') { app.showEnding(); return; }
+      if (this.stageId === 'H4' && save.ngPlus) {
+        await this.playPostDialogue('nv_seven_seals');
+        if (this.destroyed) return;
+      }
+      if (end && end.type === 'ending') {
+        const code = this.stageId === 'H5' ? 'oath' : (this.stageId === '4-5' ? (save.ngPlus ? 'dusk' : 'dawn') : null);
+        app.showEnding(code);
+        return;
+      }
     }
     app.goWorldmap();
   }
@@ -1326,8 +1550,14 @@ function appplayTime(app) { return (app.playTimeBase || 0) + (performance.now() 
 const DEFAULT_EQUIP = {
   nia: { weapon: 'short_bow', armor: 'hunter_garb', accessory: null, crest: null },
   sera: { weapon: 'oak_staff', armor: 'mage_cloak', accessory: null, crest: null },
-  ael: { weapon: 'sky_spear', armor: 'feather_mail', accessory: null, crest: null }
+  ael: { weapon: 'sky_spear', armor: 'feather_mail', accessory: null, crest: null },
+  karnon: { weapon: 'ash_greatsword', armor: 'cinder_plate', accessory: 'ember_sigil', crest: null },
+  leonard: { weapon: 'royal_rapier', armor: 'royal_cloak', accessory: null, crest: 'royal_crest' },
+  ern: { weapon: 'frost_spear', armor: 'frost_plate', accessory: 'frost_shard', crest: null },
+  ciel: { weapon: 'griffon_lance', armor: null, accessory: 'griffon_saddle', crest: 'wind_plume' }
 };
+// NG+ 추가 동료 4인 합류 고정 레벨 (파티 평균이 더 높으면 파티 평균, 최대 30)
+const JOIN_LEVEL = { karnon: 4, ern: 18, leonard: 21, ciel: 24 };
 
 export function applyJoin(app, charId) {
   const save = app.save;
@@ -1337,10 +1567,12 @@ export function applyJoin(app, charId) {
   const avg = Math.max(1, Math.round(levels.reduce((a, b) => a + b, 0) / Math.max(1, levels.length)));
   const ch = data.classes.characters[charId];
   const cls = data.classes.base[ch.classId];
-  const member = { id: charId, classId: ch.classId, advancedId: null, level: avg, exp: 0, skills: [] };
+  const fixed = JOIN_LEVEL[charId];
+  const joinLv = fixed ? Math.min(Math.max(fixed, avg), 30) : avg;
+  const member = { id: charId, classId: ch.classId, advancedId: null, level: joinLv, exp: 0, skills: [] };
   (cls.skills || []).forEach((sid, idx) => {
     const need = (cls.skillLevels && cls.skillLevels[idx]) || 1;
-    if (avg >= need) member.skills.push(sid);
+    if (joinLv >= need) member.skills.push(sid);
   });
   save.party[charId] = member;
   save.recruited = save.recruited || [];

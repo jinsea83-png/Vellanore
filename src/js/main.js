@@ -1,7 +1,7 @@
 // 《벨라노어 연대기 (VELLANOR)》 — 진입점
 import DATA from './data_bundle.js';
-import { $, $$, h, assetUrl, clamp, sleep, formatPlayTime, formatDate, ELEMENTS, escapeHtml, clientToLogical } from './util.js';
-import { initStorage, loadSettings, saveSettings, listSlots, loadSlot, writeSlot, deleteSlot, newSave, getItem, setItem, TEXT_SIZE_MULT } from './save.js';
+import { $, $$, h, assetUrl, clamp, sleep, formatPlayTime, formatDate, ELEMENTS, escapeHtml, clientToLogical, pickJosa } from './util.js';
+import { initStorage, loadSettings, saveSettings, listSlots, loadSlot, writeSlot, deleteSlot, newSave, getItem, setItem, TEXT_SIZE_MULT, isClearedSave, createNgPlusSave, saveMeta, writeMeta, endingFor } from './save.js';
 import { t, setLang, applyI18n } from './i18n.js';
 import { audio } from './audio.js';
 import { openModal, closeModal, closeTopModal, closeAllModals, modalCount, toast } from './ui/modal.js';
@@ -41,6 +41,7 @@ app.playSkillFx = (skillId, caster, target, info, scene, opts) => playSkillFx(sc
 app.playSkillHitFx = (skillId, def, res, scene) => playSkillHitFx(scene || app.currentScene, skillId, def, res);
 app.playDialogue = (sceneId) => playDialogue(app, sceneId); // QA·디버그용 공개
 app.clientToLogical = clientToLogical;
+app.t = t; app.pickJosa = pickJosa; app.setLang = setLang;
 
 app.applyTextSizeVar = function () {
   document.documentElement.style.setProperty('--text-size', String(TEXT_SIZE_MULT[app.settings.textSize] || TEXT_SIZE_MULT.normal));
@@ -135,11 +136,12 @@ try {
 function assetList() {
   const list = ['assets/title.webp', 'assets/loading.webp', 'assets/map.webp'];
   for (const b of ['bg_village_morning', 'bg_wheatfield', 'bg_meadow', 'bg_forest_path', 'bg_village_gate', 'bg_village_fire', 'bg_shrine', 'bg_hall']) list.push(`assets/bg/${b}.webp`);
-  for (const ch of ['arren', 'riena', 'nia', 'sera', 'ael', 'elder', 'karnon']) {
+  for (const ch of ['arren', 'riena', 'nia', 'sera', 'ael', 'elder', 'karnon', 'leonard', 'ern', 'ciel']) {
     for (const em of ['normal', 'happy', 'surprised', 'angry', 'sad', 'resolve', 'flustered']) list.push(`assets/portraits/${ch}_${em}.webp`);
   }
-  for (const u of ['u_arren', 'u_riena', 'u_sera', 'u_nia', 'u_ael', 'u_goblin', 'u_scout', 'u_archer_enemy', 'u_bandit', 'u_wolf', 'u_bandit_boss', 'u_darkknight', 'u_shaman', 'u_karnon', 'u_harpy']) list.push(`assets/units/${u}.webp`);
-  for (const p of ['prop_tree', 'prop_tree2', 'prop_house', 'prop_warehouse', 'prop_cart', 'prop_bush', 'prop_rock']) list.push(`assets/props/${p}.webp`);
+  for (const u of ['u_arren', 'u_riena', 'u_sera', 'u_nia', 'u_ael', 'u_goblin', 'u_scout', 'u_archer_enemy', 'u_bandit', 'u_wolf', 'u_bandit_boss', 'u_darkknight', 'u_shaman', 'u_karnon', 'u_harpy', 'u_leonard', 'u_ern', 'u_ciel']) list.push(`assets/units/${u}.webp`);
+  for (const p of ['prop_tree', 'prop_tree2', 'prop_house', 'prop_warehouse', 'prop_cart', 'prop_bush', 'prop_rock', 'prop_chest_closed', 'prop_chest_open']) list.push(`assets/props/${p}.webp`);
+  for (const b of ['bg_dawn_altar']) list.push(`assets/bg/${b}.webp`);
   for (const tx of ['tex_grass', 'tex_dirt', 'tex_wheat', 'tex_stone', 'tex_water', 'tex_bridge', 'tex_stonewall', 'tex_cliff_side', 'tex_grass_dark']) list.push(`assets/tex/${tx}.webp`);
   return list;
 }
@@ -209,16 +211,23 @@ function openSlotsModal(mode) {
   const slots = listSlots();
   for (const s of slots) {
     const sum = slotSummary(s);
+    const cleared = !!(s.data && isClearedSave(s.data));
+    const ngp = !!(s.data && s.data.ngPlus);
+    const badges = [];
+    if (cleared) badges.push(h('span', { class: 'slot-cleared', 'data-ui': 'slot-cleared-' + s.index, text: t('1회차 클리어') }));
+    if (ngp) badges.push(h('span', { class: 'slot-ngp', 'data-ui': 'slot-ngp-' + s.index, text: `${t('2회차')}${s.data.ngPlusCount > 1 ? ' ×' + s.data.ngPlusCount : ''}` }));
+    if (cleared && s.data.ngPlusState && s.data.ngPlusState.medalCount) badges.push(h('span', { class: 'slot-ngp', 'data-ui': 'slot-medal-' + s.index, text: t('메달 ×{n}', { n: s.data.ngPlusState.medalCount }) }));
     const card = h('div', { class: 'slot-card' + (app.slotIndex === s.index ? ' selected' : ''), 'data-ui': 'slot-' + s.index, 'data-anchor': 'C' }, [
       h('div', { class: 'slot-no', text: t('슬롯 {n}', { n: s.index }) }),
       h('div', { class: 'slot-info', html: sum ? `
         <div><b>${escapeHtml(sum.name)}</b> · ${escapeHtml(sum.difficulty)}</div>
         <div>${escapeHtml(sum.stage)}</div>
-        <div>${t('주인공 Lv {lv} · 클리어 {c}/4', { lv: sum.level, c: sum.cleared })}</div>
+        <div>${t('주인공 Lv {lv} · 클리어 {c}/{total}', { lv: sum.level, c: sum.cleared, total: 25 })}</div>
         <div class="muted">${t('플레이 {time}', { time: sum.playTime })}</div>
         <div class="muted">${sum.savedAt}</div>
       ` : (s.corrupt ? `<div class="muted">${t('손상된 세이브')}</div>` : `<div class="muted">${t('빈 슬롯')}</div><div class="muted">${t('새 게임을 시작할 수 있어요.')}</div>`) })
     ]);
+    if (badges.length) card.insertBefore(h('div', { class: 'slot-badges' }, badges), card.querySelector('.slot-info'));
     const acts = h('div', { class: 'slot-actions' });
     if (mode === 'new') {
       const b = h('button', { class: 'btn btn-gold slot-btn', 'data-ui': 'slot-pick-' + s.index, 'data-interactive': '1', text: sum ? t('덮어쓰기') : t('새 게임') });
@@ -240,6 +249,11 @@ function openSlotsModal(mode) {
         });
       });
       acts.appendChild(load); acts.appendChild(del);
+      if (cleared) {
+        const ng = h('button', { class: 'btn btn-gold slot-btn slot-ngplus-btn', 'data-ui': 'slot-ngplus-' + s.index, 'data-interactive': '1', text: t('2회차 시작') });
+        ng.addEventListener('click', () => { audio.sfx('ui_ok'); openNgPlusModal(s.index, s.data); });
+        acts.appendChild(ng);
+      }
     }
     card.appendChild(acts);
     grid.appendChild(card);
@@ -334,6 +348,121 @@ function startNewGame(slotIndex, name, difficulty) {
   }, 620);
 }
 
+// ---------- v0.3.0: 2회차(NG+) 시작 — 승계 모달 ----------
+function openNgPlusModal(sourceSlot, srcData) {
+  let levelMode = 'keep';
+  let targetSlot = null;
+  const slots = listSlots();
+  // 빈 슬롯 우선 선택
+  const empty = slots.find(sl => !sl.data);
+  targetSlot = empty ? empty.index : 1;
+  const meta = saveMeta();
+  const nps = srcData.ngPlusState || { medalCount: 0, mastery: {} };
+  const masteryCount = Object.values(nps.mastery || {}).reduce((a, c) => a + Object.keys(c).length, 0);
+  const codexCount = Object.keys(srcData.codex || {}).length;
+  const equipCount = Object.values(srcData.inventory.equip || {}).reduce((a, eq) => a + Object.values(eq || {}).filter(Boolean).length, 0);
+  const invCount = Object.values(srcData.inventory.items || {}).reduce((a, n) => a + n, 0);
+  const endingNames = { dawn: t('해가 머무는 언덕'), dusk: t('남은 네 별'), oath: t('일곱 별의 서약') };
+  const endings = (meta.endings || []).filter(e => endingNames[e]).map(e => endingNames[e]).join(' · ') || t('없음');
+
+  const summary = h('div', { class: 'carry-grid' }, [
+    h('div', { class: 'carry-box' }, [h('h4', { text: t('승계 항목') }),
+      h('div', { class: 'carry-line', html: `${escapeHtml(t('금화'))}: <b>${(srcData.inventory.gold || 0).toLocaleString('ko-KR')}</b><br>${escapeHtml(t('장비'))}: <b>${equipCount}</b> · ${escapeHtml(t('인벤토리'))}: <b>${invCount}</b><br>${escapeHtml(t('도감'))}: <b>${codexCount}</b> · ${escapeHtml(t('스킬 숙련'))}: <b>${masteryCount}</b><br>${escapeHtml(t('엔딩'))}: ${escapeHtml(endings)}` })
+    ]),
+    h('div', { class: 'carry-box' }, [h('h4', { text: t('초기화 항목 · 별의 서약 메달') }),
+      h('div', { class: 'carry-line', html: `${escapeHtml(t('인장 · 스테이지 진행 · 스토리 플래그 · 동료 합류 초기화'))}<br>${escapeHtml(t('전직의 서'))}: <b>${srcData.flags.classScroll || 0}</b> ${escapeHtml(t('보존'))}<br>${escapeHtml(t('별의 서약 메달'))}: <b>×${Math.max(1, nps.medalCount || 0) + 1}</b> ${escapeHtml(t('(클리어 1 + 2회차 시작 1)'))}<br>${escapeHtml(t('전직 해금 Lv 10 → 8'))}` })
+    ])
+  ]);
+
+  const modeWrap = h('div', { class: 'carry-modes' });
+  function renderModes() {
+    modeWrap.innerHTML = '';
+    const defs = [
+      { id: 'keep', name: t('레벨 유지'), desc: t('Lv·EXP·전직 상태를 그대로 이어받습니다. (1회차 Lv 30 유지, 상한 Lv 40 확장)') },
+      { id: 'reset', name: t('레벨 초기화'), desc: t('Lv 1 · 1단계 견습으로 복귀합니다. 해금 이력·전직의 서·장비는 보존됩니다.') }
+    ];
+    for (const d of defs) {
+      const b = h('button', { class: 'carry-mode' + (levelMode === d.id ? ' on' : ''), 'data-ui': 'carry-mode-' + d.id, 'data-interactive': '1' }, [
+        h('div', { class: 'cm-name', text: d.name }),
+        h('div', { class: 'cm-desc', text: d.desc })
+      ]);
+      b.addEventListener('click', () => { levelMode = d.id; audio.sfx('select'); renderModes(); });
+      modeWrap.appendChild(b);
+    }
+  }
+  renderModes();
+
+  const slotWrap = h('div', { class: 'slot-picks' });
+  function renderSlots() {
+    slotWrap.innerHTML = '';
+    for (const sl of slots) {
+      const sum = slotSummary(sl);
+      const sub = sum ? `${sum.name} · Lv ${sum.level}` : t('빈 슬롯');
+      const b = h('button', { class: 'slot-pick' + (targetSlot === sl.index ? ' on' : ''), 'data-ui': 'carry-slot-' + sl.index, 'data-interactive': '1' }, [
+        h('span', { text: t('슬롯 {n}', { n: sl.index }) }),
+        h('span', { class: 'sp-sub', text: sub })
+      ]);
+      b.addEventListener('click', () => { targetSlot = sl.index; audio.sfx('select'); renderSlots(); });
+      slotWrap.appendChild(b);
+    }
+  }
+  renderSlots();
+
+  const startBtn = h('button', { class: 'btn btn-gold', style: { width: '240px' }, 'data-ui': 'carry-start', 'data-interactive': '1', text: t('2회차 시작') });
+  startBtn.addEventListener('click', () => {
+    const tgt = slots.find(sl => sl.index === targetSlot);
+    const go = () => { audio.sfx('ui_ok'); closeAllModals(); startNgPlusGame(targetSlot, sourceSlot, srcData, levelMode); };
+    if (tgt && tgt.data) {
+      openConfirm(t('이 슬롯을 덮어쓸까요?'), t('슬롯 {n}의 기존 기록({name})은 .bak 으로 백업됩니다.', { n: targetSlot, name: slotSummary(tgt).name }), go);
+    } else go();
+  });
+
+  const panel = h('div', { class: 'panel carry-panel', 'data-ui': 'carry-panel', 'data-anchor': 'C', style: { width: '860px', height: '600px' } }, [
+    h('div', { class: 'panel-header' }, [h('span', { text: t('2회차 시작 — 승계 설정 (원본 슬롯 {n})', { n: sourceSlot }) }),
+      h('button', { class: 'icon-btn modal-close', 'data-ui': 'carry-close', 'data-interactive': '1', text: '✕', onclick: () => closeModal() })]),
+    h('div', { class: 'modal-body', style: { bottom: '76px' } }, [
+      h('div', { class: 'cm-info', text: t('1회차 클리어 데이터를 이어받아 2회차를 시작합니다. 레벨 처리 방식을 고르세요.') }),
+      summary,
+      h('div', { class: 'cm-info', style: { marginTop: '8px' }, text: t('레벨 처리') }),
+      modeWrap,
+      h('div', { class: 'cm-info', style: { marginTop: '8px' }, text: t('저장 슬롯 선택 — 1회차 클리어 슬롯은 덮어쓰지 않는 것을 권장합니다.') }),
+      slotWrap
+    ]),
+    h('div', { class: 'settings-foot' }, [
+      h('button', { class: 'btn btn-navy', style: { width: '170px' }, 'data-ui': 'carry-cancel', text: t('취소'), onclick: () => closeModal() }),
+      startBtn
+    ])
+  ]);
+  openModal(panel);
+}
+
+function startNgPlusGame(targetSlot, sourceSlot, srcData, levelMode) {
+  const ng = createNgPlusSave(srcData, { levelMode, sourceSlot });
+  app.slotIndex = targetSlot;
+  app.save = ng;
+  app.dialogueLog = [];
+  app.playTimeBase = 0;
+  app.sessionStart = performance.now();
+  writeSlot(targetSlot, ng);
+  // 메타 기록
+  const m = saveMeta();
+  m.ngPlusUnlocked = true;
+  m.ngPlusHistory = Array.isArray(m.ngPlusHistory) ? m.ngPlusHistory : [];
+  m.ngPlusHistory.push({ at: new Date().toISOString(), sourceSlot, targetSlot, levelMode, count: ng.ngPlusCount });
+  for (const e of ng.ngPlusState.endings) if (!m.endings.includes(e)) m.endings.push(e);
+  writeMeta(m);
+  $('#loading-tip').textContent = t('2회차 — 일곱 별의 서약을 준비하고 있어요…');
+  app.showScreen('loading'); setLoadingProgress(0);
+  let p = 0;
+  const iv = setInterval(() => { p = Math.min(1, p + 0.08); setLoadingProgress(p); }, 46);
+  setTimeout(async () => {
+    clearInterval(iv); setLoadingProgress(1);
+    await sleep(120);
+    app.showScreen('title');
+    app.runStage('P');
+  }, 620);
+}
+
 function continueGame(slotIndex) {
   const data = loadSlot(slotIndex);
   if (!data) { toast(t('세이브를 불러올 수 없어요.'), 'warn'); return; }
@@ -349,8 +478,14 @@ app.runStage = async function (stageId, opts = {}) {
   const stage = app.data.stages[stageId];
   if (!stage) return;
   const first = !(app.save.clearedStages || []).includes(stageId);
-  if (first && stage.pre) {
-    const end = await playDialogue(app, stage.pre);
+  let preScene = stage.pre;
+  if (stage.preIf && app.save) {
+    const f = stage.preIf.flag;
+    const ok = f === 'recruited_ciel' ? (app.save.recruited || []).includes('ciel') : !!app.save.flags[f];
+    if (ok && app.data.dialogues[stage.preIf.scene]) preScene = stage.preIf.scene;
+  }
+  if (first && preScene) {
+    const end = await playDialogue(app, preScene);
     if (end && end.type === 'battle') { return app.startBattle(end.stage || stageId); }
     if (end && end.type === 'worldmap') return app.goWorldmap();
     if (end && end.type === 'ending') return app.showEnding();
@@ -394,22 +529,92 @@ app.goParty = function () {
   renderParty(app);
 };
 
-app.showEnding = function () {
+// v0.3.0: 엔딩 분기 — dawn(1회차 4-5) / dusk(2회차 4-5 표준) / oath(2회차 H5 진 결승) / null(제1장 완료 예고)
+app.showEnding = async function (code) {
   if (app.currentBattleUI) { try { app.currentBattleUI.destroy(); } catch (e) { /* ignore */ } app.currentBattleUI = null; }
+  if (app.currentBattleUI) app.currentBattleUI = null;
+  const endings = [];
+  if (code === 'oath') endings.push('nv_ending_true_01', 'nv_ending_true_02', 'nv_ending_true_03', 'nv_ending_true_04', 'nv_ending_true_05', 'nv_ending_true_06', 'nv_ending_true_07', 'nv_ending_true_08');
+  else if (code === 'dusk') endings.push('nv_ending_dusk');
+  if (endings.length) {
+    audio.playBgm('ending');
+    app.endingsPlaying = true;
+    for (const sid of endings) {
+      if (!app.data.dialogues[sid]) continue;
+      const end = await playDialogue(app, sid);
+      if (end && end.type === 'ending') { /* noop */ }
+    }
+    app.endingsPlaying = false;
+  }
   audio.playBgm('ending');
   app.showScreen('ending');
+  app._endingCode = code;
   renderEnding();
 };
 
 function renderEnding() {
+  const code = app._endingCode;
   const teaser = app.data.chapters.endingTeaser;
   const card = $('#ending-card');
   card.innerHTML = '';
-  card.appendChild(h('div', { class: 'ending-eyebrow', text: t('제1장 「햇살 드는 초원」 완료') }));
-  card.appendChild(h('div', { class: 'ending-title', text: t('다음 이야기 — {ch} 「{title}」', { ch: t(teaser.chapter), title: t(teaser.title) }) }));
-  const txt = h('div', { class: 'ending-text' });
-  for (const line of teaser.lines) txt.appendChild(h('p', { text: line }));
-  card.appendChild(txt);
+  const meta = saveMeta();
+  const save = app.save;
+  if (code === 'oath') {
+    card.classList.add('ending-true');
+    card.appendChild(h('div', { class: 'ending-eyebrow', text: t('진 엔딩 「일곱 별의 서약」 — 2회차 완전 봉인') }));
+    card.appendChild(h('div', { class: 'ending-title', text: t('일곱 별의 서약') }));
+    const txt = h('div', { class: 'ending-text' });
+    for (const line of [
+      '일곱 인장이 별자리로 이어지며 황혼의 별 녹티스가 사라지고, 하늘언덕에 다시 새벽이 오른다.',
+      '별의 왕 레오날드, 하늘언덕 기사단장 카르논, 설산의 봄 에른, 창공 기사단장 시엘.',
+      '그리고 하늘언덕의 기사 아렌과 새 원장 리에나 — 모두가 해가 머무는 언덕으로 돌아왔다.'
+    ]) txt.appendChild(h('p', { text: t(line) }));
+    card.appendChild(txt);
+  } else if (code === 'dusk') {
+    card.appendChild(h('div', { class: 'ending-eyebrow', text: t('2회차 표준 엔딩 「남은 네 별」') }));
+    card.appendChild(h('div', { class: 'ending-title', text: t('남은 네 별') }));
+    const txt = h('div', { class: 'ending-text' });
+    for (const line of [
+      '황혼은 걷혔지만 하늘 한쪽에는 검은 별 한 점이 남아 있다.',
+      '서리 별 · 바람 별 · 황금 별 · 하늘의 별 — 남은 네 별이 사도의 손에 있다.',
+      '숨은 별이 열렸다. 일곱 인장을 모아 진 결전으로 향하라.'
+    ]) txt.appendChild(h('p', { text: t(line) }));
+    card.appendChild(txt);
+  } else if (code === 'dawn') {
+    card.appendChild(h('div', { class: 'ending-eyebrow', text: t('1회차 엔딩 「해가 머무는 언덕」') }));
+    card.appendChild(h('div', { class: 'ending-title', text: t('해가 머무는 언덕') }));
+    const txt = h('div', { class: 'ending-text' });
+    for (const line of teaser.lines) txt.appendChild(h('p', { text: line }));
+    card.appendChild(txt);
+  } else {
+    card.appendChild(h('div', { class: 'ending-eyebrow', text: t('제1장 「햇살 드는 초원」 완료') }));
+    card.appendChild(h('div', { class: 'ending-title', text: t('다음 이야기 — {ch} 「{title}」', { ch: t(teaser.chapter), title: t(teaser.title) }) }));
+    const txt = h('div', { class: 'ending-text' });
+    for (const line of teaser.lines) txt.appendChild(h('p', { text: line }));
+    card.appendChild(txt);
+  }
+  // 엔딩 갤러리 (dawn / dusk / oath)
+  const unlocked = new Set(meta.endings || []);
+  if (save && save.ngPlusState) for (const e of save.ngPlusState.endings || []) unlocked.add(e);
+  const all4 = !!(save && ['karnon', 'leonard', 'ern', 'ciel'].every(c => (save.recruited || []).includes(c)));
+  const gallery = h('div', { class: 'ending-gallery', 'data-ui': 'ending-gallery' });
+  const defs = [
+    { code: 'dawn', name: t('해가 머무는 언덕'), sub: t('1회차') },
+    { code: 'dusk', name: t('남은 네 별'), sub: t('2회차 표준') },
+    { code: 'oath', name: t('일곱 별의 서약'), sub: t('진 엔딩') }
+  ];
+  for (const d of defs) {
+    const has = unlocked.has(d.code);
+    const cardEl = h('div', { class: 'ending-badge-card' + (has ? '' : ' locked'), 'data-ui': 'ending-badge-' + d.code }, [
+      h('div', { class: 'eb-code', text: d.code.toUpperCase() }),
+      h('div', { class: 'eb-name', text: has ? d.name : t('???') }),
+      h('div', { class: 'eb-tag', text: has ? d.sub : t('잠금') })
+    ]);
+    if (d.code === 'oath' && has && all4) cardEl.appendChild(h('div', { class: 'eb-tag', 'data-ui': 'ending-oath-full', text: t('4인 완전') }));
+    gallery.appendChild(cardEl);
+  }
+  card.appendChild(gallery);
+
   const acts = h('div', { class: 'ending-actions' }, [
     h('button', { class: 'btn btn-gold', style: { width: '260px' }, 'data-ui': 'ending-worldmap', 'data-interactive': '1', text: t('월드맵으로'), onclick: () => { audio.sfx('ui_ok'); app.goWorldmap(); } })
   ]);

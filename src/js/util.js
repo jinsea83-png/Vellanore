@@ -118,6 +118,12 @@ export function hasBatchim(word) {
 export function pickJosa(word, pair) {
   const parts = String(pair || '').split('/');
   if (parts.length !== 2) return parts[0] || '';
+  const s = String(word === null || word === undefined ? '' : word).trim();
+  // '으로/로' 는 ㄹ 받침 뒤에서도 '로' 를 쓴다 (예: 시엘로 · 서울로)
+  if (parts[0] === '으로' && s) {
+    const code = s.charCodeAt(s.length - 1);
+    if (code >= 0xAC00 && code <= 0xD7A3 && ((code - 0xAC00) % 28) === 8) return parts[1];
+  }
   return hasBatchim(word) ? parts[0] : parts[1];
 }
 

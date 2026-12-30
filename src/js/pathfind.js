@@ -1,7 +1,15 @@
 // 다익스트라(최소 비용) 이동 탐색 · 사거리/시야 계산 — 고저차·이동 형태 반영
 import DATA from './data_bundle.js';
 
-export const CHAR_TERRAIN = { g: 'grass', d: 'dirt', w: 'wheat', f: 'forest', s: 'stairs', o: 'stone', v: 'water', b: 'bridge', x: 'wall', r: 'rock', F: 'fire' };
+export const CHAR_TERRAIN = { g: 'grass', d: 'dirt', w: 'wheat', f: 'forest', s: 'stairs', o: 'stone', v: 'water', b: 'bridge', x: 'wall', r: 'rock', F: 'fire', u: 'updraft', p: 'seal_pedestal', k: 'dusk_veil', l: 'float', i: 'ice' };
+// 비행 판정 — 기본 비행 이동 형태이거나, 상승기류 스킬(fly) 상태일 때
+// (v0.3.0) 유닛 상태 중 'fly' · unit.flyingTurns 모두 비행 이동으로 취급한다.
+export function isFlying(unit) {
+  if (!unit) return false;
+  if (unit.moveType === 'flying') return true;
+  if (unit.flyingTurns > 0) return true;
+  return Array.isArray(unit.statuses) && unit.statuses.some(s => s.type === 'fly' && s.turns > 0);
+}
 export const key = (x, y) => x + ',' + y;
 export const parseKey = (k) => k.split(',').map(Number);
 
@@ -20,8 +28,9 @@ export function elevAt(stage, x, y) {
 export function baseTerrainCost(terr, unit) {
   if (!terr) return Infinity;
   const mt = unit.moveType || 'walk';
-  if (mt === 'flying') return 1; // 비행: 모든 지형 비용 1 (고저차·시냇물·장애물 무시)
+  if (isFlying(unit)) return 1; // 비행: 모든 지형 비용 1 (고저차·시냇물·장애물 무시)
   if (terr.block) return Infinity;
+  if (terr.flyingOnly) return Infinity; // 상승기류: 지상 유닛 통과 불가
   let c = terr.cost;
   if (mt === 'skirmisher') {
     if (terr.id === 'forest' || terr.id === 'wheat') c = 1; // 경보병: 숲·밀밭 추가 비용 무시
@@ -39,11 +48,12 @@ export function stepCost(stage, unit, fx, fy, tx, ty) {
   const tTo = terrainAt(stage, tx, ty);
   const tFrom = terrainAt(stage, fx, fy);
   if (!tTo) return Infinity;
-  const mt = unit.moveType || 'walk';
-  if (mt === 'flying') {
+  if (isFlying(unit)) {
     // 비행: 고저차·장애물·시냇물 무시, 언제나 비용 1 (통과 가능; 착지는 별도 판정)
     return 1;
   }
+  if (tTo && tTo.flyingOnly) return Infinity;
+  if (tTo && tTo.block) return Infinity;
   const c = baseTerrainCost(tTo, unit);
   if (!isFinite(c)) return Infinity;
   const dh = elevAt(stage, tx, ty) - elevAt(stage, fx, fy);
@@ -100,9 +110,8 @@ export function computeReachable(battle, unit) {
       const nk = key(nx, ny);
       if (done.has(nk)) continue;
       const occ = unitAt(battle, nx, ny);
-      const mt = unit.moveType || 'walk';
       // 통과 판정: 지상 유닛은 적을 통과할 수 없다; 아군은 통과 가능. 비행은 유닛 위를 날아간다.
-      if (occ && mt !== 'flying' && occ.team !== unit.team) continue;
+      if (occ && !isFlying(unit) && occ.team !== unit.team) continue;
       const c = stepCost(stage, unit, x, y, nx, ny);
       if (!isFinite(c)) continue;
       const nd = d + c;
@@ -220,6 +229,16 @@ export function candidateTiles(battle, unit, sk) {
       if (manhattan < mn || manhattan > mx) continue;
       const occ = unitAt(battle, x, y);
       if (target === 'enemy') {
+        const g = battle.stage && battle.stage.gimmick;
+        if (g && g.type === 'ice' && sk.element === 'fire' && !(occ && occ.alive && occ.team !== unit.team)) {
+          // H1: 불 스킬로 빙판 타일을 직접 조준해 녹인다(유닛이 없는 빙판 타일 포함)
+          const tt = terrainAt(stage, x, y);
+          if (tt && tt.id === 'ice') {
+            const dh0 = elevAt(stage, x, y) - elevAt(stage, unit.x, unit.y);
+            if (!(mx <= 1 && dh0 >= 2) && !(mx >= 2 && !hasLoS(stage, unit.x, unit.y, x, y))) out.push([x, y]);
+          }
+          continue;
+        }
         if (!occ || occ.team === unit.team || !occ.alive) continue;
         // 근접(사거리 1)은 고도차 2 이상이면 공격 불가
         const dh = elevAt(stage, x, y) - elevAt(stage, unit.x, unit.y);
@@ -232,6 +251,11 @@ export function candidateTiles(battle, unit, sk) {
         out.push([x, y]);
       } else if (target === 'downed') {
         if (!occ || occ.team !== unit.team || occ.alive) continue;
+        out.push([x, y]);
+      } else if (target === 'tile') {
+        // 지형 스킬(빙판 부르기 등): 유닛 유무와 무관하게 사거리 안의 빈 지형 타일
+        const t = terrainAt(stage, x, y);
+        if (!t || t.block) continue;
         out.push([x, y]);
       }
     }

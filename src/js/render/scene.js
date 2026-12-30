@@ -11,12 +11,16 @@ const TEX_FOR = {
   grass: 'assets/tex/tex_grass.webp', dirt: 'assets/tex/tex_dirt.webp', wheat: 'assets/tex/tex_wheat.webp',
   forest: 'assets/tex/tex_grass_dark.webp', stairs: 'assets/tex/tex_stone.webp', stone: 'assets/tex/tex_stone.webp',
   water: 'assets/tex/tex_water.webp', bridge: 'assets/tex/tex_bridge.webp', wall: 'assets/tex/tex_stone.webp',
-  rock: 'assets/tex/tex_grass.webp', fire: 'assets/tex/tex_dirt.webp'
+  rock: 'assets/tex/tex_grass.webp', fire: 'assets/tex/tex_dirt.webp',
+  float: 'assets/tex/tex_stone.webp', updraft: 'assets/tex/tex_water.webp', seal_pedestal: 'assets/tex/tex_stone.webp',
+  dusk_veil: 'assets/tex/tex_dirt.webp', ice: 'assets/tex/tex_water.webp'
 };
 const SIDE_TEX_FOR = {
   stone: 'assets/tex/tex_stonewall.webp', stairs: 'assets/tex/tex_stonewall.webp', wall: 'assets/tex/tex_stonewall.webp',
-  bridge: 'assets/tex/tex_grass.webp'
+  bridge: 'assets/tex/tex_grass.webp', float: 'assets/tex/tex_cliff_side.webp', seal_pedestal: 'assets/tex/tex_stonewall.webp',
+  ice: 'assets/tex/tex_cliff_side.webp'
 };
+const isFlyUnit = (u) => !!u && (u.moveType === 'flying' || u.flyingTurns > 0 || (Array.isArray(u.statuses) && u.statuses.some(s => s.type === 'fly' && s.turns > 0)));
 const PROP_MAP = { house: 'prop_house', warehouse: 'prop_warehouse', tree: 'prop_tree', tree2: 'prop_tree2', cart: 'prop_cart', bush: 'prop_bush', rock: 'prop_rock' };
 const PROP_HEIGHT = { prop_tree: 1.78, prop_tree2: 2.3, prop_house: 1.85, prop_warehouse: 2.1, prop_cart: 0.95, prop_bush: 0.46, prop_rock: 0.78 };
 const PROP_SHADOW = { prop_tree: 1.1, prop_tree2: 0.9, prop_house: 1.5, prop_warehouse: 1.7, prop_cart: 0.8, prop_bush: 0.45, prop_rock: 0.65 };
@@ -268,6 +272,7 @@ export class BattleScene {
     for (const k of Object.keys(TEX_FOR)) paths.add(TEX_FOR[k]);
     for (const k of Object.keys(SIDE_TEX_FOR)) paths.add(SIDE_TEX_FOR[k]);
     paths.add('assets/tex/tex_cliff_side.webp');
+    paths.add('assets/props/prop_chest_closed.webp'); paths.add('assets/props/prop_chest_open.webp');
     for (const id in DATA.enemies) { const e = DATA.enemies[id]; if (e.sprite) paths.add(`assets/units/${e.sprite}.webp`); }
     for (const id in DATA.classes.characters) { const c = DATA.classes.characters[id]; if (c.sprite) paths.add(`assets/units/${c.sprite}.webp`); }
     for (const p of (stage.props || [])) paths.add(`assets/props/${PROP_MAP[p.type] || 'prop_tree'}.webp`);
@@ -326,7 +331,13 @@ export class BattleScene {
         if (terrId === 'stone' || terrId === 'stairs') color = 0xFFF5E2;
         if (terrId === 'wall') color = 0xE8DCC4;
         if (terrId === 'fire') color = 0xD8B8A4;
-        if (terrId === 'water') {
+        if (terrId === 'float') color = 0xEDE8FA;
+        if (terrId === 'dusk_veil') color = 0xB9A0D8;
+        if (terrId === 'seal_pedestal') color = 0xFFE9A8;
+        if (terrId === 'ice' || terrId === 'updraft') {
+          const wt = tex.clone(); wt.needsUpdate = true; wt.wrapS = wt.wrapT = THREE.RepeatWrapping;
+          m = new THREE.MeshLambertMaterial({ map: wt, transparent: true, opacity: terrId === 'ice' ? 0.95 : 0.8, color: terrId === 'ice' ? 0xD8F2FF : 0xC8ECFF, emissive: terrId === 'ice' ? 0x4A8FB8 : 0x2A7FA8, emissiveIntensity: 0.4 });
+        } else if (terrId === 'water') {
           const wt = tex.clone(); wt.needsUpdate = true; wt.wrapS = wt.wrapT = THREE.RepeatWrapping;
           m = new THREE.MeshLambertMaterial({ map: wt, transparent: true, opacity: 0.92, color: 0xE6F6FF, emissive: 0x2A6FA8, emissiveIntensity: 0.5 });
           this.waterMat = m;
@@ -424,6 +435,8 @@ export class BattleScene {
     for (const p of (stage.props || [])) this._addProp(p.x, p.y, p.type);
     for (const p of (stage.deco || [])) this._addProp(p.x, p.y, p.type, true);
     this._addTileDecals(stage);
+    // v0.3.0: 보물상자 스프라이트
+    this._buildChests(stage);
     // 전장 바깥 풍경(숲·바위·풀숲) — 보드 주변을 채워 입체감을 높임
     this._addScenery(stage);
 
@@ -628,6 +641,47 @@ export class BattleScene {
     this.propSprites.push(sh);
   }
 
+  // ---------- v0.3.0: 보물상자 (닫힘/열림 스프라이트) ----------
+  _buildChests(stage) {
+    this.chestSprites = [];
+    for (const c of (stage.chests || [])) this._makeChest(c);
+  }
+  _makeChest(c) {
+    const closedTex = this.textures['assets/props/prop_chest_closed.webp'];
+    const openTex = this.textures['assets/props/prop_chest_open.webp'];
+    const tex = c.opened ? openTex : closedTex;
+    const mat = new THREE.SpriteMaterial({ map: tex || null, transparent: true, alphaTest: 0.05, depthWrite: false });
+    if (!tex) mat.color = 0xFFD45C;
+    const sp = new THREE.Sprite(mat);
+    sp.center.set(0.5, 0.08);
+    sp.userData.tile = [c.x, c.y];
+    const topY = this._tileTop(c.x, c.y);
+    sp.position.set(c.x + 0.5, topY + 0.02, c.y + 0.5);
+    const h = 0.7;
+    const aspect = tex && tex.image ? tex.image.width / tex.image.height : 1.0;
+    sp.scale.set(h * aspect, h, 1);
+    sp.renderOrder = 8.6 + this._rotDepth(c.x, c.y) * 0.1;
+    this.world.add(sp);
+    this.chestSprites.push({ id: c.id, x: c.x, y: c.y, sprite: sp, _closed: closedTex, _open: openTex, opened: !!c.opened });
+  }
+  setChests(chests) {
+    if (!this.world) return;
+    for (const cs of (this.chestSprites || [])) {
+      this.world.remove(cs.sprite);
+      try { cs.sprite.material.dispose(); } catch (e) { /* ignore */ }
+    }
+    this.chestSprites = [];
+    for (const c of (chests || [])) this._makeChest(c);
+    this._refreshDepthOrder();
+  }
+  setChestOpened(chestId, opened) {
+    const cs = (this.chestSprites || []).find(x => x.id === chestId);
+    if (!cs) return;
+    cs.opened = !!opened;
+    cs.sprite.material.map = opened ? cs._open : cs._closed;
+    cs.sprite.material.needsUpdate = true;
+  }
+
   _highlightTex(kind) {
     if (this._highlightTexCache[kind]) return this._highlightTexCache[kind];
     const col = HILITE_COLORS[kind] || HILITE_COLORS.move;
@@ -821,6 +875,9 @@ export class BattleScene {
       const u = rec.unit;
       if (u) rec.sprite.renderOrder = 9.05 + this._rotDepth(u.x, u.y) * 0.1;
     }
+    for (const cs of (this.chestSprites || [])) {
+      cs.sprite.renderOrder = 8.6 + this._rotDepth(cs.x, cs.y) * 0.1;
+    }
     if (this.overlayGroups) for (const kind in this.overlayGroups) for (const m of this.overlayGroups[kind]) {
       if (m.visible && m.userData && m.userData.tile) m.renderOrder = 5 + this._rotDepth(m.userData.tile[0], m.userData.tile[1]) * 0.1;
     }
@@ -870,11 +927,11 @@ export class BattleScene {
     if (u.isBoss) h = 2.25;
     else if (u.isMid) h = 1.98;
     else if (u.size) h = 1.72 * u.size;
-    if (u.moveType === 'flying') h *= 0.9;
+    if (isFlyUnit(u)) h *= 0.9;
     return h;
   }
   _hoverOffset(u) {
-    if (u.moveType !== 'flying') return 0;
+    if (!isFlyUnit(u)) return 0;
     return 0.42 + Math.sin(this.time * 2.2 + (u.x * 1.7 + u.y * 2.3)) * 0.07;
   }
 
@@ -915,7 +972,7 @@ export class BattleScene {
     if (!rec) return;
     const u = rec.unit;
     const topY = this._tileTop(u.x, u.y);
-    const fly = u.moveType === 'flying';
+    const fly = isFlyUnit(u);
     const hover = this._hoverOffset(u);
     rec.sprite.position.set(u.x + 0.5 + rec.offset.x, topY + 0.02 + (fly ? hover : 0) + rec.offset.y, u.y + 0.5 + rec.offset.z);
     rec.sprite.renderOrder = 9.05 + this._rotDepth(u.x, u.y) * 0.1; // v0.2.9: 회전 깊이 정렬(유닛/소품 교차 가림)
@@ -2173,6 +2230,8 @@ export class BattleScene {
     this.unitSprites.clear();
     for (const p of this.propSprites) this.world.remove(p);
     this.propSprites = [];
+    for (const cs of (this.chestSprites || [])) { try { this.world.remove(cs.sprite); cs.sprite.material.dispose(); } catch (e) { /* ignore */ } }
+    this.chestSprites = [];
     for (const f of this.effects) f.dispose();
     this.effects = [];
     if (this.gridLines) { this.world.remove(this.gridLines); this.gridLines = null; }
@@ -2200,5 +2259,7 @@ export class BattleScene {
     if (this._rotTween) { cancelAnimationFrame(this._rotTween); this._rotTween = null; }
     this._disposeWorld();
     try { this.renderer.dispose(); } catch (e) { /* ignore */ }
+    // v0.3.0: WebGL 컨텍스트 반환(장시간 세션에서 컨텍스트 고갈 방지)
+    try { if (this.renderer && this.renderer.forceContextLoss) this.renderer.forceContextLoss(); } catch (e) { /* ignore */ }
   }
 }

@@ -1,4 +1,4 @@
-// 동료/편성 · 전직 · 장비 슬롯 화면 — 시안 04 레이아웃
+// 동료/편성 · 전직 · 장비 슬롯 화면 — 시안 04 레이아웃 (v0.3.0: 최대 14인 6+6+2 페이지 · 비행 배지 · 2회차 배지)
 import { $, h, assetUrl, escapeHtml } from '../util.js';
 import { openModal, closeModal, toast } from './modal.js';
 import { t, applyI18n } from '../i18n.js';
@@ -7,6 +7,8 @@ import {
 } from '../unit.js';
 
 let selectedId = 'arren';
+let page = 0;
+const PAGE_SIZE = 6;
 
 const SLOT_GLYPH = { weapon: '‡', armor: '⛨', accessory: '◈', crest: '✦' };
 const LOCKED_CARDS = [
@@ -14,13 +16,18 @@ const LOCKED_CARDS = [
   { slot: '창기사', cls: '제2장 합류', glyph: '矛' }
 ];
 const STAT_LABEL = { hp: 'HP', mp: 'MP', atk: '공격', def: '방어', agi: '민첩', fireResist: '불저', lightBonus: '빛', grassDef: '초원', goldBonus: '금화' };
+const FAMILY_COLOR = { 전사: '#B3392E', 성직자: '#C9962E', 마법사: '#3B4E9A', 궁수: '#2E7D3F', '창공 기사': '#1E8A8A', '왕세자': '#C9962E', '잿빛 기사': '#B0472E', '서리 기사': '#3F8FC0', '그리폰 기사': '#2E9E7A' };
 
 function slotLabel(slot) {
   return t({ weapon: '무기', armor: '방어구', accessory: '장신구', crest: '문장' }[slot] || slot);
 }
 
+function classNeedLevel(save) {
+  return (save.ngPlus && save.ngPlusState && (save.ngPlusState.medalCount || 0) >= 1) ? 8 : 10;
+}
+
 function modText(it, sep = ' ') {
-  return Object.entries(it.mods).map(([k, v]) => `${STAT_LABEL[k] ? (STAT_LABEL[k].length <= 3 && /[a-z]/.test(k) ? STAT_LABEL[k] : t(STAT_LABEL[k])) : k}${v > 0 ? '+' : ''}${['fireResist', 'lightBonus', 'grassDef', 'goldBonus'].includes(k) ? Math.round(v * 100) + '%' : v}`).join(sep);
+  return Object.entries(it.mods).map(([k, v]) => `${STAT_LABEL[k] ? (STAT_LABEL[k].length <= 3 && /[a-z]/.test(k) ? STAT_LABEL[k] : t(STAT_LABEL[k])) : k}${v > 0 ? '+' : ''}${['fireResist', 'lightBonus', 'grassDef', 'goldBonus', 'fireBonus', 'waterBonus', 'windBonus'].includes(k) ? Math.round(v * 100) + '%' : v}`).join(sep);
 }
 
 export function renderParty(app) {
@@ -29,6 +36,8 @@ export function renderParty(app) {
   app.audio.playBgm('journey');
   applyI18n($('#screen-party'));
   if (!save.party[selectedId]) selectedId = save.order[0];
+  const ngb = $('#party-ngplus');
+  if (ngb) ngb.hidden = !save.ngPlus;
 
   renderCards(app);
   renderCenter(app);
@@ -39,10 +48,18 @@ function renderCards(app) {
   const save = app.save;
   const wrap = $('#party-cards');
   wrap.innerHTML = '';
+  const total = save.order.length;
+  const pages = Math.max(1, Math.ceil(Math.max(6, total) / PAGE_SIZE));
+  if (page >= pages) page = pages - 1;
+  if (page < 0) page = 0;
+  const start = page * PAGE_SIZE;
   const cards = [];
-  for (const id of save.order) cards.push({ id });
-  let li = 0;
-  while (cards.length < 6) cards.push({ locked: LOCKED_CARDS[li++ % LOCKED_CARDS.length] });
+  for (let i = start; i < Math.min(total, start + PAGE_SIZE); i++) cards.push({ id: save.order[i] });
+  // 1회차(동료 5명 이하)에는 기존처럼 빈 자리를 잠금 카드로 채운다
+  if (total <= 5 && page === 0) {
+    let li = 0;
+    while (cards.length < 6) cards.push({ locked: LOCKED_CARDS[li++ % LOCKED_CARDS.length] });
+  }
 
   for (const c of cards) {
     if (c.locked) {
@@ -59,7 +76,7 @@ function renderCards(app) {
     const isSortie = save.sortie.includes(c.id);
     const fam = classOf(m).base.family;
     const famT = t(fam);
-    const elColor = { 전사: '#B3392E', 성직자: '#C9962E', 마법사: '#3B4E9A', 궁수: '#2E7D3F', '창공 기사': '#1E8A8A' }[fam] || '#2B4474';
+    const elColor = FAMILY_COLOR[fam] || '#2B4474';
     const card = h('button', {
       class: 'party-card' + (c.id === selectedId ? ' on' : ''),
       'data-ui': 'party-card-' + c.id, 'data-anchor': 'ML', 'data-interactive': '1'
@@ -70,7 +87,8 @@ function renderCards(app) {
         h('div', { class: 'pname', text: m.id === 'arren' ? displayName(save, m) : t(displayName(save, m)) }),
         h('div', { class: 'pcls', text: `${t(className(m))} · Lv ${m.level}` })
       ]),
-      h('span', { class: 'sortie-tag', 'data-ui': 'sortie-tag-' + c.id, text: isSortie ? t('출격') : t('대기') })
+      h('span', { class: 'sortie-tag', 'data-ui': 'sortie-tag-' + c.id, text: isSortie ? t('출격') : t('대기') }),
+      ...(st.moveType === 'flying' ? [h('span', { class: 'party-fly-badge', 'data-ui': 'party-fly-' + c.id, text: t('비행') })] : [])
     ]);
     card.addEventListener('click', (e) => {
       const tag = e.target.closest('.sortie-tag');
@@ -82,6 +100,21 @@ function renderCards(app) {
       selectedId = c.id; app.audio.sfx('select'); renderParty(app);
     });
     wrap.appendChild(card);
+  }
+
+  // 페이지 탭 (2회차 6+6+2)
+  const pager = $('#party-pager');
+  if (pager) {
+    pager.innerHTML = '';
+    if (pages <= 1) pager.hidden = true;
+    else {
+      pager.hidden = false;
+      for (let p = 0; p < pages; p++) {
+        const b = h('button', { class: p === page ? 'on' : '', 'data-ui': 'party-page-' + p, 'data-interactive': '1', text: String(p + 1) });
+        b.addEventListener('click', () => { page = p; app.audio.sfx('select'); renderParty(app); });
+        pager.appendChild(b);
+      }
+    }
   }
 }
 
@@ -149,8 +182,9 @@ function renderRight(app) {
     branches.appendChild(br);
   }
   tree.appendChild(branches);
+  const needLv = classNeedLevel(save);
   const eligible = m.level >= 3;
-  tree.appendChild(h('div', { class: 'ct-hint', html: m.advancedId ? t('{cls}으로/로 전직 완료 · 이동력 +1 적용', { cls: t(className(m)) }) : (eligible ? t('전직 가능! (Lv 3 전직 미리체험)') : `${escapeHtml(t('전직 조건: Lv 3 이상 (현재 Lv {lv})', { lv: m.level }))}<br>${escapeHtml(t('하단 잠금 노드는 3단계에서 개방'))}`) }));
+  tree.appendChild(h('div', { class: 'ct-hint', html: m.advancedId ? t('{cls}으로/로 전직 완료 · 이동력 +1 적용', { cls: t(className(m)) }) : (eligible ? t('전직 가능! (Lv 3 전직 미리체험 · 정식 Lv {lv})', { lv: needLv }) : `${escapeHtml(t('전직 조건: Lv {lv} 이상 (현재 Lv {cur})', { lv: needLv, cur: m.level }))}`) }));
   treePanel.appendChild(tree);
 
   // 장비 슬롯
@@ -230,7 +264,8 @@ export function openClassModal(app) {
   const member = save.party[selectedId];
   const { base } = classOf(member);
   const scrolls = save.flags.classScroll || 0;
-  const canFormal = member.level >= 10 && scrolls > 0;
+  const needLv = classNeedLevel(save);
+  const canFormal = member.level >= needLv && scrolls > 0;
   const canPreview = member.level >= 3;
   let pick = null;
   const mName = member.id === 'arren' ? displayName(save, member) : t(displayName(save, member));
@@ -241,12 +276,17 @@ export function openClassModal(app) {
     for (const advId of base.advanced) {
       const a = app.data.classes.advanced[advId];
       const isCur = member.advancedId === advId;
-      const sk = app.data.skills[a.grantSkill];
+      const grants = (a.grantSkills || [a.grantSkill]).filter(Boolean);
+      const active = grants.filter(g => app.data.skills[g] && app.data.skills[g].kind !== 'passive');
+      const passive = grants.filter(g => app.data.skills[g] && app.data.skills[g].kind === 'passive');
+      const skText = active.map(g => `${t(app.data.skills[g].name)} (MP ${app.data.skills[g].mp})`).join(' · ');
+      const psText = passive.map(g => t(app.data.skills[g].name)).join(' · ');
       const card = h('button', { class: 'cm-card' + (pick === advId ? ' on' : ''), 'data-interactive': '1' }, [
         h('div', { class: 'cm-name', text: t(a.name) }),
         h('div', { class: 'cm-desc', text: t(a.desc) }),
-        h('div', { class: 'cm-skill', text: t('특전 스킬: {name} (MP {mp})', { name: sk ? t(sk.name) : '—', mp: sk ? sk.mp : 0 }) }),
-        h('div', { class: 'cm-status', text: isCur ? t('현재 전직 완료') : (canPreview ? (canFormal ? t('전직 가능 — 전직의 서 1개 사용') : t('전직 가능 — 전직 미리체험 (무료)')) : t('조건 미달 — Lv 3 이상 필요 (현재 Lv {lv})', { lv: member.level })) })
+        h('div', { class: 'cm-skill', text: t('특전 스킬: {name}', { name: skText || '—' }) }),
+        ...(psText ? [h('div', { class: 'cm-skill', text: t('패시브: {name}', { name: psText }) })] : []),
+        h('div', { class: 'cm-status', text: isCur ? t('현재 전직 완료') : (canPreview ? (canFormal ? t('전직 가능 — 전직의 서 1개 사용') : t('전직 가능 — 전직 미리체험 (무료)')) : t('조건 미달 — Lv {lv} 이상 필요 (현재 Lv {cur})', { lv: needLv, cur: member.level })) })
       ]);
       if (!isCur && canPreview) card.addEventListener('click', () => { pick = advId; app.audio.sfx('select'); renderChoices(); });
       cards.appendChild(card);
@@ -263,8 +303,7 @@ export function openClassModal(app) {
     const a = app.data.classes.advanced[pick];
     if (canFormal) { member.advancedId = pick; save.flags.classScroll = Math.max(0, scrolls - 1); }
     else member.advancedId = pick;
-    if (!member.skills.includes(a.grantSkill)) member.skills.unshift(a.grantSkill);
-    // 레벨 도달 스킬 보장
+    for (const g of (a.grantSkills || [a.grantSkill])) if (g && !member.skills.includes(g)) member.skills.unshift(g);
     for (const sid of skillsAtLevel(member, member.level)) if (!member.skills.includes(sid)) member.skills.push(sid);
     app.audio.sfx('transform');
     toast(t('{name} → {cls}으로/로 전직! 이동력 +1', { name: mName, cls: t(a.name) }));
@@ -277,7 +316,7 @@ export function openClassModal(app) {
     h('div', { class: 'panel-header' }, [h('span', { text: t('전직 확인 — {name} ({cls} · Lv {lv})', { name: mName, cls: t(className(member)), lv: member.level }) }),
       h('button', { class: 'icon-btn modal-close', 'data-ui': 'class-close', 'data-interactive': '1', text: '✕', onclick: () => closeModal() })]),
     h('div', { class: 'modal-body' }, [
-      h('div', { class: 'cm-info', html: `${escapeHtml(t('전직 조건: 해당 직업 Lv 10 이상 + 전직의 서 1개', {}))} (${escapeHtml(t('보유 {n}개', { n: scrolls }))}) — ${escapeHtml(t('또는 전직 미리체험(Lv 3 이상, 무료)'))}<br>${escapeHtml(t('전직 시 이동력 +1과 상위 직업 특전 스킬을 얻습니다.'))}` }),
+      h('div', { class: 'cm-info', html: `${escapeHtml(t('전직 조건: 해당 직업 Lv {lv} 이상 + 전직의 서 1개', { lv: needLv }))} (${escapeHtml(t('보유 {n}개', { n: scrolls }))}) — ${escapeHtml(t('또는 전직 미리체험(Lv 3 이상, 무료)'))}<br>${escapeHtml(t('전직 시 이동력 +1과 상위 직업 특전 스킬을 얻습니다.'))}` }),
       cards,
       h('div', { class: 'modal-actions' }, [confirmBtn, h('button', { class: 'btn btn-navy', style: { width: '180px' }, text: t('닫기'), onclick: () => closeModal() })])
     ])

@@ -103,17 +103,26 @@ export function skillsAtLevel(member, level) {
 }
 
 // 경험치 획득 → 레벨업 정보 반환
+export function maxLevelFor(save) {
+  const b = DATA.balance.maxLevel || { normal: 30, ngPlus: 40 };
+  return (save && save.ngPlus) ? (b.ngPlus || 40) : (b.normal || 30);
+}
+
+// 경험치 획득 → 레벨업 정보 반환
 export function gainExp(save, member, amount) {
   const res = { gained: amount, levelUps: [], newSkills: [], from: member.level };
   if (amount <= 0) return res;
   const before = computeStats(save, member);
+  const maxLv = maxLevelFor(save);
+  if (member.level >= maxLv) { member.exp = 0; res.statDelta = { hp: 0, mp: 0, atk: 0, def: 0, agi: 0, mov: 0 }; res.movBefore = before.mov; res.movAfter = before.mov; res.moveGained = 0; return res; }
   member.exp = (member.exp || 0) + amount;
   let guard = 0;
-  while (member.exp >= expNeed(member.level) && member.level < 30 && guard++ < 20) {
+  while (member.exp >= expNeed(member.level) && member.level < maxLv && guard++ < 20) {
     member.exp -= expNeed(member.level);
     member.level += 1;
     res.levelUps.push(member.level);
   }
+  if (member.level >= maxLv) member.exp = 0;
   const after = computeStats(save, member);
   res.statDelta = {
     hp: after.maxHp - before.maxHp, mp: after.maxMp - before.maxMp,
@@ -163,8 +172,9 @@ export function makeBattleAlly(save, member, x, y) {
     level: member.level, x, y, dir: 0,
     hp: st.maxHp, mp: st.maxMp, maxHp: st.maxHp, maxMp: st.maxMp,
     atk: st.atk, def: st.def, agi: st.agi, mov: st.mov, moveType: st.moveType, moveTypeName: st.moveTypeName,
+    flyingTurns: 0,
     element: st.element, weapon: st.weapon, attackSkill: st.attackSkill,
-    skills: (member.skills || []).slice(), mods: st.mods,
+    skills: (member.skills || []).filter(sid => DATA.skills[sid] && DATA.skills[sid].kind !== 'passive'), mods: st.mods,
     sprite: ch.sprite, portrait: ch.portrait, size: 1.0,
     isAlly: true, isBoss: false, isNpc: !!member.npc,
     statuses: [], acted: false, alive: true, ai: null,
@@ -172,17 +182,22 @@ export function makeBattleAlly(save, member, x, y) {
   };
 }
 
-export function makeBattleEnemy(defId, x, y, difficulty, levelOverride) {
+export function makeBattleEnemy(defId, x, y, difficulty, levelOverride, scale) {
   const e = DATA.enemies[defId];
   const diff = DATA.balance.difficulty[difficulty || 'standard'] || DATA.balance.difficulty.standard;
   const lv = levelOverride || e.level;
-  const hp = Math.max(1, Math.round(e.hp * diff.enemyHp));
+  const sc = scale || {};
+  const hpMult = diff.enemyHp * (sc.hp || 1);
+  const atkMult = diff.enemyAtk * (sc.atk || 1);
+  const baseHp = (e.phases && e.phases[0] && e.phases[0].hp) ? e.phases[0].hp : e.hp;
+  const hp = Math.max(1, Math.round(baseHp * hpMult));
+  const phases = e.phases ? e.phases.map(p => ({ ...p, hp: Math.round((p.hp || baseHp) * hpMult) })) : null;
   return {
     uid: 'e_' + defId + '_' + x + '_' + y, refId: defId, team: 'enemy', enemyId: defId,
     name: e.name, shortName: e.shortName || e.name, className: e.kind === 'boss' ? '보스' : (e.kind === 'mid' ? '중간보스' : '적군'),
     level: lv, x, y, dir: 2,
     hp, mp: e.mp, maxHp: hp, maxMp: e.mp,
-    atk: Math.max(1, Math.round(e.atk * diff.enemyAtk)), def: e.def, agi: e.agi, mov: e.mov, moveType: e.moveType,
+    atk: Math.max(1, Math.round(e.atk * atkMult)), def: e.def, agi: e.agi, mov: e.mov, moveType: e.moveType,
     moveTypeName: e.moveType === 'flying' ? '비행' : (e.moveType === 'skirmisher' ? '경보병' : '도보'),
     element: e.weapon.element || 'none', weapon: e.weapon, attackSkill: e.attackSkill,
     skills: (e.skills || []).slice(), mods: {},
@@ -190,7 +205,8 @@ export function makeBattleEnemy(defId, x, y, difficulty, levelOverride) {
     isAlly: false, isBoss: e.kind === 'boss', isMid: e.kind === 'mid',
     statuses: [], acted: false, alive: true, ai: e.ai,
     exp: e.exp, gold: e.gold, drops: e.drops || [], bossKind: e.kind,
-    phase2: e.phase2 || null, phase: 1,
+    phase2: e.phase2 || null, phase: 1, phases,
+    invulnTurns: 0, surrendered: false,
     fireResist: 0, lightBonus: 0, grassDef: 0
   };
 }

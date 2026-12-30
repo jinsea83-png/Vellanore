@@ -55,6 +55,50 @@
       "join": "1-2",
       "element": "wind",
       "bio": "바람 정령의 가호를 받는 창공 기사. 하늘을 날아 고저차와 장애물을 넘어 싸운다. (비행 유닛)"
+    },
+    "leonard": {
+      "id": "leonard",
+      "name": "레오날드",
+      "title": "왕세자",
+      "classId": "crown_prince",
+      "portrait": "leonard",
+      "sprite": "u_leonard",
+      "join": "3-5",
+      "element": "light",
+      "bio": "에드릭 3세의 외동 왕세자. 책략보다 검과 신념을 택한 소년 — 카시안을 가장 존경한다."
+    },
+    "karnon": {
+      "id": "karnon",
+      "name": "카르논",
+      "title": "잿빛 가면의 기사",
+      "classId": "ash_knight",
+      "portrait": "karnon",
+      "sprite": "u_karnon",
+      "join": "1-3",
+      "element": "fire",
+      "bio": "가면 기사단 대장. 공작의 명령으로 하늘언덕을 불태우려 했으나, 설득으로 멈춰 선다. 한 번 한 약속은 목숨을 걸고 지킨다."
+    },
+    "ern": {
+      "id": "ern",
+      "name": "에른",
+      "title": "서리 가면의 기사",
+      "classId": "frost_knight",
+      "portrait": "ern",
+      "sprite": "u_ern",
+      "join": "3-3",
+      "element": "water",
+      "bio": "설산 성소를 지키던 기사. 가면이 벗겨진 뒤 본명 에른으로 합류한다. 차갑지만 정직하고, 추위를 잊은 사람."
+    },
+    "ciel": {
+      "id": "ciel",
+      "name": "시엘",
+      "title": "그리폰 기사",
+      "classId": "griffon_knight",
+      "portrait": "ciel",
+      "sprite": "u_ciel",
+      "join": "4-2",
+      "element": "wind",
+      "bio": "하늘의 별을 지키던 천공 기사단의 마지막 생존자. 그리폰 에테르와 짝을 이룬 밝고 대담한 비행 기사."
     }
   },
   "base": {
@@ -356,6 +400,242 @@
         1,
         5
       ]
+    },
+    "crown_prince": {
+      "id": "crown_prince",
+      "name": "왕세자",
+      "family": "왕세자",
+      "tier": 1,
+      "character": "leonard",
+      "base": {
+        "hp": 88,
+        "mp": 40,
+        "atk": 38,
+        "def": 20,
+        "agi": 17,
+        "mov": 5
+      },
+      "growth": {
+        "hp": 8.0,
+        "mp": 3.0,
+        "atk": 2.5,
+        "def": 1.2,
+        "agi": 1.1
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveDesc": "표준 지형 이동. 오를 때 고저차만큼 이동 비용이 늘어납니다.",
+      "moveGrowth": [
+        {
+          "lv": 5,
+          "amount": 1
+        },
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "moveOnClassChange": 1,
+      "weapon": {
+        "name": "왕가의 세검",
+        "rangeMin": 1,
+        "rangeMax": 1,
+        "element": "light"
+      },
+      "attackSkill": "royal_slash",
+      "skills": [
+        "royal_slash",
+        "royal_command",
+        "royal_aegis",
+        "light_of_justice"
+      ],
+      "skillLevels": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "advanced": [
+        "sovereign_knight",
+        "gilded_blade"
+      ]
+    },
+    "ash_knight": {
+      "id": "ash_knight",
+      "name": "잿빛 기사",
+      "family": "잿빛 기사",
+      "tier": 1,
+      "character": "karnon",
+      "base": {
+        "hp": 108,
+        "mp": 30,
+        "atk": 40,
+        "def": 27,
+        "agi": 15,
+        "mov": 5
+      },
+      "growth": {
+        "hp": 10.5,
+        "mp": 2.2,
+        "atk": 2.6,
+        "def": 1.6,
+        "agi": 0.9
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveDesc": "표준 지형 이동. 오를 때 고저차만큼 이동 비용이 늘어납니다.",
+      "moveGrowth": [
+        {
+          "lv": 5,
+          "amount": 1
+        },
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "moveOnClassChange": 1,
+      "weapon": {
+        "name": "잿빛 대검",
+        "rangeMin": 1,
+        "rangeMax": 1,
+        "element": "fire"
+      },
+      "attackSkill": "ash_cleave",
+      "skills": [
+        "ash_cleave",
+        "cinder_wall",
+        "ember_renewal",
+        "ash_brand"
+      ],
+      "skillLevels": [
+        1,
+        1,
+        5,
+        7
+      ],
+      "advanced": [
+        "cinder_guardian",
+        "ashen_blade"
+      ]
+    },
+    "frost_knight": {
+      "id": "frost_knight",
+      "name": "서리 기사",
+      "family": "서리 기사",
+      "tier": 1,
+      "character": "ern",
+      "base": {
+        "hp": 96,
+        "mp": 32,
+        "atk": 40,
+        "def": 24,
+        "agi": 16,
+        "mov": 5
+      },
+      "growth": {
+        "hp": 9.0,
+        "mp": 2.5,
+        "atk": 2.5,
+        "def": 1.4,
+        "agi": 1.0
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveDesc": "표준 지형 이동. 오를 때 고저차만큼 이동 비용이 늘어납니다.",
+      "moveGrowth": [
+        {
+          "lv": 5,
+          "amount": 1
+        },
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "moveOnClassChange": 1,
+      "weapon": {
+        "name": "서리 창",
+        "rangeMin": 1,
+        "rangeMax": 2,
+        "element": "water"
+      },
+      "attackSkill": "frost_thrust",
+      "skills": [
+        "frost_thrust",
+        "rime_armor",
+        "glacial_field",
+        "frost_breath"
+      ],
+      "skillLevels": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "advanced": [
+        "glacier_guardian",
+        "frost_lancer"
+      ]
+    },
+    "griffon_knight": {
+      "id": "griffon_knight",
+      "name": "그리폰 기사",
+      "family": "그리폰 기사",
+      "tier": 1,
+      "character": "ciel",
+      "base": {
+        "hp": 84,
+        "mp": 34,
+        "atk": 41,
+        "def": 17,
+        "agi": 21,
+        "mov": 7
+      },
+      "growth": {
+        "hp": 7.0,
+        "mp": 2.8,
+        "atk": 2.7,
+        "def": 1.0,
+        "agi": 1.4
+      },
+      "moveType": "flying",
+      "moveTypeName": "비행",
+      "moveDesc": "하늘을 날아 고저차·시냇물·장애물의 이동 비용을 모두 무시합니다. 점유된 타일에는 착지할 수 없습니다.",
+      "moveGrowth": [
+        {
+          "lv": 4,
+          "amount": 1
+        },
+        {
+          "lv": 9,
+          "amount": 1
+        }
+      ],
+      "moveOnClassChange": 1,
+      "weapon": {
+        "name": "그리폰 창",
+        "rangeMin": 1,
+        "rangeMax": 2,
+        "element": "wind"
+      },
+      "attackSkill": "dive_lance",
+      "skills": [
+        "dive_lance",
+        "sky_maneuver",
+        "updraft",
+        "storm_talons"
+      ],
+      "skillLevels": [
+        1,
+        1,
+        5,
+        8
+      ],
+      "advanced": [
+        "thunder_griffon",
+        "silver_pegasus"
+      ]
     }
   },
   "advanced": {
@@ -620,6 +900,245 @@
       "tier2Preview": [
         "새벽의 기사",
         "성광의 창"
+      ]
+    },
+    "sovereign_knight": {
+      "id": "sovereign_knight",
+      "name": "성왕 기사",
+      "family": "왕세자",
+      "tier": 2,
+      "from": "crown_prince",
+      "element": "light",
+      "mods": {
+        "hp": 1.1,
+        "def": 1.15,
+        "mp": 1.1
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "sovereign_verdict",
+      "grantSkills": [
+        "sovereign_verdict",
+        "realm_aegis",
+        "holy_inheritance"
+      ],
+      "desc": "수호 지휘 탱커. HP +10%, 방어 +15%, MP +10%. 아군을 감싸는 왕국의 방패.",
+      "tier2Preview": [
+        "각성",
+        "전설"
+      ]
+    },
+    "gilded_blade": {
+      "id": "gilded_blade",
+      "name": "황금검 기사",
+      "family": "왕세자",
+      "tier": 2,
+      "from": "crown_prince",
+      "element": "light",
+      "mods": {
+        "atk": 1.15,
+        "agi": 1.08
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "gilded_dance",
+      "grantSkills": [
+        "gilded_dance",
+        "solar_thrust",
+        "golden_focus"
+      ],
+      "desc": "근접 딜러. 공격 +15%, 민첩 +8%. 황금빛 검무로 적을 벱니다.",
+      "tier2Preview": [
+        "각성",
+        "전설"
+      ]
+    },
+    "cinder_guardian": {
+      "id": "cinder_guardian",
+      "name": "재의 수호기사",
+      "family": "잿빛 기사",
+      "tier": 2,
+      "from": "ash_knight",
+      "element": "fire",
+      "mods": {
+        "hp": 1.12,
+        "def": 1.18
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "cinder_bastion",
+      "grantSkills": [
+        "cinder_bastion",
+        "flame_veil",
+        "ash_armor"
+      ],
+      "desc": "아군 수호자. HP +12%, 방어 +18%. 화염 장막으로 일행을 지킵니다.",
+      "tier2Preview": [
+        "각성",
+        "전설"
+      ]
+    },
+    "ashen_blade": {
+      "id": "ashen_blade",
+      "name": "잿빛 마검사",
+      "family": "잿빛 기사",
+      "tier": 2,
+      "from": "ash_knight",
+      "element": "fire",
+      "mods": {
+        "atk": 1.15,
+        "def": 1.05
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "ember_storm",
+      "grantSkills": [
+        "ember_storm",
+        "black_flame",
+        "undying_ember"
+      ],
+      "desc": "공격형 마검사. 공격 +15%, 방어 +5%. 검은 불꽃으로 태웁니다.",
+      "tier2Preview": [
+        "각성",
+        "전설"
+      ]
+    },
+    "glacier_guardian": {
+      "id": "glacier_guardian",
+      "name": "빙갑 수호기사",
+      "family": "서리 기사",
+      "tier": 2,
+      "from": "frost_knight",
+      "element": "water",
+      "mods": {
+        "hp": 1.1,
+        "def": 1.18
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "ice_wall",
+      "grantSkills": [
+        "ice_wall",
+        "frost_ward",
+        "ice_carapace"
+      ],
+      "desc": "수호·빙판 생성. HP +10%, 방어 +18%. 빙벽으로 일행을 보호합니다.",
+      "tier2Preview": [
+        "각성",
+        "전설"
+      ]
+    },
+    "frost_lancer": {
+      "id": "frost_lancer",
+      "name": "서리 창기사",
+      "family": "서리 기사",
+      "tier": 2,
+      "from": "frost_knight",
+      "element": "water",
+      "mods": {
+        "atk": 1.12,
+        "agi": 1.08
+      },
+      "moveType": "walk",
+      "moveTypeName": "도보",
+      "moveGrowth": [
+        {
+          "lv": 10,
+          "amount": 1
+        }
+      ],
+      "grantSkill": "frost_charge",
+      "grantSkills": [
+        "frost_charge",
+        "absolute_zero",
+        "frost_wind"
+      ],
+      "desc": "창 돌격·빙결. 공격 +12%, 민첩 +8%. 서리 창으로 꿰뚫습니다.",
+      "tier2Preview": [
+        "각성",
+        "전설"
+      ]
+    },
+    "thunder_griffon": {
+      "id": "thunder_griffon",
+      "name": "천둥 그리폰 기사",
+      "family": "그리폰 기사",
+      "tier": 2,
+      "from": "griffon_knight",
+      "element": "wind",
+      "mods": {
+        "atk": 1.12,
+        "agi": 1.1
+      },
+      "moveType": "flying",
+      "moveTypeName": "비행",
+      "moveGrowth": [],
+      "grantSkill": "thunder_dive",
+      "grantSkills": [
+        "thunder_dive",
+        "thunder_talons",
+        "storm_wings"
+      ],
+      "desc": "비행 광역 돌격. 공격 +12%, 민첩 +10%. 천둥을 몰고 내려칩니다.",
+      "tier2Preview": [
+        "각성",
+        "전설"
+      ]
+    },
+    "silver_pegasus": {
+      "id": "silver_pegasus",
+      "name": "은빛 페가수스 기사",
+      "family": "그리폰 기사",
+      "tier": 2,
+      "from": "griffon_knight",
+      "element": "light",
+      "mods": {
+        "mp": 1.15,
+        "def": 1.15
+      },
+      "moveType": "flying",
+      "moveTypeName": "비행",
+      "moveGrowth": [],
+      "grantSkill": "silver_mend",
+      "grantSkills": [
+        "silver_mend",
+        "radiant_wings",
+        "sky_blessing"
+      ],
+      "desc": "비행 치유·수호. MP +15%, 방어 +15%. 은빛 날개로 일행을 치유합니다.",
+      "tier2Preview": [
+        "각성",
+        "전설"
       ]
     }
   }

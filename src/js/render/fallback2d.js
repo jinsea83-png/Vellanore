@@ -22,7 +22,12 @@ const PAL = {
   bridge: ['#AF7A46', '#C9945A', '#845A2F', '#6E4823', '#523418', '#7F9150', '#E0B57F', '#6B4620'],
   wall:   ['#93816A', '#AA9882', '#6D5F4D', '#5D5141', '#453C30', '#7C8A5C', '#B9A994', '#574B3C'],
   rock:   ['#86986A', '#A2B282', '#62744C', '#5A6B46', '#435234', '#7C9A5A', '#C4D4A6', '#4E5F3C'],
-  fire:   ['#C97A41', '#E59956', '#9A5224', '#7E421E', '#5E3016', '#8C7A45', '#FFC17A', '#6E3616']
+  fire:   ['#C97A41', '#E59956', '#9A5224', '#7E421E', '#5E3016', '#8C7A45', '#FFC17A', '#6E3616'],
+  float:  ['#CFC8E8', '#E8E2FA', '#A9A0C8', '#8E86AC', '#6C658A', '#B8B0D8', '#F6F2FF', '#7A7398'],
+  updraft:['#8FD2F2', '#CFF0FF', '#5FA8D8', '#4A8FC0', '#356E9A', '#7CC8E8', '#F0FAFF', '#3F86B8'],
+  seal_pedestal: ['#E8D8A8', '#FFF0C4', '#C0AC78', '#A89460', '#857444', '#D4C48C', '#FFFBE6', '#9A8650'],
+  dusk_veil: ['#7A5FA8', '#9A7FCD', '#5A4384', '#4A356E', '#33234F', '#8A6FB8', '#C9B0F0', '#3D2B5C'],
+  ice:    ['#9FD8F2', '#D8F4FF', '#6AA8C8', '#5A8FA8', '#3E6C84', '#8CCAE6', '#F2FCFF', '#5E9AB8']
 };
 const PROP_MAP = { house: 'prop_house', warehouse: 'prop_warehouse', tree: 'prop_tree', tree2: 'prop_tree2', cart: 'prop_cart', bush: 'prop_bush', rock: 'prop_rock' };
 const PROP_PX = { prop_tree: 74, prop_tree2: 92, prop_house: 82, prop_warehouse: 90, prop_cart: 42, prop_bush: 26, prop_rock: 32 };
@@ -194,6 +199,8 @@ export class FallbackScene2D {
       const h2 = this._hash(x, y, 137);
       if ((terr === 'stone' || terr === 'wall' || terr === 'stairs') && h2 < 0.12 && this.flags.length < 4) this.flags.push([x, y, h2 < 0.06 ? 0 : 1]);
     }
+    // v0.3.0: 보물상자 목록 (닫힘/열림 상태는 setChests / setChestOpened 로 동기화)
+    this.chestList = (stage.chests || []).map(c => ({ id: c.id, x: c.x, y: c.y, opened: !!c.opened }));
 
     this._prerender();
     this._initAmbient();
@@ -719,6 +726,31 @@ export class FallbackScene2D {
   setHover(tile) { this.hover = tile || null; }
   setCursor(unit, tile) { this.cursor = tile ? { tile } : (unit ? { unit } : null); }
 
+  // v0.3.0: 보물상자 상태 (Canvas2D 폴백 — WebGL 과 동일한 닫힘/열림 스프라이트)
+  setChests(chests) {
+    this.chestList = (chests || []).map(c => ({ id: c.id, x: c.x, y: c.y, opened: !!c.opened }));
+  }
+  setChestOpened(chestId, opened) {
+    const c = (this.chestList || []).find(x => x.id === chestId);
+    if (c) c.opened = !!opened;
+  }
+  _drawChest(e) {
+    const c = this.ctx;
+    const opened = e.opened;
+    const img = this._img(opened ? 'assets/props/prop_chest_open.webp' : 'assets/props/prop_chest_closed.webp');
+    const p = this._baseToScreen(e.x + 0.5, this._elev(e.x, e.y), e.y + 0.5);
+    const hpx = Math.round(this.tileW * 0.52);
+    const wpx = img.width && img.height ? hpx * (img.width / img.height) : hpx * 0.9;
+    c.save();
+    c.fillStyle = 'rgba(10,14,26,0.26)';
+    c.beginPath(); c.ellipse(p.x + 4, p.y + 4, wpx * 0.42, this.tileH * 0.2, 0, 0, 6.28); c.fill();
+    c.restore();
+    if (img.complete && img.width) c.drawImage(img, p.x - wpx / 2, p.y + 4 - hpx, wpx, hpx);
+    else {
+      c.save(); c.fillStyle = opened ? '#8a6a3a' : '#c9962e'; c.fillRect(p.x - wpx / 2, p.y + 4 - hpx, wpx, hpx); c.restore();
+    }
+  }
+
   start() {
     if (this.running) return;
     this.running = true;
@@ -903,7 +935,8 @@ export class FallbackScene2D {
     const p = this._baseToScreen(x + 0.5, elev, y + 0.5);
     const w = this.tileW, h = this.tileH;
     const isWater = terr === 'water';
-    const topY = p.y + (isWater ? 4 : 0);
+    const isLiquidLike = isWater || terr === 'ice' || terr === 'updraft';
+    const topY = p.y + (isLiquidLike ? 4 : 0);
     const side = elev * this.stepH;
 
     // --- 절벽(측면) : 고저차만큼 ---
@@ -941,7 +974,7 @@ export class FallbackScene2D {
       g.fillStyle = 'rgba(20,26,16,0.22)';
       g.beginPath(); g.moveTo(p.x - w / 2, topY + side); g.lineTo(p.x, topY + h / 2 + side); g.lineTo(p.x + w / 2, topY + side); g.lineTo(p.x + w / 2, topY + side + 4); g.lineTo(p.x, topY + h / 2 + side + 4); g.lineTo(p.x - w / 2, topY + side + 4); g.closePath(); g.fill();
       g.restore();
-    } else if (!isWater && terr !== 'bridge') {
+    } else if (!isLiquidLike && terr !== 'bridge') {
       // 고도 0 타일도 얇은 흙 테두리를 아래 두 변에 그려 입체감
       g.fillStyle = rgba(pal[4], 0.55);
       g.beginPath(); g.moveTo(p.x - w / 2, topY); g.lineTo(p.x, topY + h / 2); g.lineTo(p.x, topY + h / 2 + 5); g.lineTo(p.x - w / 2, topY + 5); g.closePath(); g.fill();
@@ -992,7 +1025,7 @@ export class FallbackScene2D {
     g.strokeStyle = 'rgba(22,34,24,0.34)'; g.lineWidth = 1.3; g.stroke();
 
     // 타일 위 소품(들꽃·풀포기·작은 바위·통나무) — 깊이순이므로 유닛보다 먼저 깔림
-    if (!isWater && terr !== 'bridge') this._paintTileDecor(g, x, y, p.x, topY, terr, pal, w, h);
+    if (!isLiquidLike && terr !== 'bridge') this._paintTileDecor(g, x, y, p.x, topY, terr, pal, w, h);
   }
 
   _paintTexture(g, x, y, cx, cy, terr, pal, w, h) {
@@ -1099,6 +1132,36 @@ export class FallbackScene2D {
       g.beginPath(); g.ellipse(cx - hw * 0.14, cy + 2, hw * 0.36, hh * 0.3, 0, 0, 6.28); g.fill();
       g.fillStyle = 'rgba(210,225,190,0.4)';
       g.beginPath(); g.ellipse(cx - hw * 0.2, cy - 2, hw * 0.16, hh * 0.14, 0, 0, 6.28); g.fill();
+    } else if (terr === 'ice') {
+      // 빙판: 균열선 + 반짝임
+      g.strokeStyle = 'rgba(255,255,255,0.65)'; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(cx - hw * 0.5, cy); g.lineTo(cx - hw * 0.1, cy - hh * 0.18); g.lineTo(cx + hw * 0.25, cy + hh * 0.12); g.lineTo(cx + hw * 0.5, cy - hh * 0.05); g.stroke();
+      g.strokeStyle = 'rgba(70,130,170,0.45)';
+      g.beginPath(); g.moveTo(cx - hw * 0.2, cy - hh * 0.3); g.lineTo(cx + hw * 0.05, cy + hh * 0.05); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,0.55)';
+      g.beginPath(); g.ellipse(cx - hw * 0.28, cy - hh * 0.16, 4, 2, 0, 0, 6.28); g.fill();
+    } else if (terr === 'float') {
+      // 부유석: 별 문양 + 밝은 테두리
+      g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 1.6;
+      g.beginPath(); g.arc(cx, cy, Math.min(hw, hh) * 0.34, 0, 6.28); g.stroke();
+      g.fillStyle = 'rgba(255,246,200,0.75)';
+      for (const [dx, dy] of [[-6, 0], [6, 0], [0, -4], [0, 4]]) { g.beginPath(); g.ellipse(cx + dx, cy + dy * 0.6, 1.8, 1.8, 0, 0, 6.28); g.fill(); }
+    } else if (terr === 'updraft') {
+      // 상승기류: 소용돌이
+      g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 1.6;
+      for (let i = 0; i < 2; i++) { g.beginPath(); g.ellipse(cx, cy, hw * (0.22 + i * 0.16), hh * (0.2 + i * 0.14) * 0.8, 0.3, 0.4, 5.6); g.stroke(); }
+    } else if (terr === 'seal_pedestal') {
+      // 별의 좌대: 이중 원 + 별
+      g.strokeStyle = 'rgba(140,94,26,0.7)'; g.lineWidth = 2;
+      g.beginPath(); g.ellipse(cx, cy, hw * 0.42, hh * 0.42, 0, 0, 6.28); g.stroke();
+      g.fillStyle = 'rgba(255,212,92,0.85)';
+      g.beginPath(); g.moveTo(cx, cy - hh * 0.26); g.lineTo(cx + hw * 0.1, cy - hh * 0.06); g.lineTo(cx + hw * 0.24, cy); g.lineTo(cx + hw * 0.1, cy + hh * 0.08); g.lineTo(cx, cy + hh * 0.26); g.lineTo(cx - hw * 0.1, cy + hh * 0.08); g.lineTo(cx - hw * 0.24, cy); g.lineTo(cx - hw * 0.1, cy - hh * 0.06); g.closePath(); g.fill();
+    } else if (terr === 'dusk_veil') {
+      // 황혼 장막: 보랏빛 물결
+      g.fillStyle = 'rgba(40,20,70,0.28)';
+      g.beginPath(); g.ellipse(cx, cy + 3, hw * 0.5, hh * 0.32, 0, 0, 6.28); g.fill();
+      g.strokeStyle = 'rgba(220,180,255,0.4)'; g.lineWidth = 1.3;
+      g.beginPath(); g.moveTo(cx - hw * 0.42, cy - 2); g.quadraticCurveTo(cx, cy - hh * 0.3, cx + hw * 0.42, cy - 2); g.stroke();
     }
   }
 
@@ -1273,6 +1336,7 @@ export class FallbackScene2D {
     const ents = [];
     for (const p of (this.stage.props || [])) ents.push({ depth: this._rotDepth(p.x, p.y) * 10 + 3, type: 'prop', x: p.x, y: p.y, kind: p.type });
     for (const p of (this.stage.deco || [])) ents.push({ depth: this._rotDepth(p.x, p.y) * 10 + 2.5, type: 'prop', x: p.x, y: p.y, kind: p.type, deco: true });
+    for (const ch of (this.chestList || [])) ents.push({ depth: this._rotDepth(ch.x, ch.y) * 10 + 4, type: 'chest', x: ch.x, y: ch.y, opened: ch.opened, id: ch.id });
     for (const rec of this.units.values()) {
       const u = rec.unit;
       if (!u || !u.alive || !rec.visible) continue;
@@ -1281,6 +1345,7 @@ export class FallbackScene2D {
     ents.sort((a, b) => a.depth - b.depth);
     for (const e of ents) {
       if (e.type === 'prop') this._drawProp(e);
+      else if (e.type === 'chest') this._drawChest(e);
       else this._drawUnit(e.rec, e.u);
     }
 

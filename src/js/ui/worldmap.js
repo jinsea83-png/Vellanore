@@ -1,22 +1,48 @@
-// 월드맵 · 스테이지 선택 — 제1장~제4장 노드(제1장 개방 · 진행 중 한글 배지) · 상단 골드만 표시
+// 월드맵 · 스테이지 선택 — 제1장~제4장 + 숨은 별(2회차 NG+) · 2회차 배지 · 상단 골드
 import { $, h, assetUrl, ELEMENTS } from '../util.js';
 import { t, applyI18n } from '../i18n.js';
+import { refreshUnlocks } from '../save.js';
 
-// v2.5: stageId 초기값 null — 첫 진입 시 '개방 & 미클리어 첫 스테이지'로 기본 선택(기존에는 'P'가 늘 개방이라 P에 머물렀다)
 const state = { chapterId: '1', stageId: null, revealStageId: null };
+
+function chapterUnlocked(save, ch) {
+  if (ch.id === '1') return true;
+  if (ch.id === 'hidden') return !!(save.ngPlusState && save.ngPlusState.hiddenStages && save.ngPlusState.hiddenStages.unlocked);
+  return (ch.stages || []).some(s => save.unlockedStages.includes(s));
+}
+
+function allOrderedStages(chapters) {
+  const out = [];
+  for (const ch of chapters) out.push(...(ch.stages || []));
+  return out;
+}
 
 export function renderWorldmap(app) {
   const save = app.save;
+  // 해금 규칙을 항상 최신 세이브 기준으로 재계산(2회차 · 숨은 별)
+  refreshUnlocks(save, app.data);
   const chapters = app.data.chapters.chapters;
-  const stages = app.data.stages;
   app.showScreen('worldmap');
-  app.audio.playBgm('journey'); // v2.2: 월드맵 = journey (마을·대화·월드맵 공통)
+  app.audio.playBgm('journey');
   applyI18n($('#screen-worldmap'));
 
-  // 기본 선택: 마지막으로 클리어하지 않은 개방 스테이지
-  const allStages = chapters[0].stages;
+  // 2회차 배지
+  const badge = $('#wm-ngplus');
+  if (badge) {
+    badge.hidden = !save.ngPlus;
+    if (save.ngPlus) {
+      const medal = (save.ngPlusState && save.ngPlusState.medalCount) || 0;
+      const mEl = $('#wm-ngplus-medal');
+      if (mEl) mEl.textContent = t('메달 ×{n}', { n: medal });
+    }
+  }
+
+  const allStages = allOrderedStages(chapters);
   const firstOpen = allStages.find(s => save.unlockedStages.includes(s) && !save.clearedStages.includes(s)) || allStages.find(s => save.unlockedStages.includes(s)) || 'P';
   if (!state.stageId || !save.unlockedStages.includes(state.stageId)) state.stageId = firstOpen;
+  // 선택된 스테이지가 속한 장과 노드를 맞춘다
+  const chOfStage = chapters.find(c => (c.stages || []).includes(state.stageId));
+  if (chOfStage && chapterUnlocked(save, chOfStage)) state.chapterId = chOfStage.id;
   if (!chapters.find(c => c.id === state.chapterId)) state.chapterId = '1';
 
   $('#wm-gold-value').textContent = (save.inventory.gold || 0).toLocaleString('ko-KR');
@@ -25,12 +51,13 @@ export function renderWorldmap(app) {
   const nodesEl = $('#wm-nodes');
   nodesEl.innerHTML = '';
   for (const ch of chapters) {
-    const unlocked = ch.id === '1';
+    const unlocked = chapterUnlocked(save, ch);
     const size = ch.node.size;
+    const isHidden = ch.id === 'hidden';
     const btn = h('button', {
-      class: 'wm-node' + (unlocked ? '' : ' locked') + (state.chapterId === ch.id ? ' selected' : ''),
+      class: 'wm-node' + (unlocked ? '' : ' locked') + (isHidden ? ' wm-node-hidden' : '') + (state.chapterId === ch.id ? ' selected' : ''),
       'data-ui': 'wm-node-' + ch.id, 'data-anchor': 'C', 'data-interactive': '1',
-      style: { left: (ch.node.x - size / 2) + 'px', top: (ch.node.y - size / 2) + 'px', width: size + 'px', height: size + 'px', fontSize: (unlocked ? 27 : 19) + 'px' },
+      style: { left: (ch.node.x - size / 2) + 'px', top: (ch.node.y - size / 2) + 'px', width: size + 'px', height: size + 'px', fontSize: (unlocked ? (isHidden ? 22 : 27) : 19) + 'px' },
       text: t(ch.label)
     });
     if (unlocked) {
@@ -40,13 +67,17 @@ export function renderWorldmap(app) {
     } else {
       btn.appendChild(h('span', { class: 'node-lock', text: '🔒' }));
     }
-    btn.addEventListener('click', () => { state.chapterId = ch.id; if (ch.id === '1') selectDefaultStage(app); app.audio.sfx('select'); renderWorldmap(app); });
+    btn.addEventListener('click', () => {
+      state.chapterId = ch.id;
+      if (chapterUnlocked(save, ch)) selectDefaultStage(app, ch);
+      app.audio.sfx('select');
+      renderWorldmap(app);
+    });
     nodesEl.appendChild(btn);
   }
 
   renderCard(app);
 
-  // v2.5: 스테이지 클리어 직후 복귀 — 다음 스테이지 버튼으로 포커스·강조를 1회 이동
   if (state.revealStageId) {
     const target = state.revealStageId;
     state.revealStageId = null;
@@ -60,12 +91,12 @@ export function renderWorldmap(app) {
   }
 }
 
-// v2.5: 스테이지 클리어 후 월드맵 복귀 시 커서(선택)를 "다음에 깰 스테이지"로 자동 이동.
-// 방금 깬 스테이지가 아니라 (1) 그 다음 순서부터 개방·미클리어 스테이지, (2) 없으면 앞쪽에 남은 개방·미클리어,
-// (3) 모두 클리어했으면 방금 깬 스테이지(마지막 노드)에 머문다.
+// v2.5: 스테이지 클리어 후 월드맵 복귀 시 커서(선택)를 "다음에 깰 스테이지"로 자동 이동 (숨은 별 포함 전체 순서)
 export function focusNextStageAfterClear(app, clearedStageId) {
   const save = app.save;
-  const stages = app.data.chapters.chapters[0].stages;
+  refreshUnlocks(save, app.data);
+  const chapters = app.data.chapters.chapters;
+  const stages = allOrderedStages(chapters);
   const isOpen = (s) => save.unlockedStages.includes(s);
   const isCleared = (s) => save.clearedStages.includes(s);
   let target = null;
@@ -75,16 +106,17 @@ export function focusNextStageAfterClear(app, clearedStageId) {
   }
   if (!target) target = stages.find(s => isOpen(s) && !isCleared(s)) || null;
   if (!target) target = stages.includes(clearedStageId) ? clearedStageId : (stages[stages.length - 1] || 'P');
-  state.chapterId = '1';
+  const ch = chapters.find(c => (c.stages || []).includes(target));
+  state.chapterId = ch ? ch.id : '1';
   state.stageId = target;
   state.revealStageId = target;
   return target;
 }
 
-function selectDefaultStage(app) {
+function selectDefaultStage(app, ch) {
   const save = app.save;
-  const stages = app.data.chapters.chapters[0].stages;
-  const firstOpen = stages.find(s => save.unlockedStages.includes(s) && !save.clearedStages.includes(s)) || stages.find(s => save.unlockedStages.includes(s)) || 'P';
+  const list = (ch && ch.stages) || app.data.chapters.chapters[0].stages;
+  const firstOpen = list.find(s => save.unlockedStages.includes(s) && !save.clearedStages.includes(s)) || list.find(s => save.unlockedStages.includes(s)) || 'P';
   state.stageId = firstOpen;
 }
 
@@ -93,7 +125,7 @@ function renderCard(app) {
   const card = $('#wm-card');
   card.innerHTML = '';
   const ch = app.data.chapters.chapters.find(c => c.id === state.chapterId);
-  const unlocked = ch.id === '1';
+  const unlocked = chapterUnlocked(save, ch);
   card.appendChild(h('div', { class: 'panel-header' }, [h('span', { text: t(ch.title) })]));
   card.appendChild(h('img', { class: 'wm-thumb', src: assetUrl(ch.thumbnail), alt: '' }));
 
@@ -114,10 +146,11 @@ function renderCard(app) {
   ]));
 
   if (!unlocked) {
+    const hidden = ch.id === 'hidden';
     card.appendChild(h('div', { class: 'wm-locked-overlay' }, [
-      h('div', { class: 'lk-title', text: t('준비 중') }),
+      h('div', { class: 'lk-title', text: t(hidden ? '숨은 별' : '잠금') }),
       h('div', { class: 'lk-desc', text: t(ch.desc) }),
-      h('div', { class: 'lk-desc', text: t('다음 이야기는 3단계에서 개방됩니다.') })
+      h('div', { class: 'lk-desc', text: t(hidden ? '4-4에서 공작의 진의를 밝히고 4-5를 클리어하면 숨은 별이 열립니다.' : '앞 장의 스테이지를 클리어하면 개방됩니다.') })
     ]));
     const btn = h('button', { class: 'btn btn-gold wm-launch disabled', 'data-ui': 'wm-launch', 'data-anchor': 'BC', 'data-interactive': '1', text: t('출격') });
     card.appendChild(btn);
@@ -146,8 +179,25 @@ function renderCard(app) {
   }
   card.appendChild(list);
 
+  // 요구 동료 안내 (H3 — 레오날드)
+  if (stageDef && stageDef.requireCompanion) {
+    const needId = stageDef.requireCompanion;
+    const has = (save.recruited || []).includes(needId);
+    const nm = t(app.data.classes.characters[needId] ? app.data.classes.characters[needId].name : needId);
+    card.appendChild(h('div', { class: 'wm-row', style: { marginTop: '4px' }, 'data-ui': 'wm-require' }, [
+      h('span', { class: 'k', text: t('입장 조건') }),
+      h('span', { class: 'v', text: has ? t('{name} 동행 중', { name: nm }) : t('{name} 필요 — 3-5 비밀 수로 분기에서 합류', { name: nm }) })
+    ]));
+  }
+
   const launch = h('button', { class: 'btn btn-gold wm-launch', 'data-ui': 'wm-launch', 'data-anchor': 'BC', 'data-interactive': '1', text: t('출격') });
   launch.addEventListener('click', () => {
+    const st = app.data.stages[state.stageId];
+    if (st && st.requireCompanion && !(save.recruited || []).includes(st.requireCompanion)) {
+      app.audio.sfx('error');
+      app.toast(t('이 스테이지는 레오날드와 함께라야 입장할 수 있습니다.'), 'warn');
+      return;
+    }
     app.audio.sfx('ui_ok');
     app.runStage(state.stageId);
   });

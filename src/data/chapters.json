@@ -38,7 +38,7 @@
         "y": 471,
         "size": 92
       },
-      "unlocked": false,
+      "unlocked": true,
       "thumbnail": "assets/loading.webp",
       "recLevel": "7 ~ 13",
       "attributes": [
@@ -55,7 +55,7 @@
         "2-4",
         "2-5"
       ],
-      "desc": "항구 도시 하르벤에서 브런·테오·갈렌을 만나고, 섭정 발드렌 공작의 밀서를 쫓는다. (3단계에서 개방)"
+      "desc": "항구 도시 하르벤에서 공작의 밀서를 쫓아 왕도 루멘하트로 향한다."
     },
     {
       "id": "3",
@@ -67,7 +67,7 @@
         "y": 331,
         "size": 92
       },
-      "unlocked": false,
+      "unlocked": true,
       "thumbnail": "assets/bg/bg_forest_path.webp",
       "recLevel": "14 ~ 21",
       "attributes": [
@@ -84,7 +84,7 @@
         "3-4",
         "3-5"
       ],
-      "desc": "왕도 루멘하트의 축제 이면, 고대 숲의 수호자 페이와 룬 학자 에스텔을 만나 그늘별의 진실에 다가간다. (3단계에서 개방)"
+      "desc": "왕도 루멘하트의 축제 이면과 고대 숲, 설산 성소, 그리고 대성당의 배신."
     },
     {
       "id": "4",
@@ -96,7 +96,7 @@
         "y": 311,
         "size": 92
       },
-      "unlocked": false,
+      "unlocked": true,
       "thumbnail": "assets/bg/bg_shrine.webp",
       "recLevel": "22 ~ 30",
       "attributes": [
@@ -113,7 +113,36 @@
         "4-4",
         "4-5"
       ],
-      "desc": "근위대장 카시안과 함께 황혼 교단에 맞서 최종 결전을 벌인다. (3단계에서 개방)"
+      "desc": "근위대장 카시안과 함께 황혼 교단에 맞서 최종 결전을 벌인다."
+    },
+    {
+      "id": "hidden",
+      "label": "숨은 별",
+      "title": "숨은 별 · 일곱 인장",
+      "shortTitle": "숨은 별",
+      "node": {
+        "x": 520,
+        "y": 200,
+        "size": 92
+      },
+      "unlocked": false,
+      "thumbnail": "assets/bg/bg_shrine.webp",
+      "recLevel": "31 ~ 40",
+      "attributes": [
+        "water",
+        "wind",
+        "earth",
+        "light"
+      ],
+      "winText": "사도 격파 · 진 결전",
+      "stages": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "desc": "서리 별·바람 별·황금 별·하늘의 별 — 남은 네 인장을 되찾아 일곱 별의 서약을 완성한다."
     }
   ],
   "endingTeaser": {
