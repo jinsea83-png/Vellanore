@@ -453,6 +453,8 @@ input[type=range].vol { width: 220px; height: 28px; accent-color: #C9962E; touch
   font-family: var(--font-serif); font-weight: 800; font-size: 21px; letter-spacing: 0.3px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px;
 }
+/* v0.3.1: 긴 목표 문구(H5 등)는 컴팩트 모드 — 넓이고 작은 글꼴, 잘림 0 */
+.hud-objective.compact { left: 520px; width: 420px; font-size: 17px; letter-spacing: 0; padding: 0 10px; }
 .hud-boss { position: absolute; left: 540px; top: 62px; width: 380px; height: 44px; z-index: 2; }
 .hud-boss[hidden] { display: none; }
 .hud-boss-name { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; color: #FFF1D6; text-shadow: 0 1px 2px #000; margin-bottom: 2px; white-space: nowrap; }
@@ -596,13 +598,16 @@ body.phone .hud-status-terrain { font-size: 15px; }
 body.phone .sub-row .sr-name { font-size: 18px; }
 body.phone .hud-turn-badge { font-size: 22px; }
 body.phone .hud-objective { font-size: 22px; }
+body.phone .hud-objective.compact { font-size: 17px; }
 body.phone #loading-tip { font-size: 22px; }
 
 
 /* 모달 패널 공통 중앙 정렬 (클래스별 left/top 재정의보다 우선) */
-.settings-panel, .slots-panel, .diff-panel, .dlg-log-panel, .picker-panel, .class-modal, .result-panel, .pause-panel {
+.settings-panel, .slots-panel, .diff-panel, .dlg-log-panel, .picker-panel, .class-modal, .result-panel, .pause-panel, .carry-panel {
   left: 50% !important; top: 52% !important; transform: translate(-50%, -50%) !important;
 }
+/* v0.3.1(검수 피드백 1): 승계 설정 모달 — 중앙 정렬 + 진한 백드롭(뒤 슬롯 화면 비침 최소화) */
+.carry-layer .modal-scrim { background: rgba(10, 16, 32, 0.82); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 
 /* 스크롤바 */
 ::-webkit-scrollbar { width: 8px; }

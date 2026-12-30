@@ -23,8 +23,8 @@ import xml.etree.ElementTree as ET
 APP_NAME = '벨라노어 연대기'
 PKG = 'com.vellanor.chronicle'
 # v0.2.9: 앱 버전 — package.json 의 version / androidVersionCode 에서 읽고, 없으면 아래 기본값 사용
-APP_VERSION_NAME = '0.3.0'
-APP_VERSION_CODE = 12
+APP_VERSION_NAME = '0.3.1'
+APP_VERSION_CODE = 13
 PUBLISH_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def _load_version():

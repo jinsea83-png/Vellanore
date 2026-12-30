@@ -8,7 +8,7 @@ export function isFlying(unit) {
   if (!unit) return false;
   if (unit.moveType === 'flying') return true;
   if (unit.flyingTurns > 0) return true;
-  return Array.isArray(unit.statuses) && unit.statuses.some(s => s.type === 'fly' && s.turns > 0);
+  return Array.isArray(unit.statuses) && unit.statuses.some(s => (s.type === 'fly' || s.type === 'flying_grant') && s.turns > 0);
 }
 export const key = (x, y) => x + ',' + y;
 export const parseKey = (k) => k.split(',').map(Number);

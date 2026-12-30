@@ -378,7 +378,7 @@ function openNgPlusModal(sourceSlot, srcData) {
   function renderModes() {
     modeWrap.innerHTML = '';
     const defs = [
-      { id: 'keep', name: t('레벨 유지'), desc: t('Lv·EXP·전직 상태를 그대로 이어받습니다. (1회차 Lv 30 유지, 상한 Lv 40 확장)') },
+      { id: 'keep', name: t('레벨 유지'), desc: t('Lv·EXP·전직 상태를 그대로 이어받습니다. (1회차 Lv 30 유지, 상한 Lv 40 확장 · 1~4장 적 HP·공격 ×2.2→×1.3 상향)') },
       { id: 'reset', name: t('레벨 초기화'), desc: t('Lv 1 · 1단계 견습으로 복귀합니다. 해금 이력·전직의 서·장비는 보존됩니다.') }
     ];
     for (const d of defs) {
@@ -433,7 +433,8 @@ function openNgPlusModal(sourceSlot, srcData) {
       startBtn
     ])
   ]);
-  openModal(panel);
+  // v0.3.1(검수 피드백 1): 승계 설정 모달 — 중앙 정렬 + 진한 백드롭 레이어
+  openModal(panel, { layerClass: 'carry-layer' });
 }
 
 function startNgPlusGame(targetSlot, sourceSlot, srcData, levelMode) {

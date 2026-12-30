@@ -469,12 +469,12 @@
     "target": "enemy",
     "anim": "holy",
     "effect": {
-      "type": "def_down",
+      "type": "dmg_taken_up",
       "turns": 2,
-      "value": 0.2,
+      "value": 0.15,
       "chance": 100
     },
-    "desc": "공격력 90% 빛 피해. 2턴 동안 대상 방어 −20%."
+    "desc": "공격력 90% 빛 피해. 2턴 동안 대상이 받는 피해가 15% 증가한다."
   },
   "pierce_shot": {
     "id": "pierce_shot",
@@ -1203,7 +1203,7 @@
     "target": "ally",
     "anim": "buff",
     "effect": {
-      "type": "def_up",
+      "type": "dmg_taken_down",
       "turns": 2,
       "value": 0.2
     },
@@ -1280,7 +1280,13 @@
       "turns": 1,
       "value": 0.15
     },
-    "desc": "반경 1에 공격력 110% 물 피해를 얼려 붙인다."
+    "desc": "반경 1에 공격력 110% 물 피해를 얼려 붙인다.",
+    "extraEffect": {
+      "type": "frozen",
+      "turns": 1,
+      "value": 1,
+      "chance": 50
+    }
   },
   "frost_wind": {
     "id": "frost_wind",
@@ -1346,7 +1352,7 @@
     "target": "ally",
     "anim": "buff",
     "effect": {
-      "type": "fly",
+      "type": "flying_grant",
       "turns": 2,
       "value": 1
     },

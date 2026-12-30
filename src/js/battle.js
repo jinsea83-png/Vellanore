@@ -48,6 +48,7 @@ export class Battle {
     this.openedDoors = 0;
     this.eclipseCount = null;
     this.eclipseNegated = false;
+    this.eclipseStruck = false; // v0.3.1(P0-4): 잠식 5기 총식 타격은 전투당 1회
     this.radianceOn = false;
     this.chests = (this.stage.chests || []).map(c => ({ ...c, opened: !!(save.openedChests && Array.isArray(save.openedChests[stageId]) && save.openedChests[stageId].includes(c.id)) }));
     // 봉인문 타일은 초기 상태에서 막힌 벽(x)
@@ -101,18 +102,29 @@ export class Battle {
       let ex = e.x, ey = e.y;
       // v0.2.9: 적도 점유 타일(아군·다른 적)과 겹치지 않게 빈 칸으로 보정
       if (!canLandAt(this, null, ex, ey)) { const f = this.findFreeTile(); ex = f[0]; ey = f[1]; }
-      const u = makeBattleEnemy(e.id, ex, ey, this.difficulty, e.level, this.enemyScaleFor(e.id));
+      // v0.3.1(P0-1): 적 레벨 하한을 스테이지 권장 레벨로 보정(2~4장 저레벨 팔레트 재사용 → EXP 곡선 정상화).
+      // v0.3.1(P1-1): 스테이지별 enemyHpMult(1-2·1-3 난이도 정상화) 반영.
+      const edef = DATA.enemies[e.id];
+      const effLv = Math.max((edef && edef.level) || 1, this.stage.recLevel || 1, e.level || 1);
+      const sc = this.enemyScaleFor(e.id);
+      const hm = this.stage.enemyHpMult || 1;
+      const scale = hm !== 1 ? { ...sc, hp: (sc.hp || 1) * hm } : sc;
+      const u = makeBattleEnemy(e.id, ex, ey, this.difficulty, effLv, scale);
       this.units.push(u);
     }
   }
 
-  // v0.3.0: NG+ 적 스케일 — 1~4장 ×1.15/×1.10, H1~H4 별도 배율, H5 보스 고정
+  // v0.3.0: NG+ 적 스케일 — reset: 1~4장 ×1.15/×1.10, H1~H4 별도 배율, H5 보스 고정
+  // v0.3.1(P1-2): keep(레벨 유지) 모드는 레벨 30 파티가 1~4장을 무쌍하지 않도록 챕터 배율 상향
   enemyScale() {
     if (!this.save || !this.save.ngPlus) return {};
     const tbl = DATA.balance.ngPlusScale || {};
     const key = this.stage.id || this.stageId;
     if (tbl[key]) return tbl[key];
     const ch = String(this.stage.chapter || '');
+    const mode = this.save.ngPlusConfig && this.save.ngPlusConfig.levelMode;
+    const keepTbl = DATA.balance.ngPlusKeepScale && DATA.balance.ngPlusKeepScale.chapters;
+    if (mode === 'keep' && keepTbl && keepTbl[ch]) return keepTbl[ch];
     if (tbl.chapters && tbl.chapters[ch]) return tbl.chapters[ch];
     return { hp: 1.15, atk: 1.10 };
   }
@@ -167,12 +179,12 @@ export class Battle {
       p.state = 'sealed';
       p.sealedBy = unit.charId || unit.uid;
       if (this.hooks.onPedestal) await this.hooks.onPedestal(p, this.pedestals);
-      // P4 총식 3턴 예고 — 7기 모두 봉인 시 무효화 + 녹티스 무방비(방어 −30% · 2턴)
-      if (this.eclipseCount !== null && !this.eclipseNegated && this.pedestals.every(q => q.state === 'sealed')) {
+      // P4 총식 예고 — v0.3.1(P0-4): 정화 인정(잠식 0기) 또는 5/7기 봉인 시 무효화 + 녹티스 무방비(받는 피해 +30% · 2턴)
+      if (this.eclipseCount !== null && !this.eclipseNegated && this.p4SealOk()) {
         this.eclipseNegated = true;
         this.eclipseCount = null;
         const boss = this.units.find(u => u.team === 'enemy' && u.isBoss && u.alive);
-        if (boss) this.addStatus(boss, 'def_down', 2, DATA.balance.h5?.unprotectedDefDown || 0.3);
+        if (boss) this.addStatus(boss, 'dmg_taken_up', 2, DATA.balance.h5?.unprotectedDmgUp || 0.3);
         if (this.hooks.onEclipse) await this.hooks.onEclipse('negated');
       }
     } else if (act.kind === 'door') {
@@ -268,6 +280,15 @@ export class Battle {
     return this.findFreeTile();
   }
 
+  // v0.3.1(P0-4): H5 P4 봉인 요구 완화 — 잠식된 좌대가 없으면(정화 인정) 또는 7기 중 5기 이상 봉인 시 인정
+  p4SealOk() {
+    const ps = this.pedestals || [];
+    if (!ps.length) return false;
+    const sealed = ps.filter(p => p.state === 'sealed').length;
+    const corrupted = ps.filter(p => p.state === 'corrupted').length;
+    return corrupted === 0 || sealed >= 5;
+  }
+
   // ---------- 유닛/스탯 보정 ----------
   statusVal(unit, type) {
     let v = 0;
@@ -284,15 +305,17 @@ export class Battle {
   }
   hasStatus(unit, type) { return unit.statuses.some(s => s.type === type); }
 
+  // v0.3.1(P0-5): 상태이상 상한 2 → 4 + 신규 타입(dmg_taken_down/up · frozen · flying_grant · burn)
   addStatus(unit, type, turns, value) {
     if (!unit.alive) return;
     const ex = unit.statuses.find(s => s.type === type);
     if (ex) { ex.turns = Math.max(ex.turns, turns); ex.value = Math.max(ex.value || 0, value || 0); }
     else {
-      if (unit.statuses.length >= 2) unit.statuses.shift();
+      if (unit.statuses.length >= 4) unit.statuses.shift();
       unit.statuses.push({ type, turns, value });
     }
-    const names = { weaken: '약화', def_up: '방어 강화', atk_up: '공격 강화', evade_up: '회피 상승', taunt: '도발', def_down: '방어 약화', fly: '비행', shield: '빙결의 벽' };
+    const names = { weaken: '약화', def_up: '방어 강화', atk_up: '공격 강화', evade_up: '회피 상승', taunt: '도발', def_down: '방어 약화', fly: '비행', shield: '빙결의 벽',
+      dmg_taken_down: '받는 피해 감소', dmg_taken_up: '무방비', frozen: '빙결', flying_grant: '상승기류', burn: '화상' };
     if (this.hooks.onStatus) this.hooks.onStatus(unit, names[type] || type);
   }
 
@@ -336,7 +359,9 @@ export class Battle {
     const eA = elevAt(stage, att.x, att.y), eD = elevAt(stage, def.x, def.y);
     const dh = eA - eD;
     const tDef = terrainAt(stage, def.x, def.y);
-    const flank = opts.flank || flankOf(def, att);
+    // v0.3.1(P0-5): 대기(방어 자세) 중에는 측면·후방 보정을 무효화(정면 취급)
+    const guarding = !!def.guarding;
+    const flank = opts.flank || (guarding ? 'front' : flankOf(def, att));
     const b = DATA.balance;
     const skEl = (sk.element && sk.element !== 'none') ? sk.element : (att.weapon && att.weapon.element) || 'none';
 
@@ -360,20 +385,28 @@ export class Battle {
       if (skEl === 'fire' && tDef.fireTaken) terrainMult *= tDef.fireTaken;
       if (skEl === 'water' && tDef.waterTaken) terrainMult *= tDef.waterTaken;
       if (skEl === 'light' && tDef.lightTaken) terrainMult *= tDef.lightTaken;
-      if (skEl === 'fire' && tDef.waterTaken) terrainMult *= (1 - (1 - tDef.waterTaken) * 1.5); // 물 지형 불 피해 감소
+      // v0.3.1(P0-5): 물 지형 불 피해 버그 수정 — 물 타일 불 피해는 0.8(−20%)만 적용한다(이전 0.8×1.3=1.04 버그 제거)
     }
     // H3 황금 갑주 — 봉인문 2개가 모두 열리기 전까지 보스가 받는 피해 −30%
     if (this.gimmick && this.gimmick.type === 'sealDoors' && def.isBoss && this.openedDoors < this.doors.length) terrainMult *= 0.7;
     // 방어력
     let defStat = this.effDef(def);
     if (att.mods && att.mods.lightBonus && skEl === 'light') { /* 공격자 빛 피해 보너스 */ }
+    // v0.3.1(P0-5): 지형 방어 보정(def: 석조 +10% · 숲 +5% · 시냇물 −10% · 불길 −5%) 적용
+    if (tDef && tDef.def) defStat = Math.round(defStat * (1 + tDef.def / 100));
     if (def.grassDef && tDef && tDef.id === 'grass') defStat = Math.round(defStat * 1.1);
+    defStat = Math.max(0, defStat);
     const defenseFactor = 1 - defStat / (defStat + b.defenseConst);
     let dmgBase = power * em.mult * dirMult * heightMult * terrainMult * defenseFactor;
     // 장비 특수 보정
     if (att.lightBonus && skEl === 'light') dmgBase *= (1 + att.lightBonus);
     if (def.fireResist && skEl === 'fire') dmgBase *= (1 - def.fireResist);
     if (def.guarding) dmgBase *= (1 - b.waitDefend);
+    // v0.3.1(P0-4/P0-5): 받는 피해 증감 상태 — 무방비(+30%·룬 각인 +15%) / 빙결의 벽 등 받는 피해 감소
+    const dtUp = this.statusVal(def, 'dmg_taken_up');
+    const dtDown = this.statusVal(def, 'dmg_taken_down');
+    if (dtUp) dmgBase *= (1 + dtUp);
+    if (dtDown) dmgBase *= Math.max(0.2, 1 - dtDown);
     if (this.hasStatus(att, 'evade_up')) { /* 회피는 피격 시 명중 감소로 처리하지 않음 */ }
     // H4·H5 등 좌대 기믹의 무적은 computeAttack 에서 0 피해로 처리한다
     const dmg = Math.max(1, Math.floor(dmgBase));
@@ -399,9 +432,15 @@ export class Battle {
   async beginRound() {
     if (this.ended) return;
     this.turn += 1;
-    // 라운드 시작: 지속시간 감소, 지속피해, MP 자연 회복(+5%), 방어 자세 해제
+    // 라운드 시작: 지속시간 감소, 지속피해(burn), MP 자연 회복(+5%), 방어 자세 해제
+    const burnHits = [];
     for (const u of this.units) {
       if (!u.alive) continue;
+      // v0.3.1(P0-5): 화상(burn) 상태·불길 지형(burn 8) 턴 시작 피해
+      const bst = u.statuses.find(s => s.type === 'burn');
+      const terrBurn = (terrainAt(this.stage, u.x, u.y) || {}).burn || 0;
+      const burnDmg = (bst ? Math.max(1, Math.round(bst.value || 8)) : 0) + terrBurn;
+      if (burnDmg > 0) burnHits.push([u, burnDmg]);
       u.statuses = u.statuses.filter(s => --s.turns > 0);
       if (u.invulnTurns > 0) u.invulnTurns -= 1;
       if (u.flyingTurns > 0) u.flyingTurns -= 1;
@@ -410,6 +449,12 @@ export class Battle {
         const regen = Math.max(1, Math.ceil(u.maxMp * DATA.balance.mpRegen.round));
         u.mp = Math.min(u.maxMp, u.mp + regen);
       }
+    }
+    for (const [u, dmg] of burnHits) {
+      if (!u.alive) continue;
+      u.hp = Math.max(0, u.hp - dmg);
+      if (this.hooks.onActHit) await this.hooks.onActHit(u, u, { id: 'burn', name: '화상', element: 'fire' }, { dmg, crit: false, miss: false, element: 'fire' });
+      if (u.hp <= 0) { u.alive = false; u.statuses = []; if (this.hooks.onDeath) await this.hooks.onDeath(u, null); }
     }
     if (this.hooks.onRoundStart) await this.hooks.onRoundStart(this.turn);
     await this.runRoundGimmicks();
@@ -440,7 +485,7 @@ export class Battle {
       if (!u.alive || u.team !== 'ally') continue;
       this.activeUnit = u; this.moved = false; this.moveOrigin = null;
       u.acted = false;
-      if (this.hasStatus(u, 'stun')) { u.acted = true; continue; }
+      if (this.hasStatus(u, 'stun') || this.hasStatus(u, 'frozen')) { u.acted = true; continue; }
       if (this.hooks.onFocus) await this.hooks.onFocus(u);
       if (u.isNpc) {
         await sleep(280);
@@ -607,7 +652,7 @@ export class Battle {
   canUseSkill(unit, sk) {
     if (!sk) return false;
     if ((sk.mp || 0) > unit.mp) return false;
-    if (this.hasStatus(unit, 'stun')) return false;
+    if (this.hasStatus(unit, 'stun') || this.hasStatus(unit, 'frozen')) return false;
     return true;
   }
 
@@ -635,9 +680,9 @@ export class Battle {
         if (effect.value) this.addStatus(tu, 'def_up', effect.turns || 2, effect.value);
         return;
       }
-      if (effect.type === 'fly') {
+      if (effect.type === 'fly' || effect.type === 'flying_grant') {
         tu.flyingTurns = Math.max(tu.flyingTurns || 0, effect.turns || 2);
-        this.addStatus(tu, 'fly', effect.turns || 2, 1);
+        this.addStatus(tu, effect.type, effect.turns || 2, 1);
         return;
       }
       this.addStatus(tu, effect.type, effect.turns || 2, effect.value || 0);
@@ -779,7 +824,8 @@ export class Battle {
 
   statusLabel(sk) {
     if (!sk.effect) return '';
-    const names = { weaken: '약화', def_up: '방어 강화', atk_up: '공격 강화', evade_up: '회피 상승', taunt: '도발', def_down: '방어 약화', cleanse: '정화' };
+    const names = { weaken: '약화', def_up: '방어 강화', atk_up: '공격 강화', evade_up: '회피 상승', taunt: '도발', def_down: '방어 약화', cleanse: '정화',
+      dmg_taken_down: '받는 피해 감소', dmg_taken_up: '무방비', frozen: '빙결', flying_grant: '상승기류', burn: '화상' };
     return names[sk.effect.type] || '';
   }
 
@@ -828,6 +874,11 @@ export class Battle {
         const chance = sk.effect.chance ?? 100;
         if (this.rng() * 100 < chance) this.addStatus(def, sk.effect.type, sk.effect.turns || 2, sk.effect.value || 0);
       }
+      // v0.3.1: 보조 상태이상(extraEffect — 예: 절대영도 빙결) — 새 타입 frozen 실사용 경로
+      if (sk.extraEffect && sk.extraEffect.type && def.alive) {
+        const c2 = sk.extraEffect.chance ?? 100;
+        if (this.rng() * 100 < c2) this.addStatus(def, sk.extraEffect.type, sk.extraEffect.turns || 1, sk.extraEffect.value || 0);
+      }
       // 흡혈
       if (sk.lifesteal && att.alive) {
         const heal = Math.max(1, Math.floor(dmg * sk.lifesteal));
@@ -840,10 +891,7 @@ export class Battle {
         out.killed = true;
         if (def.team === 'enemy' && def.enemyId) recordCodex(this.save, def.enemyId);
         if (this.hooks.onDeath) await this.hooks.onDeath(def, att);
-        if (att.team === 'ally' && def.team === 'enemy') {
-          this.killExp[att.uid] = (this.killExp[att.uid] || 0) + this.killExpOf(def);
-          if (att.refId === 'arren' || att.charId) { /* */ }
-        }
+        // v0.3.1(P0-2): 막타 1인 독식 폐지 — 격파 EXP 는 정산 시 출격 전원에게 지급
       }
       if (hits > 1) await sleep(140);
     }
@@ -851,10 +899,15 @@ export class Battle {
     return out;
   }
 
+  // v0.3.1(P0-1/P0-2): 격파 EXP = round((10+4×적Lv)×보스배율×(1+max(0,적Lv−4)/11)) × 페이즈 수(다페이즈 보스)
   killExpOf(enemy) {
     const b = DATA.balance.exp;
     const mult = b.bossMult[enemy.bossKind || 'normal'] || 1;
-    return Math.round((b.killBase + b.killPerLv * enemy.level) * mult);
+    const off = b.killLvOffset ?? 4, div = b.killLvDiv ?? 11;
+    const lv = enemy.level || 1;
+    const base = Math.round((b.killBase + b.killPerLv * lv) * mult * (1 + Math.max(0, lv - off) / div));
+    const ph = (b.bossPhaseExp && (enemy.bossKind || 'normal') === 'boss' && enemy.phases && enemy.phases.length > 1) ? enemy.phases.length : 1;
+    return base * ph;
   }
 
   async afterHits(unit, hits) {
@@ -972,9 +1025,10 @@ export class Battle {
         }
       }
       const corrupted = this.pedestals.filter(p => p.state === 'corrupted').length;
-      if (phase < 4 && corrupted >= (h5.corruptThreshold || 4)) {
-        // 잠식 4기 이상 → 황혼의 총식 (전장 50% HP 피해)
-        const dmgPct = h5.eclipseDmgPct || 0.5;
+      // v0.3.1(P0-4): 잠식 5기 이상 → 황혼의 총식 (전장 30% HP 피해 · 전투당 1회)
+      if (phase < 4 && corrupted >= (h5.corruptThreshold || 5) && !(h5.eclipseOnce !== false && this.eclipseStruck)) {
+        this.eclipseStruck = true;
+        const dmgPct = h5.eclipseDmgPct || 0.3;
         if (this.hooks.onEclipse) await this.hooks.onEclipse('strike');
         for (const u of this.units) {
           if (!u.alive || u.team !== 'ally') continue;
@@ -989,9 +1043,10 @@ export class Battle {
         this.eclipseCount -= 1;
         if (this.hooks.onEclipseCount) await this.hooks.onEclipseCount(this.eclipseCount);
         if (this.eclipseCount <= 0) {
-          if (this.pedestals.every(p => p.state === 'sealed')) {
+          // v0.3.1(P0-4): 정화 인정(잠식 0기) 또는 5/7기 봉인 시 총식 무효
+          if (this.p4SealOk()) {
             this.eclipseNegated = true; this.eclipseCount = null;
-            this.addStatus(boss, 'def_down', 2, h5.unprotectedDefDown || 0.3);
+            this.addStatus(boss, 'dmg_taken_up', 2, h5.unprotectedDmgUp || 0.3);
             if (this.hooks.onEclipse) await this.hooks.onEclipse('negated');
           } else {
             if (this.hooks.onEclipse) await this.hooks.onEclipse('fail');
@@ -1096,10 +1151,10 @@ export class Battle {
             });
             if (this.hooks.onPedestal) await this.hooks.onPedestal(null, this.pedestals);
           }
-          // H5 P4: 총식 3턴 예고
+          // H5 P4: 총식 5턴 예고 (v0.3.1 P0-4: 3턴 → 5턴)
           const eclipseNow = !!(this.stage.isTrueFinal && u.phase === 4);
           if (eclipseNow) {
-            this.eclipseCount = (DATA.balance.h5 && DATA.balance.h5.eclipseTurns) || 3;
+            this.eclipseCount = (DATA.balance.h5 && DATA.balance.h5.eclipseTurns) || 5;
             if (this.hooks.onEclipseCount) await this.hooks.onEclipseCount(this.eclipseCount);
           }
           const dlg = (this.stage.isTrueFinal && u.enemyId === 'nyx_true') ? ('nv_h5_mid_' + Math.min(3, u.phase - 1)) : null;
@@ -1144,7 +1199,10 @@ export class Battle {
           }
         }
       } else if (cid === 'ern') {
-        for (const a of allies) a.shieldCharges = (a.shieldCharges || 0) + 1;
+        for (const a of allies) {
+          a.shieldCharges = (a.shieldCharges || 0) + 1; // 원거리 1회 무효
+          this.addStatus(a, 'dmg_taken_down', 2, 0.2);  // v0.3.1(P0-5): 받는 피해 −20%(2턴) — 신규 상태 타입
+        }
         if (this.hooks.onSupport) await this.hooks.onSupport(sup, '빙결의 벽', 'shield');
       } else if (cid === 'ciel') {
         for (const a of allies) a.flyingTurns = Math.max(a.flyingTurns || 0, 2);
@@ -1162,7 +1220,8 @@ export class Battle {
     let win = false;
     if (this.stage.isTrueFinal) {
       const bossAlive = aliveEnemies.some(u => u.isBoss);
-      win = !bossAlive && this.pedestals.length > 0 && this.pedestals.every(p => p.state === 'sealed');
+      // v0.3.1(P0-4): 보스 격파 + P4 봉인 요구 완화(정화 인정 또는 5/7기)
+      win = !bossAlive && this.pedestals.length > 0 && this.p4SealOk();
     } else if (this.sewerPhase) {
       win = aliveEnemies.length === 0;
     } else if (this.stage.win.type === 'defeatBoss') {
@@ -1223,12 +1282,11 @@ export class Battle {
     const b = DATA.balance.exp;
     const recLv = this.stage.recLevel || 1;
     const clearExp = b.clearBase + b.clearPerLv * recLv;
-    const enemyExp = {};
-    for (const u of this.units) {
-      if (u.team !== 'enemy') continue;
-      const ex = this.killExpOf(u);
-      enemyExp[u.uid] = ex;
-    }
+    // v0.3.1(P0-1/P0-2): 스테이지 총 EXP = 격파 EXP 합 + 클리어 EXP.
+    //  출격 전원(생존) 전액 / 전투 불능 50% / 비출격 50% (모두 스테이지 총 EXP 기준)
+    let killTotal = 0;
+    for (const u of this.units) if (u.team === 'enemy') killTotal += this.killExpOf(u);
+    const stageTotal = killTotal + clearExp;
     const results = [];
     const fieldAllies = this.units.filter(u => u.team === 'ally' && !u.isNpc);
     for (const id of save.order) {
@@ -1236,18 +1294,18 @@ export class Battle {
       if (!member) continue;
       const u = fieldAllies.find(x => x.refId === id);
       let exp = 0;
-      let shareOk = 1;
+      let source = 'bench';
       if (u) {
-        if (!u.alive) shareOk = b.koShare;
-        exp = Math.round((this.killExp[u.uid] || 0) + clearExp * shareOk);
+        if (u.alive) { source = 'sortie'; exp = stageTotal; }
+        else { source = 'ko'; exp = Math.round(stageTotal * b.koShare); }
       } else {
-        exp = Math.round(clearExp * b.benchShare);
+        source = 'bench'; exp = Math.round(stageTotal * b.benchShare);
       }
       if (exp <= 0) continue;
       const r = gainExp(save, member, exp);
       results.push({
         id, name: displayName(save, member), className: className(member),
-        exp, fromLevel: r.from, toLevel: member.level, levelUps: r.levelUps,
+        exp, source, fromLevel: r.from, toLevel: member.level, levelUps: r.levelUps,
         newSkills: r.newSkills, statDelta: r.statDelta, moveGained: r.moveGained,
         movBefore: r.movBefore, movAfter: r.movAfter
       });
@@ -1289,6 +1347,6 @@ export class Battle {
       save.inventory.items.star_oath_medal = (save.inventory.items.star_oath_medal || 0) + 1;
       grantMedal(save, 1);
     }
-    return { results, gold, items, keyItems, fieldAllies: fieldAllies.map(u => u.refId) };
+    return { results, gold, items, keyItems, fieldAllies: fieldAllies.map(u => u.refId), expSummary: { killTotal, clearExp, stageTotal } };
   }
 }

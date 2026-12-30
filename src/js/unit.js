@@ -29,7 +29,7 @@ export function familyOf(member) {
 
 export function equipmentMods(save, member) {
   const eq = (save.inventory.equip && save.inventory.equip[member.id]) || {};
-  const mods = { hp: 0, mp: 0, atk: 0, def: 0, agi: 0, fireResist: 0, lightBonus: 0, grassDef: 0, goldBonus: 0 };
+  const mods = { hp: 0, mp: 0, atk: 0, def: 0, agi: 0, mov: 0, fireResist: 0, lightBonus: 0, grassDef: 0, goldBonus: 0 };
   for (const slot of ['weapon', 'armor', 'accessory', 'crest']) {
     const id = eq[slot];
     if (!id) continue;
@@ -40,12 +40,17 @@ export function equipmentMods(save, member) {
   return mods;
 }
 
-export function computeMove(member) {
+// v0.3.1(P0-5): 비행 MOV 상한 10 하드캡(장비 mov 포함) — computeMove 단일 경로
+const FLYING_MOV_CAP = 10;
+export function computeMove(member, save) {
   const { base, adv } = classOf(member);
   let mov = base.base.mov;
   const growths = (base.moveGrowth || []).concat(adv && adv.moveGrowth ? adv.moveGrowth : []);
   for (const g of growths) if (member.level >= g.lv) mov += g.amount;
   if (member.advancedId) mov += (base.moveOnClassChange || 0) + ((adv && adv.bonusMove) || 0);
+  if (save) mov += (equipmentMods(save, member).mov || 0);
+  const moveType = (adv && adv.moveType) || base.moveType;
+  if (moveType === 'flying') mov = Math.min(FLYING_MOV_CAP, mov);
   return mov;
 }
 
@@ -78,8 +83,8 @@ export function computeStats(save, member) {
   }
   st.maxHp = Math.max(1, st.maxHp); st.maxMp = Math.max(0, st.maxMp);
   st.atk = Math.max(1, st.atk); st.def = Math.max(0, st.def); st.agi = Math.max(1, st.agi);
-  st.mov = Math.max(1, computeMove(member));
   st.moveType = (adv && adv.moveType) || base.moveType;
+  st.mov = Math.max(1, computeMove(member, save));
   st.moveTypeName = (adv && adv.moveTypeName) || base.moveTypeName;
   st.weapon = base.weapon;
   st.attackSkill = base.attackSkill;

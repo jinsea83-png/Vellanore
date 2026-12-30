@@ -2,13 +2,16 @@
 // 최초 실행 시 OS 언어(navigator.languages[0] / navigator.language)로 자동 선택, 설정에서 변경하면 저장된다.
 import DICT from './i18n_data.js';
 import DICT_V030 from './i18n_v030.js';
+import DICT_V031 from './i18n_v031.js';
 import { pickJosa } from './util.js';
 
-// v0.3.0 추가 번역 병합 (기존 키는 건드리지 않고 누락 키만 채운다)
+// v0.3.0 · v0.3.1 추가 번역 병합 (기존 키는 건드리지 않고 누락 키만 채운다)
 for (const lang of ['en', 'ja']) {
   DICT[lang] = DICT[lang] || {};
-  const add = (DICT_V030 && DICT_V030[lang]) || {};
-  for (const k in add) if (!(k in DICT[lang])) DICT[lang][k] = add[k];
+  for (const add of [DICT_V030, DICT_V031]) {
+    const src = (add && add[lang]) || {};
+    for (const k in src) if (!(k in DICT[lang])) DICT[lang][k] = src[k];
+  }
 }
 
 // '{name}을/를' · '{cls}으로/로' 처럼 자리표시자 뒤에 조사 선택 표기가 오면 값의 받침 유무로 맞는 조사를 고른다.

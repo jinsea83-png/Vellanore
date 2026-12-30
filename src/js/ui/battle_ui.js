@@ -110,7 +110,7 @@ export class BattleUI {
     this.updateSealsHud();
 
     // HUD 초기화
-    $('#hud-objective-text').textContent = t('승리 조건: {x}', { x: t(this.stage.win.text) });
+    this.updateObjectiveHud();
     $('#hud-turn-num').textContent = t('턴 {n}', { n: 1 });
     $('#hud-phase').textContent = t('아군 페이즈');
     $('#hud-boss').hidden = true;
@@ -129,10 +129,19 @@ export class BattleUI {
   }
 
   // 언어 변경 직후 HUD 텍스트 재적용
+  // v0.3.1: 상단 목표 바 — 긴 문구(예 H5)는 stage.hudObjective 컴팩트 문구 + 축소 글꼴로 잘림 0
+  updateObjectiveHud() {
+    const el = $('#hud-objective');
+    if (!el || !this.stage) return;
+    const short = !!this.stage.hudObjective;
+    el.classList.toggle('compact', short);
+    $('#hud-objective-text').textContent = t('승리 조건: {x}', { x: t(short ? this.stage.hudObjective : this.stage.win.text) });
+  }
+
   refreshLanguage() {
     applyI18n($('#screen-battle'));
     if (!this.battle) return;
-    if (this.stage) $('#hud-objective-text').textContent = t('승리 조건: {x}', { x: t(this.stage.win.text) });
+    if (this.stage) this.updateObjectiveHud();
     $('#hud-turn-num').textContent = t('턴 {n}', { n: this.battle.turn || 1 });
     const phaseEl = $('#hud-phase');
     phaseEl.textContent = this.battle.phase === 'ally' ? t('아군 페이즈') : t('적군 페이즈');
@@ -1197,7 +1206,8 @@ export class BattleUI {
     const parts = [t('지형 보너스 {v}% 방어', { v: (terr.def >= 0 ? '+' : '') + terr.def }), t(u.moveTypeName || '도보'), t('이동 {n}', { n: u.mov })];
     if (u.guarding) parts.push(t('방어 자세'));
     if (u.flyingTurns > 0 || (u.statuses && u.statuses.some(s2 => s2.type === 'fly'))) parts.push(t('비행'));
-    if (u.statuses && u.statuses.length) parts.push(...u.statuses.map(s => t({ weaken: '약화', def_up: '방어↑', atk_up: '공격↑', evade_up: '회피↑', taunt: '도발', def_down: '방어↓' }[s.type] || s.type)));
+    if (u.statuses && u.statuses.length) parts.push(...u.statuses.map(s => t({ weaken: '약화', def_up: '방어↑', atk_up: '공격↑', evade_up: '회피↑', taunt: '도발', def_down: '방어↓',
+      dmg_taken_down: '받는 피해↓', dmg_taken_up: '무방비', frozen: '빙결', flying_grant: '상승기류', burn: '화상', fly: '비행' }[s.type] || s.type)));
     const el = $('#hud-terrain');
     el.textContent = parts.join(' · ');
     el.setAttribute('data-terr', terrName);
@@ -1239,8 +1249,8 @@ export class BattleUI {
     el.hidden = false;
     $('#hud-boss-name').textContent = t('보스 · {name}', { name: t(boss.phaseName || boss.name) });
     const total = boss.phases ? boss.phases.length : 2;
-    let phTxt = boss.phase >= 2 ? t('페이즈 {p}/{n}', { p: boss.phase, n: total }) : t('페이즈 1/{n}', { n: total });
-    if (this.battle.isInvulnerable(boss)) phTxt += ' · ' + t('무적');
+    let phTxt = total > 1 ? (boss.phase >= 2 ? t('페이즈 {p}/{n}', { p: boss.phase, n: total }) : t('페이즈 1/{n}', { n: total })) : '';
+    if (this.battle.isInvulnerable(boss)) phTxt += (phTxt ? ' · ' : '') + t('무적');
     $('#hud-boss-phase').textContent = phTxt;
     const pct = clamp(boss.hp / boss.maxHp * 100, 0, 100);
     $('#hud-boss-fill').style.width = pct + '%';
@@ -1527,7 +1537,7 @@ export class BattleUI {
   }
 
   async playPostDialogue(sceneId) {
-    this.scene.stop();
+    if (this.scene) this.scene.stop();
     this.app.audio.suspend();
     const { playDialogue } = await import('./dialogue.js');
     const end = await playDialogue(this.app, sceneId);
@@ -1568,7 +1578,9 @@ export function applyJoin(app, charId) {
   const ch = data.classes.characters[charId];
   const cls = data.classes.base[ch.classId];
   const fixed = JOIN_LEVEL[charId];
-  const joinLv = fixed ? Math.min(Math.max(fixed, avg), 30) : avg;
+  let joinLv = fixed ? Math.min(Math.max(fixed, avg), 30) : avg;
+  // v0.3.1(P1-3): 합류 Lv 상한 — 고정 Lv 이 파티 평균보다 3 이상 높으면 avg+2 로 보정
+  if (joinLv > avg + 2) joinLv = avg + 2;
   const member = { id: charId, classId: ch.classId, advancedId: null, level: joinLv, exp: 0, skills: [] };
   (cls.skills || []).forEach((sid, idx) => {
     const need = (cls.skillLevels && cls.skillLevels[idx]) || 1;

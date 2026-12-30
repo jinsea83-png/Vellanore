@@ -15,3 +15,6 @@ deliverables/
 # v0.3.0 로컬 산출물·생성 원본(AI 원화) — 저장소 커밋 대상 아님
 deliverables-v0.3.0/
 _gen/
+
+# v0.3.1 로컬 배포 산출물 (패치·리포트·스크린샷 — 저장소 커밋 대상 아님)
+deliverables-v0.3.1/

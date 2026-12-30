@@ -93,10 +93,29 @@ export class FallbackScene2D {
   }
 
   // ---------- v0.2.9: 맵 회전 ----------
+  // v0.3.1(검수 피드백 2): 캔버스 전체를 rotate() 로 돌리면 아이소메트릭 보드가 찌그러지고 스프라이트가 눕는다.
+  //  대신 타일 논리 좌표를 90° 단위로 회전(쿼터뷰 좌표 회전)한 뒤 정투영하고, 스프라이트는 항상 정방향 빌보드로 그린다.
   setRotation(rot, snap) {
-    this.rot = ((Math.round(rot) % 4) + 4) % 4;
-    this.rotAngle = this.rot * Math.PI / 2; // 캔버스 2D 는 양의 각 = 시계 방향(WebGL 회전과 동일 방향)
+    const nr = ((Math.round(rot) % 4) + 4) % 4;
+    const changed = nr !== (this.rot || 0);
+    this.rot = nr;
+    this.rotAngle = this.rot * Math.PI / 2; // 참고용 각도(로직 회전 방향: 1 = 시계 90°)
     this.panX = 0; this.panY = 0;
+    if (this.stage && changed) this._prerender();
+  }
+  // 논리 타일 좌표(연속값) → 회전된 좌표계. rot=1 이면 (x,y) → (H−y, x) (맵을 시계 90° 회전)
+  _rotXZ(wx, wz) {
+    const r = this.rot || 0;
+    if (!r || !this.stage) return [wx, wz];
+    const W = this.stage.mapW, H = this.stage.mapH;
+    if (r === 1) return [H - wz, wx];
+    if (r === 2) return [W - wx, H - wz];
+    return [wz, W - wx];
+  }
+  _rotOffsetX() {
+    const r = this.rot || 0;
+    if ((r === 1 || r === 3) && this.stage) return (this.stage.mapW - this.stage.mapH) * this.tileW / 2;
+    return 0;
   }
   _boardCenter() {
     if (!this.stage) return { x: 640, y: 360 };
@@ -210,41 +229,31 @@ export class FallbackScene2D {
   _terr(x, y) { return CHAR_TERRAIN[this.stage.ground[y][x]] || 'grass'; }
   _tileTop(x, y) { return this._elev(x, y); }
 
-  // 기저(줌 전) 화면 좌표
+  // 기저(줌 전) 화면 좌표 — v0.3.1: 회전 좌표를 먼저 적용한 뒤 아이소메트릭 정투영(정방향)
   _baseToScreen(wx, wy, wz) {
-    const sx = this.ox + (wx - wz) * this.tileW / 2;
-    const sy = this.oy + (wx + wz) * this.tileH / 2 - (wy || 0) * this.stepH;
+    const [rx, rz] = this._rotXZ(wx, wz);
+    const sx = this.ox + this._rotOffsetX() + (rx - rz) * this.tileW / 2;
+    const sy = this.oy + (rx + rz) * this.tileH / 2 - (wy || 0) * this.stepH;
     return { x: sx, y: sy };
   }
-  // 최종(줌·팬 반영) 화면 좌표 — BattleUI의 오버레이·말풍선·숫자 앵커가 사용 (v0.2.9: 회전 반영)
+  // 최종(줌·팬 반영) 화면 좌표 — BattleUI의 오버레이·말풍선·숫자 앵커가 사용
   worldToScreen(wx, wy, wz) {
-    let b = this._baseToScreen(wx, wy, wz);
-    if (this.rot) {
-      const bc = this._boardCenter(), a = this.rotAngle, c = Math.cos(a), s = Math.sin(a);
-      const dx = b.x - bc.x, dy = b.y - bc.y;
-      b = { x: bc.x + dx * c - dy * s, y: bc.y + dx * s + dy * c };
-    }
+    const b = this._baseToScreen(wx, wy, wz);
     return { x: 640 + (b.x - 640) * this.zoom + this.panX, y: 360 + (b.y - 360) * this.zoom + this.panY };
   }
 
   pickAt(lx, ly) {
     if (!this.stage) return null;
-    let b = this.viewToBase(lx, ly);
-    if (this.rot) {
-      // 화면 → 기저 좌표에서 회전을 역변환(월드 회전 +rotAngle 의 역회전) 후 타일 판정
-      const bc = this._boardCenter(), a = -this.rotAngle, c = Math.cos(a), s = Math.sin(a);
-      const dx = b.x - bc.x, dy = b.y - bc.y;
-      b = { x: bc.x + dx * c - dy * s, y: bc.y + dx * s + dy * c };
-    }
+    const b = this.viewToBase(lx, ly);
     let best = null, bestD = 1e9;
-    for (let y = this.stage.mapH - 1; y >= 0; y--) {
+    for (let y = 0; y < this.stage.mapH; y++) {
       for (let x = 0; x < this.stage.mapW; x++) {
         const top = this._elev(x, y);
         const p = this._baseToScreen(x + 0.5, top, y + 0.5);
         const dx = Math.abs(b.x - p.x) / (this.tileW / 2);
         const dy = (b.y - p.y);
         if (dx <= 1.02 && dy >= -this.tileH * 0.55 && dy <= this.tileH * 1.1) {
-          const d = dx + Math.abs(dy) / this.tileH + (this.stage.mapW + this.stage.mapH - (x + y)) * 0.0001;
+          const d = dx + Math.abs(dy) / this.tileH - this._rotDepth(x, y) * 0.0001;
           if (d < bestD) { bestD = d; best = [x, y]; }
         }
       }
@@ -308,12 +317,18 @@ export class FallbackScene2D {
   async animateLunge(unit, target) {
     const rec = this.units.get(unit.uid);
     if (!rec || !target) return;
-    // v0.2.9: 화면 회전과 무관하게 타일 방향을 기저 아이소메트릭 벡터로 변환(회전 컨텍스트 안에서 함께 돈다)
+    // v0.2.9: 화면 회전과 무관하게 타일 방향을 기저 아이소메트릭 벡터로 변환
+    // v0.3.1: 회전 좌표계에서는 돌진 방향도 같은 90° 회전을 적용한다
     const dx = target.x - unit.x, dz = target.y - unit.y;
-    const vx = (dx - dz) * this.tileW / 2, vy = (dx + dz) * this.tileH / 2;
-    const len = Math.hypot(vx, vy) || 1;
+    const vx0 = (dx - dz) * this.tileW / 2, vy0 = (dx + dz) * this.tileH / 2;
+    const len = Math.hypot(vx0, vy0) || 1;
     const maxD = 14;
-    const ox = vx / len * maxD, oy = vy / len * maxD;
+    let ox = vx0 / len * maxD, oy = vy0 / len * maxD;
+    if (this.rot) {
+      const a = this.rotAngle, c2 = Math.cos(a), s2 = Math.sin(a);
+      const nx = ox * c2 - oy * s2, ny = ox * s2 + oy * c2;
+      ox = nx; oy = ny;
+    }
     await tween(110, (t) => { rec.ox = ox * t; rec.oy = oy * t; });
     await tween(130, (t) => { rec.ox = ox * (1 - t); rec.oy = oy * (1 - t); });
     rec.ox = 0; rec.oy = 0;
@@ -862,14 +877,11 @@ export class FallbackScene2D {
     const outers = this._outerTrees(boardC, rad);
     for (const tObj of outers) if (tObj.front === false) this._paintTree(g, tObj.x, tObj.y, tObj.s, tObj.hue);
 
-    // 3) 타일 (깊이순)
-    for (let s = 0; s <= (W - 1) + (H - 1); s++) {
-      for (let y = 0; y < H; y++) {
-        const x = s - y;
-        if (x < 0 || x >= W) continue;
-        this._paintTile(g, x, y);
-      }
-    }
+    // 3) 타일 (회전 후 깊이순 — 앞 타일이 뒤 타일을 덮도록)
+    const tileList = [];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) tileList.push([this._rotDepth(x, y), x, y]);
+    tileList.sort((a, b) => a[0] - b[0]);
+    for (const [, x, y] of tileList) this._paintTile(g, x, y);
     // 4) 앞쪽 외곽 나무
     for (const tObj of outers) if (tObj.front) this._paintTree(g, tObj.x, tObj.y, tObj.s, tObj.hue);
 
@@ -878,10 +890,17 @@ export class FallbackScene2D {
 
   _tileAtBase(bx, by) {
     const tw = this.tileW, th = this.tileH;
-    const wx = ((bx - this.ox) / (tw / 2) + (by - this.oy) / (th / 2)) / 2;
-    const wz = ((by - this.oy) / (th / 2) - (bx - this.ox) / (tw / 2)) / 2;
+    const bx0 = bx - this.ox - this._rotOffsetX();
+    const rx = ((bx0) / (tw / 2) + (by - this.oy) / (th / 2)) / 2;
+    const rz = ((by - this.oy) / (th / 2) - bx0 / (tw / 2)) / 2;
+    const r = this.rot || 0;
+    const W = this.stage.mapW, H = this.stage.mapH;
+    let wx = rx, wz = rz;
+    if (r === 1) { wx = rz; wz = H - rx; }
+    else if (r === 2) { wx = W - rx; wz = H - rz; }
+    else if (r === 3) { wx = W - rz; wz = rx; }
     const gx = Math.floor(wx), gy = Math.floor(wz);
-    const inside = gx >= 0 && gy >= 0 && gx < this.stage.mapW && gy < this.stage.mapH;
+    const inside = gx >= 0 && gy >= 0 && gx < W && gy < H;
     return { wx, wz, gx, gy, inside };
   }
 
@@ -1287,11 +1306,7 @@ export class FallbackScene2D {
     c.translate(640 + this.panX, 360 + this.panY);
     c.scale(this.zoom, this.zoom);
     c.translate(-640, -360);
-    // v0.2.9: 맵 회전 — 지도 중심(보드 중심) 피벗으로 월드 전체(지형·소품·유닛·오버레이·이펙트)를 회전
-    if (this.rot) {
-      const bc = this._boardCenter();
-      c.translate(bc.x, bc.y); c.rotate(this.rotAngle); c.translate(-bc.x, -bc.y);
-    }
+    // v0.3.1: 맵 회전은 _baseToScreen 의 좌표 회전으로 처리한다(캔버스 rotate 폐지 — 보드 찌그러짐·스프라이트 눕기 수정)
 
     // 프리렌더 지형 레이어
     if (this.layer) c.drawImage(this.layer, LAYER.x0, LAYER.y0);

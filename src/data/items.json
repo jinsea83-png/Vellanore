@@ -554,11 +554,12 @@
       "families": [],
       "mods": {
         "def": 4,
-        "agi": 2
+        "agi": 2,
+        "mov": 1
       },
       "rarity": "rare",
       "icon": "accessory",
-      "desc": "비행 이동력 +1 · 밀쳐내기·낙하 면역"
+      "desc": "비행 이동력 +1 · 방어 +4 · 민첩 +2 · 밀쳐내기·낙하 면역"
     },
     "wind_plume": {
       "id": "wind_plume",
